@@ -1,0 +1,40 @@
+// ## id | sarlavha | yo'nalish (confidence, energy, stage) ; intro ; step: soniya | nomi | ko'rsatma
+## box-breathing | To‘rt hisobli nafas | confidence
+intro: Imtihon yoki chiqishdan oldin yurak urishini sekinlatish uchun ikki daqiqalik nafas mashqi. Bosh aylansa, to‘xtat.
+step: 4 | Nafas ol | Burun orqali, yelkani ko‘tarmasdan.
+step: 4 | Ushlab tur | Jag‘ va yelkani bo‘shat.
+step: 4 | Nafas chiqar | Og‘iz orqali, sekin.
+step: 4 | Kutib tur | Shoshilma.
+repeat: 6
+## fear-to-plan | Qo‘rquvga nom ber | confidence
+intro: Noaniq qo‘rquvni aniq rejaga aylantirish. Qog‘oz va ruchka ol.
+step: 60 | Yoz | Ingliz tilida gapirayotganda eng qo‘rqadigan narsang nima? Bitta gap.
+step: 45 | Tekshir | Bu oxirgi marta qachon bo‘ldi? Aslida nima yuz berdi?
+step: 45 | Reja tuz | Shunday bo‘lsa, nima deysan? Masalan: "Let me put that another way."
+step: 30 | Ovoz chiqarib ayt | O‘sha jumlani uch marta ayt.
+repeat: 1
+## mistake-practice | Xato bilan gapir | confidence
+intro: Mukammallik talabi nutqni to‘xtatadi. Bu mashqda maqsad to‘xtamaslik.
+step: 20 | Mavzu tanla | Atrofingdagi bitta buyum.
+step: 60 | To‘xtamay gapir | Xato qilsang ham tuzatma va davom et.
+step: 30 | Belgila | Xatolarga qaramay, qaysi fikring tushunarli chiqdi?
+repeat: 2
+## focus-sprint | Diqqat sprinti | energy
+intro: Telefonni boshqa xonaga qo‘y. Bitta vazifa, qisqa vaqt, keyin haqiqiy tanaffus.
+step: 30 | Maqsad | Shu sprintda bitta natija: masalan, 6 ta so‘zni faollashtirish.
+step: 600 | Ish | Faqat shu vazifa. Chalg‘isang, qog‘ozga yozib qo‘y va qayt.
+step: 120 | Tanaffus | O‘rningdan tur, suv ich, ekranga qarama.
+repeat: 1
+## energy-map | Energiya tekshiruvi | energy
+intro: Qaysi soatda yaxshi gapirishingni bilib ol. Bir hafta takrorlasang, manzara ko‘rinadi.
+step: 20 | Tana | Yelka, ko‘z, nafas: charchoq bormi?
+step: 20 | Diqqat | Hozir 10 daqiqa diqqatni jamlay olasanmi?
+step: 20 | Tanlov | Energiya past bo‘lsa Shadowing, yuqori bo‘lsa Mavzular bo‘limini tanla.
+repeat: 1
+## ten-minute-plan | Nutqdan oldingi 10 daqiqa | stage
+intro: Imtihon yoki sahnaga chiqishdan oldin shu tartibda tayyorlan.
+step: 120 | Tana | Yelka va jag‘ni bo‘shat. Sekin nafas chiqar.
+step: 180 | Ovoz | Bitta tanish matnni ovoz chiqarib o‘qi. Shoshilma.
+step: 180 | Birinchi gap | Kirish gapingni besh marta ayt. Qolganini yodlama.
+step: 120 | Reja | O‘ylab qolsang aytadigan jumlani tanla: "Let me think for a second."
+repeat: 1

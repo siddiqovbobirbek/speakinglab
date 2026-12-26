@@ -1,0 +1,59 @@
+# Fluent Mind
+
+IELTS, Multilevel, General va Public Speaking uchun ovozli amaliyot platformasi (20% input / 80% practice).
+
+## Ishga tushirish (Windows)
+
+`start.bat` faylini ikki marta bosing. Sayt http://localhost:8000 da ochiladi. Python 3.11+ kerak.
+Chrome yoki Edge ishlating: jonli transkript shu brauzerlarda ishlaydi.
+
+Baza `%LOCALAPPDATA%\SpeakingLab\data` papkasida saqlanadi (OneDrive sinxronlashi bazani buzmasligi uchun).
+
+## AI ni yoqish
+
+1. `.env.example` nusxasini `.env` deb saqlang.
+2. `OPENAI_API_KEY=` qatoriga kalitni yozing va saytni qayta ishga tushiring.
+
+| Kalitsiz ishlaydi | Kalit bilan qo‘shiladi |
+|---|---|
+| Barcha bo‘limlar, examiner ovozi, yozib olish, tezlik/pauza o‘lchovi, so‘z va strukturani tekshirish, spaced repetition | 4 mezon bo‘yicha ball (talaffuz ham), xatolar tahlili, Band 8.5 variantlar, jonli follow-up savollar, erkin AI suhbat va kichik tuzatish, o‘z so‘zlaringizga savollar |
+
+Modellar: `gpt-transcribe` (nutq → matn), `gpt-6-luna` (tahlil), `gpt-audio-1.5` (talaffuz). `STT_MODEL`, `CHAT_MODEL`, `AUDIO_MODEL` bilan almashtiriladi.
+
+## Kontent qo‘shish
+
+`content/` papkasidagi `.txt` fayllarni tahrirlang va saytni qayta ishga tushiring. Har fayl boshida format yozilgan.
+Xato bo‘lsa, server fayl nomi va qator raqamini ko‘rsatadi.
+
+- Video: `content/videos.txt` ichida `url:` qatoriga YouTube havolasi yoki `.mp4` manzilini yozing.
+- PDF/MP3: `frontend/materials/` papkasiga qo‘ying, keyin `pdf: materials/nom.pdf` deb yozing.
+- Shadowing uchun native MP3: `frontend/audio/` ga qo‘ying va sarlavha oxiriga ` | audio/nom.mp3` qo‘shing.
+
+## Mentor tayinlash
+
+Ustoz avval saytda ro‘yxatdan o‘tadi. Keyin loyiha papkasida:
+
+    %LOCALAPPDATA%\SpeakingLab\venv\Scripts\python -m backend.make_mentor ustoz@example.com
+
+Mentor “O‘sishim va mentor” sahifasida o‘quvchi ovozini eshitadi, xabar yozadi va topshiriq beradi.
+
+O‘quvchi parolini unutsa, mentor o‘sha sahifada vaqtinchalik parol beradi. Mentor parolini unutsa, boshqa hisob ochib, uni mentor qiling.
+
+## Serverga qo‘yish
+
+Frontend va backend bitta jarayonda ishlaydi, alohida frontend hosting shart emas.
+
+    pip install -r requirements.txt
+    DATA_DIR=/var/lib/speakinglab COOKIE_SECURE=1 uvicorn backend.main:app --host 127.0.0.1 --port 8000 --proxy-headers
+
+- Oldiga Nginx yoki Caddy qo‘ying. HTTPS shart: usiz brauzer mikrofonni ochmaydi.
+- Proxy `/ws/` yo‘lida WebSocket’ni o‘tkazishi va `Host` sarlavhasini saqlashi kerak.
+- Bitta worker ishlating: suhbat xonalari xotirada turadi.
+- “Tirik sherik” ayrim mobil tarmoqlarda ulanmasa, `.env` ga TURN server ma’lumotlarini yozing.
+- `DATA_DIR` papkasini muntazam nusxalang.
+
+## Testlar
+
+    pip install pytest playwright
+    python -m pytest tests
+    python tests/e2e.py

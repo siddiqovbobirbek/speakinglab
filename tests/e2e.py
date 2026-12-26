@@ -1,0 +1,368 @@
+"""Browser check in real Chrome with a fake microphone and a scripted speech recogniser.
+Run: python tests/e2e.py [screenshot folder]   (needs: pip install playwright, and Chrome installed)"""
+import asyncio
+import base64
+import io
+import json
+import os
+import pathlib
+import socket
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import threading
+import urllib.request
+import wave
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DATA = tempfile.mkdtemp()
+SHOTS = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None
+MOCK = """
+window.__say = 'I like it because it is useful';
+window.SpeechRecognition = window.webkitSpeechRecognition = class {
+  start() { this.t = setTimeout(() => { const r = [{ transcript: window.__say }]; r.isFinal = true; this.onresult?.({ resultIndex: 0, results: [r] }); }, 150); }
+  stop() { setTimeout(() => this.onend?.(), 20); } abort() { clearTimeout(this.t); } };
+speechSynthesis.speak = u => setTimeout(() => u.onend?.(), 60);
+"""
+PAGES = ["home", "videos", "videos/speaking-anxiety", "topics", "topics/part2", "topics/part3", "topics/mock", "start/part1/weekends", "start/part2/useful-object", "start/part3/useful-object", "start/multilevel/set-1", "start/mock/full",
+         "prepare/part1/weekends", "prepare/part2/useful-object", "prepare/part3/useful-object", "general/friends-family", *[f"general/friends-family/{i}" for i in range(1, 9)], "public/hook", "talk", "talk/own", "partner", "partner/room/none",
+         "structures", "structures/public", "structures/due", "grammar", "grammar/general", "grammar/comparatives", "shadowing", "shadowing/British", "shadowing/silence", "vocab", "mind", "mind/confidence", "mind/box-breathing", "growth", "exam/part1/teachers"]
+SHOW = {"home", "videos", "topics", "start/part1/weekends", "prepare/part1/weekends", "general/friends-family", "talk", "structures", "grammar", "shadowing/silence", "vocab", "mind", "growth", "partner", "topics/mock"}
+
+
+errors = []
+SPOKEN = "If I will have time I would rather travel"
+
+
+class FakeOpenAI(BaseHTTPRequestHandler):
+    """Answers in the shape the real API documents, so every AI screen runs in the browser without a key."""
+    def do_POST(self):
+        raw = self.rfile.read(int(self.headers["Content-Length"]))
+        if self.path.endswith("/audio/transcriptions"):
+            assert b"gpt-transcribe" in raw
+            return self.reply({"text": SPOKEN})
+        q = json.loads(raw)
+        if "tools" in q:
+            wav = base64.b64decode(q["messages"][1]["content"][0]["input_audio"]["data"])
+            with wave.open(io.BytesIO(wav)) as w:
+                assert (w.getframerate(), w.getnchannels()) == (16000, 1) and w.getnframes() > 16000
+            args = {"score": "6.5", "comment": "Tushunarli gapiryapsan.", "words": [{"word": "rather", "tip": "th tovushi"}]}
+            return self.reply({"choices": [{"message": {"tool_calls": [{"function": {"arguments": json.dumps(args)}}]}}]})
+        keys = set(q["response_format"]["json_schema"]["schema"]["properties"])
+        crit = {"score": "6", "comment": "Yaxshi."}
+        out = {"fluency": crit, "lexical": crit, "grammar": crit, "summary": "Fikring aniq.", "upgrades": [{"index": 0, "text": "If I had time, I'd travel."}],
+               "errors": [{"quote": "If I will have", "fix": "If I had", "why": "Xayoliy holat.", "topic": "conditionals"}]} if "fluency" in keys else \
+            {"reply": "Nice! Where would you go?", "fix": {"quote": "If I will have", "fix": "If I had", "topic": "conditionals"}} if "reply" in keys else \
+            {"items": [{"word": "reliable", "question": "Who do you trust most?"}]} if "items" in keys else {"ok": True, "feedback": "Zo‘r gap."} if "ok" in keys else {"question": "Why travel?"}
+        self.reply({"choices": [{"message": {"content": json.dumps(out)}}]})
+
+    def reply(self, data):
+        body = json.dumps(data).encode()
+        self.send_response(200)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *_):
+        pass
+
+
+async def person(browser, base, name, **ctx):
+    c = await browser.new_context(base_url=base, permissions=["microphone"], **ctx)
+    await c.add_init_script(MOCK)
+    r = await c.request.post("/api/auth/register", data={"name": name, "email": f"{name.lower()}@example.com", "password": "password1"})
+    assert r.ok, await r.text()
+    p = await c.new_page()
+    p.set_default_timeout(12000)
+    p.on("pageerror", lambda e: errors.append(f"{name} {p.url}: {e}"))
+    p.on("console", lambda m: m.type == "error" and errors.append(f"{name} {p.url}: {m.text}"))
+    await p.goto("/")
+    await p.wait_for_selector(".page h1")
+    return p
+
+
+async def visit(p, path):
+    await p.evaluate("h => { location.hash = h }", "#/" + path)
+    await p.wait_for_function("() => !document.querySelector('.page')?.textContent.startsWith('Yuklanmoqda')")
+
+
+async def sweep(browser, base, name, size):
+    p = await person(browser, base, name, viewport=size)
+    for t in ("Public Speaking", "Multilevel", "General", "IELTS"):
+        await p.click(f".track button:has-text('{t}')")
+        await visit(p, "topics")
+        await p.wait_for_selector(".topic")
+    for path in PAGES:
+        await visit(p, path)
+        await p.wait_for_selector(".page h1")
+        w = await p.evaluate("() => [document.documentElement.scrollWidth, innerWidth]")
+        assert w[0] <= w[1], f"{name} {path} overflows: {w}"
+        assert not await p.locator(".page .note.bad").count(), path
+        assert "undefined" not in await p.locator(".page").inner_text(), path
+        if SHOTS and path in SHOW:
+            await p.wait_for_timeout(250)
+            await p.screenshot(path=SHOTS / f"{name}-{path.replace('/', '_')}.png")
+
+
+async def answer(p, text, begin=True):
+    """Give one spoken answer in the first microphone panel on the page."""
+    await p.evaluate("t => { window.__say = t }", text)
+    box = p.locator(".page .mic").first
+    if begin:
+        await box.locator("button.go:visible").click()
+    await expect(box.locator(".live-text")).to_have_text(text)
+    await p.wait_for_timeout(300)
+    await box.locator("button:has-text('Tugatdim')").click()
+
+
+async def exam_flow(browser, base):
+    p = await person(browser, base, "Exam")
+    await visit(p, "start/part1/weekends")
+    for run in range(2):
+        await p.click(".mic >> text=Start")
+        for i in range(5):
+            await expect(p.locator(".page")).to_contain_text(f"Savol {i + 1} / 5")
+            await expect(p.locator(".mic.live .live-text")).to_have_text("I like it because it is useful")
+            if i == 0:
+                await p.wait_for_timeout(3200)  # one answer long enough to be kept as today's voice
+            await p.click(".mic >> text=Tugatdim")
+        await p.wait_for_selector("text=Avval va hozir" if run else "text=O‘lchangan ko‘rsatkichlar")
+        assert await p.locator("audio").count() == 5
+        if not run:
+            await p.click("text=O‘rganishga o‘tish")
+            await p.wait_for_selector("text=Namuna javob")
+            await p.click("text=Qayta javob berish")
+    if SHOTS:
+        await p.screenshot(path=SHOTS / "result.png", full_page=True)
+    await visit(p, "topics/part1")
+    await expect(p.locator(".topic").first).to_contain_text("Javob berilgan")
+    await visit(p, "growth")
+    await expect(p.locator(".voice audio, .voice .wave")).to_have_count(2)
+    await p.click(".voice >> text=Eshitish >> nth=1")
+    await p.wait_for_function("() => document.querySelector('.page audio').currentTime > 0")
+    await p.click("text=Savol yozish")
+    await p.fill("textarea", "Pauzani qanday kamaytiraman?")
+    await p.click("text=Yuborish")
+    await p.wait_for_selector(".msg.me-m")
+    if SHOTS:
+        await p.screenshot(path=SHOTS / "growth-full.png", full_page=True)
+    await visit(p, "start/part2/useful-object")
+    await p.click(".mic >> text=Start")
+    await p.click("text=Tayyorman")
+    await p.wait_for_selector(".mic.live")
+    await visit(p, "vocab")  # leaving mid-recording must release everything
+    await expect(p.locator(".page")).to_contain_text("26 ta")
+
+
+async def drill_flow(browser, base):
+    p = await person(browser, base, "Drill")
+    await visit(p, "structures/ielts")
+    for text, sign in (("I like tea", ".note.warn"), ("I'd rather stay at home than go out", ".flip.done")):
+        await p.click("text=Ovozda gap tuzish")
+        await answer(p, text, begin=False)
+        await p.wait_for_selector(sign)
+    await visit(p, "grammar/question-tags")
+    await p.click("text=Ovozda mashqni boshlash")
+    for i, t in enumerate(["It's cold isn't it", "You live here don't you", "She didn't come did she", "We have met haven't we", "You can swim can't you"]):
+        await expect(p.locator(".page")).to_contain_text(f"Mashq {i + 1} / 5")
+        await answer(p, t)
+        await expect(p.locator(".note.ok")).to_contain_text("To‘g‘ri va tez")
+        await p.locator(".note.ok ~ .row .go").click()
+    await answer(p, "It's a lovely day, isn't it?")
+    await expect(p.locator(".note.ok")).to_contain_text("o‘z-o‘zidan")
+    await visit(p, "grammar/general")
+    await expect(p.locator(".page")).to_contain_text("Ovozda 100% to‘g‘ri")
+    await visit(p, "vocab")
+    await p.click("text=Shu so‘zlar bilan gapirish")
+    await answer(p, "I have a deadline and my colleague got a promotion")
+    await expect(p.locator(".word.on")).to_have_count(3)
+    await expect(p.locator(".note.ok")).to_contain_text("deadline")
+    await p.click(".page >> text=Tugatish")
+    await p.fill("textarea", "reliable, look forward to")
+    await p.click("text=Savol tuzish")
+    await expect(p.locator(".word")).to_have_count(2)
+
+
+async def shadow_flow(browser, base):
+    p = await person(browser, base, "Shadow")
+    await visit(p, "shadowing/silence")
+    await answer(p, "I used to be afraid")
+    await p.click("text=Keyingi yozuvga")
+    await expect(p.locator("#toast")).to_contain_text("4 martadan")
+    # The fake microphone beeps without a break, so every turn runs to the 9 s cap: one turn is played for real, the rest are marked done.
+    await p.locator("text=4 marta takrorlash").first.click()
+    await expect(p.locator(".dots").first.locator(".on")).to_have_count(1, timeout=15000)
+    await p.evaluate("() => document.querySelectorAll('.dots i').forEach(d => d.classList.add('on'))")
+    await p.click("text=Keyingi yozuvga")
+    await answer(p, await p.locator(".page .read").inner_text())
+    await p.wait_for_selector("text=O‘sish: +")
+
+
+async def talk_flow(browser, base):
+    p = await person(browser, base, "Talk")
+    await visit(p, "talk/daily")
+    await answer(p, "I'd rather cook than eat out")
+    await expect(p.locator(".msg")).to_have_count(3)
+    await expect(p.locator(".page")).to_contain_text("1 ta")
+    await visit(p, "general/shopping/8")
+    await p.click("text=Mavzuni tugatish")
+    await expect(p.locator(".step-card").nth(7)).to_contain_text("Bajarildi")
+    await visit(p, "general/shopping/6")
+    await answer(p, "That phone cost an arm and a leg")
+    await p.wait_for_selector(".note.ok")
+    await visit(p, "public/hook")
+    await answer(p, "Imagine a world where nobody is afraid")
+    await p.wait_for_selector("text=Natija")
+    await visit(p, "mind")
+    await p.click(".trust button >> nth=3")
+    await expect(p.locator(".trust .on")).to_have_count(4)
+    await visit(p, "videos/answer-shape")
+    await p.fill("textarea", "Answer, reason, example.")
+    await p.click("text=Darsni tugatdim")
+    await p.wait_for_selector("text=Dars tugatilgan")
+    await visit(p, "growth")
+    await expect(p.locator(".page")).to_contain_text("4 / 5")
+    await expect(p.locator(".page")).to_contain_text("1 / 2")
+
+
+async def mentor_flow(browser, base):
+    p = await person(browser, base, "Ustoz")
+    with sqlite3.connect(pathlib.Path(DATA) / "speakinglab.db", timeout=10) as con:
+        con.execute("UPDATE users SET role='mentor' WHERE email='ustoz@example.com'")
+    con.close()
+    await p.reload()
+    await visit(p, "growth")
+    await p.wait_for_selector("text=Topshiriq berish")
+    await p.fill("textarea", "Yaxshi boshlading.")
+    await p.click("text=Xabar yuborish")
+    await p.wait_for_selector(".msg")
+    await p.get_by_label("Topshiriq", exact=True).fill("Part 1: Music")
+    await p.click("text=Topshirish")
+    await expect(p.locator("#toast")).to_contain_text("yuborildi")
+    if SHOTS:
+        await p.screenshot(path=SHOTS / "mentor.png", full_page=True)
+
+
+async def ai_flow(browser, base):
+    p = await person(browser, base, "Aibek")
+    await visit(p, "start/part3/useful-object")
+    await p.click(".mic >> text=Start")
+    for i in range(4):
+        await expect(p.locator(".page")).to_contain_text(f"Savol {i + 1} / 4")
+        await p.wait_for_selector(".mic.live")
+        await p.wait_for_timeout(3300 if i == 0 else 400)
+        await p.click(".mic >> text=Tugatdim")
+    for text in ("Pronunciation", "6.5", "th tovushi", "Band 8.5 varianti", "Fikring aniq", "Xatolar"):
+        await expect(p.locator(".page")).to_contain_text(text)
+    if SHOTS:
+        await p.screenshot(path=SHOTS / "ai-result.png", full_page=True)
+    await visit(p, "topics/part3")
+    await expect(p.locator(".page")).to_contain_text("Oxirgi ball: 6.0")
+    await visit(p, "grammar/ielts")
+    await expect(p.locator(".page")).to_contain_text("Nutqingdan 1 ta xato keldi")
+    await visit(p, "talk")
+    await expect(p.locator(".msg")).to_have_count(1)
+    await p.click(".mic >> text=Gapirish")
+    await p.wait_for_selector(".mic.live")
+    await p.wait_for_timeout(400)
+    await p.click(".mic >> text=Tugatdim")
+    await expect(p.locator(".msg")).to_have_count(3)
+    await expect(p.locator(".split")).to_contain_text("If I had")
+    await visit(p, "structures/ielts")
+    await p.click("text=Ovozda gap tuzish")
+    await p.wait_for_selector(".mic.live")
+    await p.wait_for_timeout(400)
+    await p.click(".mic >> text=Tugatdim")
+    await expect(p.locator(".note.ok")).to_contain_text("Zo‘r gap")
+    await visit(p, "vocab")
+    await p.fill("textarea", "reliable")
+    await p.click("text=Savol tuzish")
+    await expect(p.locator(".page")).to_contain_text("Who do you trust most?")
+
+
+async def fallback_flow(browser, base):
+    """A browser without speech recognition, then one without a microphone: the learner types what they said."""
+    p = await person(browser, base, "Yozuvchi")
+    await p.evaluate("() => { window.SpeechRecognition = window.webkitSpeechRecognition = undefined }")
+    await visit(p, "public/hook")
+    await p.click("text=Nutqni boshlash")
+    await p.wait_for_timeout(600)
+    await p.click("text=Tugatdim")
+    await p.fill(".mic textarea", "Imagine a world without fear")
+    await p.click("text=Davom etish")
+    await p.wait_for_selector("text=Natija")
+    await p.evaluate("() => { navigator.mediaDevices.getUserMedia = async () => { throw new DOMException('', 'NotAllowedError') } }")
+    await visit(p, "public/persuade")
+    await p.click("text=Nutqni boshlash")
+    await expect(p.locator(".mic")).to_contain_text("ruxsat")
+    await visit(p, "account")
+    await p.get_by_label("Hozirgi parol").fill("password1")
+    await p.get_by_label("Yangi parol").fill("password2")
+    await p.click("text=Saqlash")
+    await expect(p.locator("#toast")).to_contain_text("almashtirildi")
+
+
+async def call_flow(browser, base):
+    a, b = await person(browser, base, "Aziza"), await person(browser, base, "Malika")
+    for p in (a, b):
+        await visit(p, "partner")
+        await p.locator("form label.f select").first.select_option("female")
+        await p.check("text=Show me to other students")
+        await p.click("text=Profilni saqlash")
+        await expect(p.locator("#toast")).to_contain_text("saqlandi")
+    await visit(a, "home")
+    await visit(a, "partner")
+    await a.locator("li", has_text="Malika").get_by_text("Taklif yuborish").click()
+    await b.click("text=Qabul qilish")
+    for p in (b, a):
+        await p.click("text=Suhbatga kirish")
+        await p.click("text=Suhbatni boshlash")
+    await expect(a.locator(".page")).to_contain_text("Malika bilan ulanding", timeout=20000)
+    await expect(b.locator(".page")).to_contain_text("Aziza bilan ulanding", timeout=20000)
+    await a.click("text=Tugatish")
+    await expect(b.locator(".page")).to_contain_text("chiqib ketdi")
+    await a.click("text=We spoke")
+
+
+def serve(**env):
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", **env}
+    return subprocess.Popen([sys.executable, "-m", "uvicorn", "backend.main:app", "--port", str(port), "--log-level", "warning"], cwd=ROOT, env=env), f"http://localhost:{port}"
+
+
+async def main():
+    fake = ThreadingHTTPServer(("127.0.0.1", 0), FakeOpenAI)
+    threading.Thread(target=fake.serve_forever, daemon=True).start()
+    srv, base = serve(DATA_DIR=DATA, OPENAI_API_KEY="")
+    srv2, smart = serve(DATA_DIR=tempfile.mkdtemp(), OPENAI_API_KEY="fake", OPENAI_BASE_URL=f"http://127.0.0.1:{fake.server_port}/v1")
+    try:
+        for url in (base, smart):
+            for _ in range(60):
+                try:
+                    urllib.request.urlopen(url, timeout=1)
+                    break
+                except OSError:
+                    await asyncio.sleep(0.25)
+        async with async_playwright() as pw:
+            br = await pw.chromium.launch(channel="chrome", args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--autoplay-policy=no-user-gesture-required"])
+            jobs = {"desktop": sweep(br, base, "Desktop", {"width": 1360, "height": 850}), "phone": sweep(br, base, "Phone", {"width": 390, "height": 844}),
+                    "exam": exam_flow(br, base), "drills": drill_flow(br, base), "shadowing": shadow_flow(br, base), "talk": talk_flow(br, base), "mentor": mentor_flow(br, base),
+                    "call": call_flow(br, base), "ai": ai_flow(br, smart), "fallback": fallback_flow(br, base)}
+            res = await asyncio.gather(*jobs.values(), return_exceptions=True)
+            await br.close()
+    finally:
+        srv.terminate()
+        srv2.terminate()
+    for name, r in zip(jobs, res):
+        print("FAIL" if isinstance(r, BaseException) else "ok  ", name, str(r)[:900] if isinstance(r, BaseException) else "")
+    print("console errors:", *(errors or ["none"]), sep="\n  ")
+    sys.exit(1 if errors or any(isinstance(r, BaseException) for r in res) else 0)
+
+
+asyncio.run(main())

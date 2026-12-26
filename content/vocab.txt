@@ -1,0 +1,81 @@
+// w: so'z | ma'no | misol (har mavzuda 12 ta) ; q: savol
+## work-life | Work and career
+uz: Ish va karyera
+w: deadline | muddat | I work better with a deadline.
+w: colleague | hamkasb | My colleague helped me.
+w: promotion | lavozim oshishi | She got a promotion.
+w: burnout | kasbiy charchash | Burnout is a real problem.
+w: flexible | moslashuvchan | I have flexible hours.
+w: teamwork | jamoaviy ish | Teamwork makes it easier.
+w: well-paid | yaxshi haq to‘lanadigan | It's a well-paid job.
+w: motivate | ruhlantirmoq | What motivates you?
+w: skill | ko‘nikma | It's a useful skill.
+w: salary | maosh | The salary isn't everything.
+w: responsibility | mas’uliyat | I like having responsibility.
+w: work from home | uydan ishlamoq | I work from home on Fridays.
+q: What would your ideal job look like?
+q: What makes people unhappy at work?
+## health | Health and habits
+uz: Salomatlik va odatlar
+w: balanced diet | muvozanatli ovqatlanish | A balanced diet is important.
+w: work out | mashq qilmoq | I work out twice a week.
+w: sedentary | kamharakat | Office workers have a sedentary life.
+w: junk food | zararli yegulik | I've cut down on junk food.
+w: get in shape | formaga kirmoq | I want to get in shape.
+w: stress | zo‘riqish | Stress affects sleep.
+w: sleep deprived | uyqusi yetmagan | Students are often sleep deprived.
+w: check-up | tibbiy ko‘rik | I have a check-up every year.
+w: immune system | immunitet | Sport helps your immune system.
+w: cut down on | kamaytirmoq | I should cut down on sugar.
+w: mental health | ruhiy salomatlik | Mental health matters.
+w: energetic | g‘ayratli | I feel more energetic now.
+q: How do you look after your health?
+q: Why do so many people have unhealthy habits?
+## education | Education
+uz: Ta’lim
+w: tuition fees | o‘qish to‘lovi | Tuition fees are high.
+w: curriculum | o‘quv dasturi | The curriculum is out of date.
+w: scholarship | stipendiya, grant | She won a scholarship.
+w: critical thinking | tanqidiy fikrlash | Schools should teach critical thinking.
+w: learn by heart | yod olmoq | We had to learn by heart.
+w: drop out | o‘qishni tashlab ketmoq | Some students drop out.
+w: graduate | bitirmoq | I'll graduate next year.
+w: assignment | topshiriq | The assignment is due on Monday.
+w: distance learning | masofaviy ta’lim | Distance learning suits me.
+w: discipline | intizom | It takes discipline.
+w: curiosity | qiziquvchanlik | Children are full of curiosity.
+w: lifelong learning | umrbod ta’lim | I believe in lifelong learning.
+q: What should schools teach that they don't teach now?
+q: How was your own school experience?
+## technology | Technology
+uz: Texnologiya
+w: artificial intelligence | sun’iy intellekt | Artificial intelligence is changing jobs.
+w: user-friendly | foydalanishga qulay | The app is user-friendly.
+w: privacy | shaxsiy daxlsizlik | I worry about privacy.
+w: up to date | zamonaviy, yangilangan | Keep your software up to date.
+w: social media | ijtimoiy tarmoqlar | Social media takes too much time.
+w: automate | avtomatlashtirmoq | Factories automate simple tasks.
+w: digital | raqamli | We live in a digital world.
+w: keep up with | ortda qolmaslik | It's hard to keep up with technology.
+w: breakthrough | katta kashfiyot | It was a medical breakthrough.
+w: device | qurilma | How many devices do you own?
+w: misinformation | yolg‘on ma’lumot | Misinformation spreads quickly.
+w: rely on | tayanmoq | We rely on the internet.
+q: How has technology changed your daily life?
+q: What worries you about new technology?
+## city-life | City life
+uz: Shahar hayoti
+w: traffic jam | tirbandlik | I was in a traffic jam.
+w: public transport | jamoat transporti | Public transport is cheap.
+w: affordable | hamyonbop | We need affordable housing.
+w: skyscraper | osmono‘par bino | They're building a skyscraper.
+w: green space | yashil hudud | Every city needs green space.
+w: overcrowded | haddan tashqari gavjum | Buses are overcrowded.
+w: cost of living | yashash xarajatlari | The cost of living is rising.
+w: facilities | sharoit, inshootlar | The sports facilities are great.
+w: suburb | shahar chekkasi | We live in a suburb.
+w: commute | ishga qatnamoq | I commute by metro.
+w: nightlife | tungi hayot | The nightlife is exciting.
+w: diverse | rang-barang | The city is very diverse.
+q: What are the best and worst things about living in a city?
+q: How would you improve your city?

@@ -1,0 +1,384 @@
+// ## id | sarlavha | kategoriya ; p: savollar ; w: so'z | ma'no | 3 misol ; s: struktura | misol ; m: model javob ; t3: Part 3 savoli
+## inspiring-person | Describe a person who has inspired you | People
+uz: Ilhomlantirgan inson
+p: who this person is
+p: how you know them
+p: what they have done
+p: and explain why they have inspired you
+w: role model | o‘rnak bo‘ladigan inson | My aunt has always been my role model. | Every teenager needs a good role model. | He never planned to become a role model.
+w: look up to | havas qilmoq, hurmat qilmoq | I really look up to my coach. | Who do you look up to in your family? | Younger pupils look up to her.
+w: determined | qat’iyatli | She was determined to finish her degree. | He's the most determined person I know. | You have to be determined to run a marathon.
+w: down-to-earth | kamtarin, sodda | Despite his success, he's very down-to-earth. | I like her because she's so down-to-earth. | A down-to-earth boss is easy to talk to.
+w: selfless | fidoyi, o‘zini o‘ylamaydigan | Nurses are some of the most selfless people. | It was a selfless decision. | My grandmother is completely selfless.
+w: overcome | yengib o‘tmoq | She had to overcome a lot of prejudice. | How did you overcome your fear? | We can overcome this together.
+w: setback | muvaffaqiyatsizlik, to‘siq | Losing his job was a serious setback. | Every setback taught her something. | It was only a small setback.
+w: work ethic | mehnatsevarlik | He has an incredible work ethic. | Her work ethic rubbed off on me. | A strong work ethic matters more than talent.
+w: mentor | ustoz, yo‘l ko‘rsatuvchi | My first manager became my mentor. | A good mentor asks questions. | I still call my old mentor for advice.
+w: compassionate | mehribon, hamdard | She's a compassionate doctor. | We need more compassionate leaders. | He's strict but compassionate.
+w: resilient | bardoshli | Children are surprisingly resilient. | She became more resilient after that year. | You need to be resilient in business.
+w: make a difference | ijobiy o‘zgarish qilmoq | He wanted to make a difference in his village. | Small donations make a difference. | Teachers really make a difference.
+w: against all odds | barcha qiyinchiliklarga qaramay | Against all odds, she won. | He recovered against all odds. | They built the school against all odds.
+w: lead by example | shaxsiy namuna ko‘rsatmoq | Good parents lead by example. | Captains should lead by example. | You can't just give orders; lead by example.
+w: genuine | samimiy, chin | He has a genuine interest in people. | Her kindness is genuine. | It was a genuine mistake.
+w: persevere | qat’iyat bilan davom etmoq | If you persevere, you'll see results. | She decided to persevere with her studies. | It's hard to persevere on your own.
+w: influential | ta’sirli | He's an influential figure in our town. | She was influential in changing the rules. | It's an influential book.
+w: humble | kamtar | He stayed humble after winning. | She comes from a humble background. | Be humble enough to ask for help.
+w: outlook | dunyoqarash | She has a positive outlook on life. | That trip changed my outlook. | His outlook is very practical.
+w: devote | bag‘ishlamoq | She decided to devote her life to teaching. | I devote an hour a day to reading. | They devote all their energy to the project.
+s: The person I'd like to talk about is … | The person I'd like to talk about is my chemistry teacher.
+s: I first got to know … when … | I first got to know him when I was fourteen.
+s: What makes … special is that … | What makes her special is that she never complains.
+s: If it hadn't been for …, I wouldn't have … | If it hadn't been for her, I wouldn't have applied.
+s: … is the kind of person who … | He is the kind of person who remembers everyone's name.
+s: Not only does …, but … also … | Not only does she teach, but she also runs a charity.
+s: What struck me most was … | What struck me most was how calm he was.
+s: used to … | He used to walk an hour to school.
+s: Despite …ing, … | Despite having very little money, she helped others.
+s: The more I …, the more I … | The more I learned about him, the more I respected him.
+s: Looking back, I realise … | Looking back, I realise how patient she was.
+s: Thanks to …, I've become … | Thanks to him, I've become more confident.
+s: It was … who … | It was my aunt who taught me to read.
+s: had to … in order to … | She had to work nights in order to pay for university.
+s: I'd love to be as … as … | I'd love to be as resilient as she is.
+m: The person I'd like to talk about is my aunt Nilufar, who's been a role model for me since I was about ten. She's a nurse in a small town, and I got to know her really well when I spent my summers at her house. What makes her special is her work ethic. She lost her husband quite young, which was a huge setback, and she had two children to bring up. A lot of people told her to give up her job, but she was determined to carry on. She worked nights in order to study during the day, and against all odds she became the head nurse of her hospital. What struck me most was that she never complained. She's really down-to-earth, so if you praise her, she just laughs and changes the subject. She's inspired me because she leads by example. When I was preparing for my university exams, I failed a practice test and wanted to quit. She didn't give me a big speech. She just told me about the exam she'd failed twice. If it hadn't been for her, I wouldn't have tried again. So now, whenever something goes wrong, I ask myself what she would do, and that's completely changed my outlook on life.
+m: I'm going to tell you about my old football coach, Mr Karimov. I first met him when I was thirteen, and to be honest, I was a terrible player back then. He's in his sixties now, and he's coached kids in our neighbourhood for about thirty years, completely for free. So he's pretty selfless. What he's done is quite simple, really. He's given hundreds of boys and girls somewhere to go after school. He knows every single name, and he'll call your parents if you miss training. The thing I remember most is one match we lost seven–nil. We were all expecting him to shout at us. Instead, he bought everyone an ice cream and asked each of us to name one thing we'd done well. I couldn't think of anything, so he told me mine: I was the only one still running at the end. That really stayed with me. He's inspired me because he showed me that you don't have to be famous to make a difference. You just have to turn up every day and genuinely care about people. These days I help out with the younger team at weekends, and I try to be as patient with them as he was with me.
+t3: What qualities make someone a good role model for young people?
+t3: Do you think celebrities have a responsibility to set a good example?
+t3: Are people today inspired by different kinds of people than in the past?
+t3: Can failure be more inspiring than success?
+
+## peaceful-place | Describe a peaceful place you like to visit | Places
+uz: Osoyishta joy
+p: where it is
+p: how often you go there
+p: what you do there
+p: and explain why you find it peaceful
+w: tranquil | osoyishta | The lake is tranquil in the morning. | We found a tranquil corner. | It's a tranquil little village.
+w: off the beaten track | odamlar kam boradigan joy | The café is off the beaten track. | We like holidays off the beaten track. | It's off the beaten track, so it's never busy.
+w: unwind | dam olmoq, bo‘shashmoq | I go there to unwind after work. | Music helps me unwind. | You need time to unwind.
+w: scenery | manzara | The scenery is breathtaking. | We stopped to admire the scenery. | I miss the mountain scenery.
+w: hustle and bustle | shovqin-suron, tirbandlik | I need a break from the hustle and bustle. | She loves the hustle and bustle of the city. | It's far from the hustle and bustle.
+w: secluded | xilvat | They found a secluded beach. | The garden is quite secluded. | We stayed in a secluded cottage.
+w: stroll | sayr qilmoq | We often stroll along the river. | Let's go for a stroll. | I like to stroll there in the evening.
+w: breathtaking | hayratlanarli go‘zal | The view was breathtaking. | It's a breathtaking landscape. | The sunset there is breathtaking.
+w: recharge my batteries | kuch yig‘moq | I go there to recharge my batteries. | A weekend away helps me recharge my batteries. | I need to recharge my batteries before exams.
+w: atmosphere | muhit | It has a calm atmosphere. | I love the atmosphere there at night. | The atmosphere was friendly.
+w: nestled | (tog‘lar orasida) joylashgan | It's a village nestled in the hills. | The house is nestled among trees. | The café is nestled behind the library.
+w: unspoilt | tabiiyligi buzilmagan | The coast is still unspoilt. | We walked through unspoilt forest. | It's one of the few unspoilt valleys left.
+w: within walking distance | piyoda yetsa bo‘ladigan | It's within walking distance of my flat. | Everything is within walking distance. | Is the park within walking distance?
+w: soothing | tinchlantiruvchi | The sound of water is soothing. | She has a soothing voice. | I find rain very soothing.
+w: shade | soya | We sat in the shade. | The trees give plenty of shade. | It's cooler in the shade.
+w: overlook | (tepadan) ko‘rinib turmoq | The benches overlook the river. | Our rooms overlook the garden. | I like places that overlook the city.
+w: clear my head | fikrni tiniqlashtirmoq | I walk there to clear my head. | I needed some air to clear my head. | Running helps me clear my head.
+w: hidden gem | kam odam biladigan ajoyib joy | That café is a hidden gem. | We discovered a hidden gem. | The museum is a real hidden gem.
+w: birdsong | qushlar sayrashi | I woke up to birdsong. | All you hear is birdsong. | The birdsong is loudest in spring.
+w: switch off | xayolni ishdan uzmoq | It's the only place where I can switch off. | I find it hard to switch off. | Switch off for an hour and relax.
+s: There's a place I keep going back to: … | There's a place I keep going back to: a small park by the canal.
+s: It's located … | It's located about ten minutes from my house.
+s: I tend to go there when … | I tend to go there when I'm stressed.
+s: What I like most about it is … | What I like most about it is the silence.
+s: It's so … that … | It's so quiet that you can hear the leaves.
+s: The moment I …, I … | The moment I sit down, I feel calmer.
+s: It gives me a chance to … | It gives me a chance to think.
+s: Unlike …, it … | Unlike the main park, it has no loud music.
+s: There's something … about … | There's something magical about the light there.
+s: I could spend hours …ing | I could spend hours watching the water.
+s: whether it's … or … | I go there all year, whether it's sunny or snowing.
+s: It reminds me of … | It reminds me of my grandparents' garden.
+s: You're surrounded by … | You're surrounded by old trees.
+s: It's one of the few places where … | It's one of the few places where I forget my phone.
+s: I'd recommend it to anyone who … | I'd recommend it to anyone who needs a break.
+m: I'd like to describe a small botanical garden that's within walking distance of my flat. Most people in my city have never heard of it, so it's a bit of a hidden gem. It's nestled behind the university, and you have to go through a narrow gate to get in. I go there about once a week, usually on Sunday mornings when it's practically empty. I don't do anything exciting there, to be honest. I normally take a book and a coffee, find a bench in the shade and just sit. Sometimes I read, but quite often I end up watching the birds or having a slow stroll around the pond. As for why I find it peaceful, I think it's mainly the contrast. I live on a really busy road, so I'm surrounded by the hustle and bustle all week. The moment I walk through that gate, the traffic disappears and all you can hear is birdsong. It's also one of the few places where I can switch off completely. I actually have a rule that my phone stays in my bag. After an hour there I feel like a different person, and it helps me clear my head before a new week starts. I just hope it stays a secret.
+m: The place that comes to mind is my grandparents' village up in the mountains. It's about three hours from the city, and it's really off the beaten track; the last part of the road isn't even paved. I used to go there every summer as a child, but now I only manage it two or three times a year. When I'm there, life slows down. I help my grandfather in the orchard in the morning, and in the evening we sit on the terrace, which overlooks the whole valley, and drink tea. The scenery is breathtaking, especially when the sun goes down and the mountains turn pink. Why do I find it so peaceful? Partly it's the nature, because the valley is still unspoilt and the sound of the river is incredibly soothing. But mostly, I think, it's the people. Nobody is in a hurry. If you meet a neighbour, you stop and talk for twenty minutes. There's hardly any phone signal either, which annoyed me when I was a teenager, but now it's the thing I like most. I always go back to the city feeling as if I've recharged my batteries, and I start planning my next visit on the bus home.
+t3: Why do people in big cities need quiet places?
+t3: Should governments spend more money on parks or on housing?
+t3: Is it becoming harder to find peaceful places?
+t3: How does the place where people live affect their character?
+
+## useful-object | Describe an object you use every day | Objects
+uz: Har kungi buyum
+p: what it is
+p: how you got it
+p: what you use it for
+p: and explain why it is important to you
+w: come in handy | asqotmoq | A torch can come in handy. | Those skills will come in handy. | It might come in handy one day.
+w: durable | chidamli | The case is very durable. | I prefer durable shoes. | It's made of durable plastic.
+w: sentimental value | xotira sifatidagi qadr | The ring has sentimental value. | It's cheap, but it has sentimental value. | I keep it for its sentimental value.
+w: portable | olib yurishga qulay | It's a portable speaker. | I need something portable. | The best thing is that it's portable.
+w: worn out | eskirib ketgan | The strap is worn out. | My old bag was worn out. | It looks worn out, but it works.
+w: can't do without | …siz yashay olmaslik | It's something I can't do without. | I can't do without my glasses. | We can't do without the internet now.
+w: gadget | qurilma | It's my favourite gadget. | He buys every new gadget. | This gadget saves me time.
+w: second-hand | ishlatilgan | I bought it second-hand. | Second-hand books are cheaper. | It was a second-hand laptop.
+w: practical | amaliy, qulay | It was a practical gift. | It isn't pretty, but it's practical. | I'm a practical person.
+w: get rid of | qutulmoq, tashlab yubormoq | I'd never get rid of it. | We should get rid of old clothes. | It's hard to get rid of things.
+w: value for money | puliga arziydigan | It was great value for money. | This phone is good value for money. | I always look for value for money.
+w: last | (uzoq) xizmat qilmoq | Good shoes last for years. | The battery doesn't last long. | How long will it last?
+w: lightweight | yengil | It's lightweight and small. | I want a lightweight jacket. | The frame is lightweight.
+w: attached to | bog‘lanib qolgan | I'm very attached to it. | She's attached to her old car. | You get attached to small things.
+w: replace | almashtirmoq | I could never replace it. | It's time to replace the battery. | They offered to replace it for free.
+w: scratch | tirnalgan iz | There's a scratch on the back. | It has one tiny scratch. | Every scratch tells a story.
+w: feature | xususiyat | My favourite feature is the timer. | It has one useful feature. | Which feature do you use most?
+w: reliable | ishonchli | It's old but reliable. | I need a reliable alarm. | She's a reliable friend.
+w: hand down | meros qoldirmoq | My father plans to hand down his watch. | Families hand down recipes. | I'd like to hand down this book.
+w: carry around | yonida olib yurmoq | I always carry around a charger too. | It's heavy to carry around. | I don't like to carry around cash.
+s: It might sound …, but … | It might sound boring, but it's my notebook.
+s: I've had it for … | I've had it for six years.
+s: It was given to me by … | It was given to me by my brother.
+s: It's made of … | It's made of steel.
+s: I mainly use it to … | I mainly use it to plan my day.
+s: Without it, I'd … | Without it, I'd forget everything.
+s: It's not the … that matters, it's … | It's not the price that matters, it's the memory.
+s: No matter where I go, … | No matter where I go, I take it with me.
+s: It saves me from …ing | It saves me from buying plastic bottles.
+s: It's about the size of … | It's about the size of a paperback.
+s: Even though …, … | Even though it's old, it works perfectly.
+s: I've got used to …ing | I've got used to carrying it everywhere.
+s: If I lost it, I'd … | If I lost it, I'd be really upset.
+s: The reason why … is that … | The reason why I like it is that it's simple.
+s: It turned out to be … | It turned out to be the best gift I've ever had.
+m: It might sound a bit boring, but the object I'd like to describe is my water bottle. It's a dark green metal one, about the size of a small umbrella, and it's covered in stickers from places I've visited. It was given to me by my sister when I started university, so I've had it for about four years. At first I thought it was a strange present, but it turned out to be one of the most practical things I own. I use it for everything, really: cold water in summer, tea in winter. It keeps drinks hot for about eight hours, and that's its best feature. No matter where I go, I carry it around with me. The reason why it's important to me is partly practical. It saves me from buying plastic bottles every day, so it's good for my wallet and for the environment. But it also has sentimental value. There's a big scratch on one side from when I dropped it on a hike with my best friends, and whenever I see it, I remember that day. It's a bit worn out now, and my sister has offered to replace it, but I'd never get rid of it. I'm far too attached to it.
+m: The thing I use most, apart from my phone, is an old wristwatch that used to belong to my grandfather. It's quite simple: a white face, thin black numbers and a brown leather strap. He gave it to me on my eighteenth birthday, just before I moved to the city to study. Obviously, I use it to tell the time, but it does more than that. If I check the time on my phone, I see ten messages and lose half an hour. With a watch, I look at it and get back to work. So it actually helps me concentrate, which came in handy during my final exams. It's also incredibly reliable. It's older than I am, and I've only had to change the strap once. They just don't make things to last like that any more. As for why it matters to me, my grandfather wore it every day for thirty years as a train driver, and he was never late. When I put it on, I feel I should be a bit more like him. It wouldn't be worth much if I sold it, but if I lost it, I'd be heartbroken. One day I hope to hand it down to my own children.
+t3: Why do some people buy things they don't need?
+t3: Are modern products made as well as older ones?
+t3: How has technology changed the objects people use at home?
+t3: Should people repair things instead of replacing them?
+
+## memorable-journey | Describe a journey that didn't go as planned | Experiences & Events
+uz: Rejadagidek bo‘lmagan sayohat
+p: where you were going
+p: who you were with
+p: what went wrong
+p: and explain how you felt about it
+w: get stuck | tiqilib qolmoq | We didn't want to get stuck in traffic. | You can get stuck there for hours. | I always get stuck behind lorries.
+w: break down | buzilib qolmoq | The bus could break down at any time. | Old cars break down a lot. | I was afraid it would break down again.
+w: in the middle of nowhere | huvullagan joyda | We stopped in the middle of nowhere. | The station is in the middle of nowhere. | I was lost in the middle of nowhere.
+w: delay | kechikish | There was a three-hour delay. | The delay ruined our plans. | They apologised for the delay.
+w: panic | vahima qilmoq | Try not to panic. | I started to panic. | There's no need to panic.
+w: stranded | yo‘lda qolib ketgan | We were stranded at the airport. | Hundreds of people were stranded. | I didn't want to be stranded overnight.
+w: improvise | sharoitga qarab ish tutmoq | We had to improvise. | Good teachers know how to improvise. | With no map, you improvise.
+w: see the funny side | kulgili tomonini ko‘rmoq | Later we could see the funny side. | She didn't see the funny side. | It took me a week to see the funny side.
+w: itinerary | sayohat rejasi | We had a detailed itinerary. | The itinerary was too full. | He emailed me the itinerary.
+w: exhausted | holdan toygan | We arrived exhausted. | I was too exhausted to eat. | Everyone looked exhausted.
+w: set off | yo‘lga chiqmoq | We set off at dawn. | Let's set off early. | They set off without me.
+w: miss the connection | keyingi reysga ulgurmaslik | We were going to miss the connection. | If you're late, you'll miss the connection. | I didn't want to miss the connection.
+w: stranger | notanish odam | A stranger helped us. | I was a stranger there. | Never be rude to a stranger.
+w: blessing in disguise | oxiri baxayr bo‘lgan yomonlik | The delay was a blessing in disguise. | Losing that job was a blessing in disguise. | It turned into a blessing in disguise.
+w: shiver | titramoq | I began to shiver. | We sat there and tried not to shiver. | The cold made her shiver.
+w: relief | yengillik | What a relief! | I felt a huge relief. | It was a relief to get home.
+w: hitchhike | yo‘l-yo‘lakay mashinada ketmoq | We decided to hitchhike. | It isn't safe to hitchhike alone. | They used to hitchhike everywhere.
+w: spare | zaxira | We had no spare tyre. | Take a spare battery. | I keep a spare key.
+w: unforgettable | unutilmas | It was an unforgettable night. | The food was unforgettable. | She's had an unforgettable year.
+w: go wrong | xato ketmoq | What could go wrong? | Things go wrong all the time. | Something had to go wrong.
+s: We were supposed to … | We were supposed to arrive at noon.
+s: Just as we were about to …, … | Just as we were about to leave, it started to snow.
+s: had + past participle | By then the last train had left.
+s: It wasn't until … that … | It wasn't until midnight that help arrived.
+s: We ended up …ing | We ended up sleeping in the car.
+s: To make matters worse, … | To make matters worse, my phone died.
+s: I couldn't help …ing | I couldn't help laughing.
+s: There was nothing we could do but … | There was nothing we could do but wait.
+s: At first …, but gradually … | At first I was angry, but gradually I relaxed.
+s: I've never been so … in my life | I've never been so cold in my life.
+s: By the time …, … | By the time we got there, it was dark.
+s: If we had …, we would have … | If we had left earlier, we would have caught it.
+s: Luckily, … | Luckily, a farmer stopped to help.
+s: In the end, … | In the end, everything worked out.
+s: I wish we had … | I wish we had taken more food.
+m: I'm going to talk about a trip to the mountains with three of my university friends about two years ago. We were supposed to drive up on Friday afternoon, have dinner at a guest house and go hiking the next morning. We'd planned everything; one of my friends had even printed an itinerary. Well, we set off late, and just as we were about to reach the last village, the car broke down in the middle of nowhere. To make matters worse, it had started to snow and none of us had a phone signal. I must admit I began to panic a little. There was nothing we could do but put on every piece of clothing we had and wait. It wasn't until about ten o'clock that an old farmer drove past on his tractor. He was a complete stranger, but he took us home, and his wife gave us soup and blankets. We ended up staying there the whole weekend. At first I was really disappointed, but now I think it was a blessing in disguise. We learned to make bread, we heard amazing stories, and we're still in touch with that family. If the car hadn't broken down, it would have been just another trip. Instead, it was unforgettable.
+m: The journey I remember best is one I made with my mother when I was sixteen. We were flying to visit my uncle, and it was my very first time on a plane, so I was over the moon. The plan was simple: one short flight, two hours at the airport, and then a second flight. The problem was that our first plane had a four-hour delay because of fog. By the time we landed, the second one had already left, and we were stranded in a huge airport where we didn't really speak the language. My mother looked exhausted, and she just sat down on her suitcase. That's when I realised it was my turn to do something. I'd only ever used my English in class, but I went up to the information desk and explained the situation. My hands were actually shaking. The woman was really kind, and twenty minutes later we had new tickets and a hotel room for the night. What a relief that was! How did I feel about it? Terrified at first, then incredibly proud. My mother still tells that story to everyone. And honestly, it's the reason I started taking English seriously, because it was the first time the language had been useful in real life.
+t3: Why do some people enjoy travelling without a plan?
+t3: How has technology changed the way people travel?
+t3: Do difficult experiences bring people closer together?
+t3: Will people travel more or less in the future?
+
+## relaxing-hobby | Describe a hobby you would like to spend more time on | Activities & Hobbies
+uz: Sevimli mashg‘ulot
+p: what it is
+p: when you started it
+p: why you don't have enough time for it
+p: and explain why you would like to do it more
+w: take up | (mashg‘ulot) boshlamoq | I'd like to take up painting. | She decided to take up tennis. | It's never too late to take up a hobby.
+w: hooked on | qiziqib, bog‘lanib qolgan | I got hooked on it immediately. | He's hooked on chess. | You'll be hooked on it in a week.
+w: therapeutic | ruhni davolovchi | Gardening is therapeutic. | I find cooking therapeutic. | It has a therapeutic effect.
+w: creative outlet | ijodiy mashg‘ulot | Everyone needs a creative outlet. | It's my only creative outlet. | Photography is a great creative outlet.
+w: get the hang of | o‘rganib olmoq | It took months to get the hang of it. | You'll soon get the hang of it. | I never managed to get the hang of skating.
+w: rewarding | mamnuniyat beruvchi | It's a rewarding hobby. | Teaching is hard but rewarding. | The result is really rewarding.
+w: beginner | boshlovchi | I'm still a beginner. | It's perfect for a beginner. | Every expert was a beginner once.
+w: squeeze in | vaqt topib ulgurmoq | I try to squeeze in some practice. | Can you squeeze in a lesson? | It's hard to squeeze in a hobby.
+w: commitment | majburiyat | A dog is a big commitment. | It's a serious commitment. | Learning music takes commitment.
+w: patience | sabr | It requires patience. | I don't have the patience for it. | Knitting taught me patience.
+w: rusty | mahoratini yo‘qotgan | My skills are rusty. | I felt a bit rusty. | You get rusty without practice.
+w: absorbed | berilib ketgan | I get completely absorbed in it. | He was absorbed in his work. | She looked absorbed in the puzzle.
+w: sense of achievement | yutuq hissi | It gives me a sense of achievement. | There's a real sense of achievement. | I miss that sense of achievement.
+w: from scratch | noldan | I make everything from scratch. | He learned it from scratch. | We started from scratch.
+w: put off | kechiktirmoq | I always put off practising. | Don't put off your dreams. | We had to put off the class.
+w: passion | ishtiyoq | It's a real passion of mine. | She has a passion for dance. | He turned his passion into a job.
+w: screen time | ekran qarshisidagi vaqt | It reduces my screen time. | I want less screen time. | My screen time is embarrassing.
+w: equipment | jihozlar | You don't need much equipment. | The equipment is expensive. | I borrowed the equipment.
+w: like-minded | hamfikr | I met like-minded people. | It's nice to be with like-minded friends. | The club is full of like-minded students.
+w: juggle | bir nechta ishni birga olib bormoq | I have to juggle work and study. | It's hard to juggle everything. | Parents juggle a lot of tasks.
+s: I've always been into … | I've always been into music.
+s: I took it up when … | I took it up when I was at school.
+s: I wish I had more time to … | I wish I had more time to paint.
+s: The problem is that … | The problem is that I work late.
+s: I barely have time to … | I barely have time to sit down.
+s: If I had more free time, I'd … | If I had more free time, I'd join a club.
+s: It's not that …, it's just that … | It's not that I'm lazy, it's just that I'm tired.
+s: I've been …ing for … | I've been playing for five years.
+s: It takes my mind off … | It takes my mind off work.
+s: I find it … to … | I find it relaxing to work with my hands.
+s: Instead of …ing, I could … | Instead of scrolling, I could practise.
+s: The best part is when … | The best part is when it finally works.
+s: I'm hoping to … | I'm hoping to start again in June.
+s: It's a great way to … | It's a great way to meet people.
+s: Once I …, I … | Once I start, I can't stop.
+m: A hobby I'd love to spend more time on is baking bread. I know it sounds a bit old-fashioned for someone my age, but I've been doing it for about three years. I took it up one winter when I was stuck at home with a broken leg. I was bored, there was flour in the kitchen, so I watched a few videos and gave it a go. The first loaf was like a brick, honestly. But once I got the hang of it, I was completely hooked. The problem is that real bread takes hours. You have to mix it, wait, fold it and wait again. These days I juggle a part-time job and my studies, so I can only squeeze in one loaf a month. Why would I like to do it more? Well, first of all, I find it therapeutic. I spend all day looking at screens, and it's lovely to make something with my hands. I get so absorbed in it that I forget about everything else. And then there's the sense of achievement. When you take a warm loaf out of the oven and you've made it from scratch, it's really rewarding. If I had more free time, I'd bake every weekend and give half of it to my neighbours.
+m: I'd like to talk about playing the guitar, which has been a passion of mine since school. I started when I was twelve because my cousin had an old guitar with only five strings, and he let me borrow it for the summer. I never gave it back! I played every day for years, and I was even in a small band with some like-minded friends. We were terrible, but we had a brilliant time. Unfortunately, I barely touch it now. It's not that I've lost interest, it's just that I've got too many commitments. I work until six, then I have English classes, and by nine o'clock I'm too tired to concentrate. I also live in a flat with thin walls, so my neighbours wouldn't be too happy at midnight. I'd love to get back to it for a couple of reasons. Playing takes my mind off everything, and it's my only creative outlet. My job is all numbers, you see. I also feel sad that my fingers have become so rusty, because I worked really hard to learn. So I've made a plan: instead of scrolling through my phone before bed, I'm going to practise for fifteen minutes with headphones on. I'm hoping to play at my best friend's wedding next year.
+t3: Why do many adults give up their hobbies?
+t3: Should schools give students more time for hobbies?
+t3: Is it a good idea to turn a hobby into a job?
+t3: How have hobbies changed since your parents were young?
+
+## film-that-made-you-think | Describe a film that made you think | Media & Entertainment
+uz: O‘ylantirgan film
+p: what the film was
+p: when you watched it
+p: what it was about
+p: and explain why it made you think
+w: plot | syujet | The plot is simple. | I couldn't follow the plot. | It has a clever plot.
+w: thought-provoking | o‘ylantiradigan | It's a thought-provoking film. | She asked a thought-provoking question. | The ending is thought-provoking.
+w: based on a true story | haqiqiy voqeaga asoslangan | It's based on a true story. | Films based on a true story move me. | I didn't know it was based on a true story.
+w: main character | bosh qahramon | The main character is a teacher. | I felt sorry for the main character. | The main character never gives up.
+w: moving | ta’sirli | The last scene is moving. | It was a moving story. | I found it deeply moving.
+w: twist | kutilmagan burilish | There's a twist at the end. | I didn't expect that twist. | The twist changes everything.
+w: gripping | qiziqarli, ushlab turadigan | It was gripping from the start. | She writes gripping novels. | The film is slow but gripping.
+w: soundtrack | film musiqasi | The soundtrack is beautiful. | I downloaded the soundtrack. | The soundtrack stays in your head.
+w: relate to | o‘ziga yaqin olmoq | I could relate to the hero. | Teenagers relate to this film. | It's easy to relate to her problems.
+w: subtitles | subtitrlar | I watched it with subtitles. | The subtitles were too fast. | Subtitles help me learn.
+w: set in | (joy/vaqtda) bo‘lib o‘tadi | The film is set in Japan. | It's set in the future. | The story is set in a small town.
+w: performance | aktyorlik ijrosi | Her performance was outstanding. | He won an award for his performance. | It's his best performance.
+w: message | asosiy g‘oya | The message is clear. | It has a powerful message. | Everyone understood the message.
+w: stick with me | esimda qolmoq | That line will stick with me. | Some films stick with me for years. | The image seems to stick with me.
+w: predictable | oldindan ma’lum | The story was predictable. | It's fun but predictable. | Life isn't predictable.
+w: burst into tears | yig‘lab yubormoq | I nearly burst into tears. | She burst into tears at the end. | Don't burst into tears now.
+w: overrated | ortiqcha baholangan | Some critics say it's overrated. | I think that show is overrated. | It's a bit overrated.
+w: perspective | nuqtayi nazar | It gave me a new perspective. | Try to see it from her perspective. | The film changes perspective halfway.
+w: audience | tomoshabinlar | The audience was silent. | It attracted a young audience. | The audience clapped.
+w: scene | sahna | The opening scene is brilliant. | My favourite scene is the dinner. | They filmed that scene at night.
+s: The film I'd like to talk about is called … | The film I'd like to talk about is called "The Pursuit of Happyness".
+s: It tells the story of … | It tells the story of a father and his son.
+s: It stars … as … | It stars Will Smith as a salesman.
+s: I wasn't expecting much, but … | I wasn't expecting much, but it was brilliant.
+s: What I found interesting was … | What I found interesting was the silence.
+s: It made me wonder whether … | It made me wonder whether money matters.
+s: I'd never thought about … before | I'd never thought about that before.
+s: Without giving too much away, … | Without giving too much away, he succeeds.
+s: By the end of it, I was … | By the end of it, I was in tears.
+s: It's not so much about … as about … | It's not so much about money as about trust.
+s: The scene where … | The scene where they sleep in the station is heartbreaking.
+s: Ever since then, I've … | Ever since then, I've been more grateful.
+s: It must be … to … | It must be terrifying to lose your home.
+s: I came away …ing | I came away feeling hopeful.
+s: It's well worth …ing | It's well worth watching twice.
+m: The film I'd like to talk about is called "The Pursuit of Happyness", with Will Smith. I watched it about a year ago with my older brother, on a rainy evening when we couldn't agree on anything else. I wasn't expecting much, to be honest. It's based on a true story, and it's set in San Francisco in the early eighties. The main character, Chris, is a salesman who loses almost everything, including his flat, and he has to look after his little boy while he's training for a new job without any pay. There's a scene where the two of them have to spend the night in a station bathroom, and he turns it into a game so his son won't be scared. I nearly burst into tears. It made me think for two reasons. First, it made me realise how quickly life can change. Chris wasn't lazy; he was just unlucky. So now I try not to judge people who are struggling. And second, I started thinking about my own father, who worked two jobs when we were small and never told us how hard it was. I'd never looked at it from his perspective before. I called him that same night. So yes, it's a moving film, and it's really stuck with me.
+m: I'm going to tell you about an animated film, "Inside Out". People assume it's only for kids, but I watched it at nineteen, and I think it's one of the most thought-provoking films I've ever seen. My younger cousin was staying with us, so I put it on for her, and I ended up enjoying it more than she did. It tells the story of a girl called Riley who moves to a new city. The clever part is that most of the plot happens inside her head, where her emotions are actual characters: Joy, Sadness, Anger and so on. Joy tries to keep everything positive, and she thinks Sadness is useless. Without giving too much away, she finds out that she's wrong. Why did it make me think? Well, I'd just started university, I was missing home, and I kept telling everyone I was fine. I could really relate to Riley. The message of the film is that it's OK to be sad, because that's how other people know you need them. That sounds simple, but nobody had ever explained it to me that way. After that I was more honest with my friends, and things got easier. So it's well worth watching, whatever your age.
+t3: Why do people enjoy sad films?
+t3: Can films change the way people behave?
+t3: Do you think cinemas will disappear one day?
+t3: Should children watch films in a foreign language?
+
+## difficult-decision | Describe a difficult decision you made | Abstract & Situations
+uz: Qiyin qaror
+p: what the decision was
+p: when you had to make it
+p: how you made it
+p: and explain why it was difficult
+w: dilemma | qiyin tanlov | I was facing a dilemma. | It was a real dilemma. | She explained her dilemma.
+w: weigh up | taroziga solib ko‘rmoq | I had to weigh up my options. | Weigh up the risks first. | We should weigh up both sides.
+w: pros and cons | yaxshi va yomon tomonlari | I listed the pros and cons. | Every job has pros and cons. | Let's discuss the pros and cons.
+w: gut feeling | ichki sezgi | I trusted my gut feeling. | My gut feeling was right. | It was just a gut feeling.
+w: regret | afsuslanmoq | I don't regret it. | You might regret this. | Do you regret leaving?
+w: hesitate | ikkilanmoq | I didn't hesitate for long. | Don't hesitate to ask. | People hesitate when they're afraid.
+w: consequence | oqibat | I thought about each consequence. | One consequence was less money. | It had an unexpected consequence.
+w: turn down | rad etmoq | I had to turn down the offer. | It's hard to turn down good money. | Why did you turn down the job?
+w: pressure | bosim | I was under a lot of pressure. | The pressure was too much. | My friends put pressure on me.
+w: compromise | murosa | We found a compromise. | There was no compromise possible. | It's a fair compromise.
+w: in two minds | ikkilanib turgan | I was in two minds about it. | She's in two minds about moving. | We were in two minds for weeks.
+w: sleep on it | o‘ylab ko‘rmoq (ertaga) | I decided to sleep on it. | Sleep on it before you answer. | Let me sleep on it.
+w: comfort zone | odatiy qulay muhit | It was outside my comfort zone. | Leave your comfort zone. | My comfort zone was too small.
+w: priority | ustuvor vazifa | My health was the priority. | What's your priority? | Family is my first priority.
+w: long-term | uzoq muddatli | I thought about the long-term effects. | It was a long-term plan. | Long-term, it was the right choice.
+w: disappoint | hafsalasini pir qilmoq | I didn't want to disappoint them. | I hate to disappoint people. | The result may disappoint you.
+w: opportunity | imkoniyat | It was a great opportunity. | Don't waste this opportunity. | I got a second opportunity.
+w: second thoughts | fikridan qaytish, shubha | I had second thoughts. | Any second thoughts? | She's having second thoughts.
+w: guidance | yo‘l-yo‘riq | I asked my teacher for guidance. | We need some guidance. | His guidance was priceless.
+w: pay off | o‘zini oqlamoq | The risk seemed to pay off. | Hard work will pay off. | Did it pay off?
+s: One of the hardest decisions I've ever made was … | One of the hardest decisions I've ever made was changing my course.
+s: I had to choose between … and … | I had to choose between money and time.
+s: On the one hand, … On the other hand, … | On the one hand, it paid well. On the other hand, it was dull.
+s: I couldn't decide whether to … or … | I couldn't decide whether to stay or leave.
+s: What if … ? | I kept asking myself, "What if I fail?"
+s: I asked … for advice | I asked my brother for advice.
+s: should have / shouldn't have + pp | Maybe I should have asked earlier.
+s: would rather … than … | I'd rather try and fail than never try.
+s: It came down to … | It came down to one simple question.
+s: I was afraid that … | I was afraid that my parents would be upset.
+s: Having thought about it, I … | Having thought about it for a week, I said no.
+s: If I had …, I would … now | If I had stayed, I would be a lawyer now.
+s: It turned out that … | It turned out that she agreed with me.
+s: There was no point in …ing | There was no point in waiting.
+s: I'm glad I … | I'm glad I listened to myself.
+m: One of the hardest decisions I've ever made was changing my university course. It was about two years ago, at the end of my first year. I was studying law, mainly because everyone in my family had told me it was a secure profession. The trouble was that I dreaded every single lecture. What I really enjoyed was design; I was making posters for friends until two in the morning. So I had a real dilemma. On the one hand, I'd already spent a year and quite a lot of money on law. On the other hand, I couldn't imagine doing it for the next forty years. I wrote down all the pros and cons, I asked an older student for advice, and I also slept on it for about a week. In the end, it came down to one simple question: which choice would I regret more in ten years? It was difficult because I didn't want to disappoint my parents. My father didn't say much when I told him, and that was worse than shouting. But a few months later he saw my first exhibition, and he's been my biggest fan ever since. So the risk paid off. If I had stayed in law, I'd probably have better job security now, but I'd be miserable.
+m: I'd like to describe the time I turned down a job abroad. This was last spring. I'd been working at a small company for a year when I was offered a position in Dubai, with a salary about three times higher than mine. Everyone assumed I'd say yes immediately, and to be honest, so did I. But I kept having second thoughts. My grandmother had just come out of hospital, and I was the one who took her to her appointments. So I had to choose between a brilliant opportunity and my family. How did I decide? First, I tried to be logical and weigh everything up, but the list didn't help, because you can't really compare money with people. Then my best friend said something clever: "Imagine you've said yes. How do you feel?" And my gut feeling was not excitement; it was guilt. So I had my answer. What made it hard was the pressure. Some of my colleagues thought I was crazy, and I was afraid that I'd never get another chance like that. But I don't regret it at all. I had six more months with my grandmother, which I wouldn't swap for anything. And as it turned out, the company contacted me again this year, so I didn't lose the opportunity after all.
+t3: Is it better to make decisions quickly or slowly?
+t3: Should parents make important decisions for their teenage children?
+t3: Why do some people find it hard to ask for advice?
+t3: Do people have too many choices nowadays?
+
+## protected-place | Describe a natural place that should be protected | Nature & Environment
+uz: Asralishi kerak bo‘lgan tabiat
+p: where it is
+p: what it looks like
+p: what is threatening it
+p: and explain why you think it should be protected
+w: habitat | yashash muhiti | It's a habitat for rare birds. | The habitat is shrinking. | Every animal needs its habitat.
+w: endangered | yo‘qolib borayotgan | Several endangered species live there. | The snow leopard is endangered. | They protect endangered plants.
+w: wildlife | yovvoyi tabiat | The wildlife is amazing. | Tourists disturb the wildlife. | We watched the wildlife quietly.
+w: pollution | ifloslanish | Pollution is the main problem. | The river suffers from pollution. | We must reduce pollution.
+w: litter | axlat | People leave litter everywhere. | We collected bags of litter. | There was litter on the shore.
+w: conservation | tabiatni asrash | She works in conservation. | Conservation costs money. | It's a conservation area.
+w: dry up | qurib qolmoq | The lake could dry up. | Streams dry up in summer. | If it doesn't rain, the wells dry up.
+w: ecosystem | ekotizim | It's a fragile ecosystem. | One change affects the whole ecosystem. | The ecosystem took centuries to form.
+w: raise awareness | xabardorlikni oshirmoq | We should raise awareness. | The film helped raise awareness. | Volunteers raise awareness in schools.
+w: illegal logging | noqonuniy daraxt kesish | Illegal logging is a threat. | They want to stop illegal logging. | Illegal logging destroys hillsides.
+w: crystal clear | musaffo, tiniq | The water is crystal clear. | It was a crystal clear stream. | In June the lake is crystal clear.
+w: sustainable | barqaror | We need sustainable tourism. | It isn't sustainable. | They use sustainable methods.
+w: future generations | kelajak avlodlar | We must save it for future generations. | Future generations will blame us. | Think of future generations.
+w: threat | xavf | The biggest threat is building. | It's under threat. | Plastic is a serious threat.
+w: canyon | dara | The canyon is hundreds of metres deep. | We hiked through the canyon. | The canyon looks red at sunset.
+w: nature reserve | qo‘riqxona | It should become a nature reserve. | The nature reserve is closed in spring. | He's a guide in a nature reserve.
+w: irreversible | ortga qaytarib bo‘lmaydigan | The damage may be irreversible. | It was an irreversible mistake. | Some changes are irreversible.
+w: ban | taqiqlamoq | They should ban cars there. | The city plans to ban plastic bags. | You can't ban everything.
+w: volunteer | ko‘ngilli | I went there as a volunteer. | Each volunteer planted ten trees. | She's a volunteer at the park.
+w: untouched | qo‘l tegmagan | Part of it is still untouched. | The snow was untouched. | It's an untouched landscape.
+s: … is under threat because of … | The forest is under threat because of building.
+s: It's home to … | It's home to hundreds of birds.
+s: If nothing is done, … will … | If nothing is done, it will disappear.
+s: is being + past participle | The shore is being destroyed.
+s: The main reason why … is … | The main reason why it's dirty is tourism.
+s: It would be a tragedy if … | It would be a tragedy if we lost it.
+s: Unless we …, … | Unless we act now, it'll be too late.
+s: Something should be done to … | Something should be done to stop this.
+s: What worries me is … | What worries me is the plastic.
+s: compared to … | It's tiny compared to what it was.
+s: as far as the eye can see | There are trees as far as the eye can see.
+s: not just for …, but for … | It matters not just for us, but for our children.
+s: The sooner …, the better | The sooner we start, the better.
+s: It took … to …, but only … to … | It took centuries to grow, but only a day to cut down.
+s: One solution would be to … | One solution would be to limit visitors.
+m: I'd like to talk about the Aral Sea, in the north-west of Uzbekistan. It used to be one of the largest lakes in the world, but compared to what it was, there's almost nothing left. I visited it three years ago with a group of volunteers. It's a strange, sad kind of beauty. You see old fishing boats sitting on dry sand, and there's desert as far as the eye can see. Then, after hours of driving, you finally reach the water, and it's an incredible blue. The main reason why it started to dry up is that the rivers feeding it were used to water cotton fields. So it wasn't a natural disaster; people did this. Now the wind carries salt and dust from the old seabed into the villages, and that's a threat to people's health. Why should what's left be protected? Partly for the ecosystem, because some of the damage is irreversible, but not all of it. When we were there, we planted small desert trees that hold the sand in place, and the older ones were already growing well. And partly because it's a lesson. Unless we remember what happened there, we'll do it again somewhere else. I think every student should see it at least once.
+m: The place I have in mind is a mountain lake a couple of hours from my home town. You drive through a narrow canyon, walk uphill for about an hour, and suddenly there it is: this crystal clear lake with snow on the peaks behind it. In the morning, when there's no wind, it's like a mirror. It's home to a lot of wildlife too. I once saw an eagle there, just a few metres away. Sadly, it's become a victim of its own beauty. Somebody posted a video of it a few years ago, and now hundreds of people turn up every weekend. They play loud music, they light fires, and they leave litter everywhere. Last summer my friends and I filled eleven bags in one afternoon, and what worries me is that a week later it looked exactly the same. I believe it should be protected because it took thousands of years to form, but it could be ruined in ten. I don't want them to ban visitors completely, since people need nature. One solution would be to make it a nature reserve, limit the number of cars and charge a small fee for cleaning. The sooner that happens, the better. I'd like my own children to see it the way I first saw it.
+t3: Who is responsible for protecting nature: governments or individuals?
+t3: Can tourism be good for the environment?
+t3: Why do some people not care about environmental problems?
+t3: Should children learn about the environment at school?

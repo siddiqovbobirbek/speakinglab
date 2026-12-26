@@ -1,0 +1,101 @@
+// v: so'z | ma'no | misol ; e: bo'sh joyli gap | javob ; tr: o'zbekcha | inglizcha variantlar ( / ) ; idiom: ibora | ma'no | misol ; q: savol ; k: xulosa
+## friends-family | Friends and family
+uz: Do‘stlar va oila
+v: close | yaqin | I'm very close to my sister.
+v: get on well | yaxshi chiqishmoq | We get on well.
+v: take after | o‘xshamoq (oilada) | I take after my dad.
+v: relatives | qarindoshlar | Our relatives live abroad.
+v: bring up | tarbiyalamoq | It's hard to bring up three children.
+v: fall out | arazlashib qolmoq | They never fall out for long.
+e: I ___ after my mother. We have the same smile. | take
+e: My brother and I get on ___. | well
+e: We have a lot of ___ in Bukhara. | relatives
+e: I'm very ___ to my cousin. | close
+tr: Men otamga o‘xshayman. | I take after my dad / I take after my father / I'm like my dad / I'm like my father
+tr: Biz yaxshi chiqishamiz. | We get on well / We get along well / We get on really well
+tr: Uni o‘n yildan beri taniyman. | I've known him for ten years / I have known him for ten years / I've known her for ten years / I have known her for ten years
+idiom: like two peas in a pod | quyib qo‘ygandek o‘xshash | My sisters are like two peas in a pod.
+idiom: through thick and thin | yaxshi-yomon kunda birga | They stayed friends through thick and thin.
+idiom: see eye to eye | bir fikrda bo‘lmoq | We don't always see eye to eye.
+q: Who are you closest to in your family?
+q: Who do you take after?
+q: What do you and your friends usually do together?
+q: Tell me about a time a friend helped you.
+q: Do you and your parents see eye to eye on everything?
+k: Odamni tasvirla: kim + qanday + bitta misol.
+k: Take after = o‘xshamoq, look after = qaramoq. Adashtirma.
+## small-talk | Small talk
+uz: Kichik suhbat
+q: Do you enjoy small talk? Why or why not?
+q: How do you politely end a conversation?
+q: Tell me about the last stranger you talked to.
+v: break the ice | muloqotni boshlab bermoq | A joke can break the ice.
+v: awkward | noqulay | There was an awkward silence.
+v: chat | suhbatlashmoq | We had a nice chat.
+v: weekend plans | dam olish rejalari | Any weekend plans?
+v: by the way | aytgancha | By the way, I'm Aziz.
+v: catch up | yangiliklarni gaplashmoq | Let's catch up soon.
+e: Let me tell a joke to ___ the ice. | break
+e: Nobody spoke. It was a bit ___. | awkward
+e: It was nice to ___ with you. | chat
+e: ___ the way, where are you from? | by
+tr: Dam olish kunlariga rejalaringiz bormi? | Do you have any plans for the weekend / Any plans for the weekend / Have you got any plans for the weekend / Do you have any weekend plans
+tr: Siz bilan tanishganimdan xursandman. | Nice to meet you / I'm glad to meet you / Pleased to meet you / It's nice to meet you
+tr: Aytgancha, qayerda ishlaysiz? | By the way, where do you work
+idiom: hit it off | darrov til topishmoq | We hit it off immediately.
+idiom: small world | dunyo tor ekan | You know Aziza? Small world!
+idiom: long time no see | ko‘rishmaganimizga ancha bo‘ldi | Hey, long time no see!
+q: You meet someone new at a friend's party. Introduce yourself and keep the chat going.
+q: What topics do you find easy to talk about with strangers?
+k: Savol + o‘zing haqingda bitta fakt = suhbat davom etadi.
+k: By the way… bilan mavzuni yumshoq almashtir.
+## shopping | Shopping
+uz: Xarid
+q: What was the last thing you bought?
+q: Have you ever returned something to a shop? What happened?
+q: What do you never buy without trying first?
+v: bargain | arzon, foydali xarid | This bag was a bargain.
+v: try on | kiyib ko‘rmoq | Can I try on these shoes?
+v: receipt | chek | Keep your receipt.
+v: refund | pulni qaytarish | I'd like a refund.
+v: queue | navbat | The queue was long.
+v: on sale | chegirmada | These jackets are on sale.
+e: Can I ___ on this shirt? | try
+e: Do you have the ___? I need it for a refund. | receipt
+e: It was half price. What a ___! | bargain
+e: All winter coats are on ___. | sale
+tr: Buni kiyib ko‘rsam bo‘ladimi? | Can I try this on / Could I try this on / May I try this on / Can I try it on
+tr: Pulimni qaytarib olmoqchiman. | I'd like a refund / I would like a refund / I want a refund
+tr: Bu qancha turadi? | How much is this / How much does this cost / How much is it / How much does it cost
+idiom: cost an arm and a leg | juda qimmat turmoq | That coat cost an arm and a leg.
+idiom: shop around | narxlarni solishtirmoq | You should shop around first.
+idiom: a rip-off | haddan ortiq qimmat, aldov | Ten dollars for tea? What a rip-off!
+q: Tell me about something you bought and later regretted.
+q: Do you prefer shopping online or in shops? Why?
+k: Iltimosni Can I / Could I bilan boshla.
+k: Xarid haqidagi hikoyada: nima, nega, natija.
+## telling-stories | Telling a story
+uz: Hikoya aytish
+q: Who tells the best stories in your family?
+q: What is the most surprising thing that has happened to you?
+q: Tell me about a small disaster in the kitchen or on the road.
+v: suddenly | to‘satdan | Suddenly, the lights went out.
+v: apparently | aytishlaricha | Apparently, he knew her.
+v: embarrassed | uyalgan | I was so embarrassed.
+v: hilarious | juda kulgili | It was hilarious.
+v: realise | anglamoq | Then I realised my mistake.
+v: eventually | oxir-oqibat | Eventually, we found it.
+e: ___, a dog ran into the room! | suddenly
+e: I called him by the wrong name. I was so ___. | embarrassed
+e: We looked for hours and ___ found the keys. | eventually
+e: Everyone laughed. It was ___. | hilarious
+tr: Kecha menga nima bo‘lganini bilasizmi? | Do you know what happened to me yesterday / Guess what happened to me yesterday / You know what happened to me yesterday
+tr: Men juda uyaldim. | I was so embarrassed / I was really embarrassed / I was very embarrassed
+tr: Oxir-oqibat hammasi yaxshi bo‘ldi. | In the end, everything was fine / Everything worked out in the end / In the end, everything worked out / Eventually, everything was fine
+idiom: to cut a long story short | gapning qisqasi | To cut a long story short, we missed the train.
+idiom: out of the blue | kutilmaganda | He called me out of the blue.
+idiom: you had to be there | o‘zing ko‘rishing kerak edi | It was so funny. You had to be there.
+q: Tell a funny or embarrassing story from your life.
+q: Tell the story of how you met a friend.
+k: Hikoya: vaziyat → burilish → his → xulosa.
+k: Past Simple asosiy voqea, Past Continuous fon uchun.

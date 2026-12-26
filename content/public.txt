@@ -1,0 +1,30 @@
+// step: bosqich | tushuntirish ; q: topshiriq ; sec: soniya
+## hook | The first 30 seconds
+uz: Birinchi 30 soniya
+sec: 30
+step: Hook | Savol, hayratli fakt yoki qisqa voqea bilan boshla.
+step: Why it matters | Bu tinglovchi uchun nega muhim?
+step: Promise | Nutq oxirida ular nimani bilib oladi?
+q: Open a talk on the topic: "Why everyone should learn to speak in public".
+## one-story | One story, one message
+uz: Bitta hikoya, bitta fikr
+sec: 90
+step: Scene | Qayerda, qachon, kim? Bitta aniq detal ber.
+step: Turning point | Nima o‘zgardi?
+step: Message | Bitta gaplik xulosa. Undan keyin pauza qil.
+q: Tell a true story from your life that taught you one lesson.
+## persuade | Persuade in 60 seconds
+uz: 60 soniyada ishontir
+sec: 60
+step: Problem | Muammoni bitta jumlada ayt.
+step: Solution | Aniq va bajarsa bo‘ladigan taklif.
+step: Benefit | Natijada tinglovchi nima yutadi?
+step: Call to action | Hoziroq qilinadigan bitta qadam.
+q: Persuade your listeners to put their phones away for one hour a day.
+## pause-pace | Pause and pace
+uz: Pauza va tezlik
+sec: 60
+step: Slow start | Birinchi ikki gapni atayin sekin ayt.
+step: Three pauses | Asosiy fikrdan oldin 2 soniya jim tur.
+step: Strong end | Oxirgi gapni pasaytirma, aniq yakunla.
+q: Explain one idea you care about. Use at least three deliberate pauses.

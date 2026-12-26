@@ -1,0 +1,104 @@
+import { h, btn, link, icon, api, state, leave, toast, field, store, TRACKS, curTrack } from './core.js';
+import { hush } from './speech.js';
+import * as home from './views/home.js';
+import * as topics from './views/topics.js';
+import * as general from './views/general.js';
+import { videos } from './views/videos.js';
+import * as drills from './views/drills.js';
+import { vocab } from './views/vocab.js';
+import { talk, partner } from './views/partner.js';
+import { mind } from './views/mind.js';
+
+export const NAV = [
+  [null, [['home', 'Bosh sahifa', 'home']]],
+  ['20% o‘rganish', [['videos', 'Video darslar', 'video']]],
+  ['80% mashq', [['topics', 'Mavzular', 'grid'], ['talk', 'AI bilan suhbat', 'chat'], ['structures', 'Structures va Chunks', 'copy'], ['grammar', 'Grammar', 'lines'], ['shadowing', 'Shadowing', 'wave'], ['vocab', 'Vocabulary', 'book']]],
+  ['Holat va natija', [['mind', 'Ishonch', 'heart'], ['growth', 'O‘sishim va mentor', 'chart']]],
+];
+const VIEWS = { home: home.home, growth: home.growth, account: home.account, videos, topics: topics.topics, start: topics.start, prepare: topics.prepare, general: general.general, public: general.publicTask,
+  talk, partner, structures: drills.structures, grammar: drills.grammar, shadowing: drills.shadowing, vocab, mind };
+const SECTION = { start: 'topics', prepare: 'topics', general: 'topics', public: 'topics', partner: 'talk' };
+// Addresses from the first version of the site, still used by tasks mentors have already assigned.
+const OLD = { 'exam/part1': 'topics/part1', 'exam/part2': 'topics/part2', 'exam/simulation': 'topics/mock', 'exam/multilevel': 'topics', progress: 'growth', support: 'growth' };
+
+const app = document.getElementById('app');
+let turn = 0, streak = null;
+
+function auth() {
+  let mode = 'login';
+  const name = h('input', { autocomplete: 'name', maxlength: 60 }), email = h('input', { type: 'email', required: true, autocomplete: 'email' }), pw = h('input', { type: 'password', required: true, minlength: 8 });
+  const nameF = field('Isming', name), err = h('p', { class: 'note bad', hidden: true, role: 'alert' }), title = h('h3', {}), send = h('button', { class: 'btn go' }), swap = btn('', () => { mode = mode === 'login' ? 'register' : 'login'; paint(); }, 'white');
+  const paint = () => {
+    const reg = mode === 'register';
+    nameF.hidden = !reg; name.required = reg; err.hidden = true;
+    pw.autocomplete = reg ? 'new-password' : 'current-password';
+    title.textContent = reg ? 'Ro‘yxatdan o‘tish' : 'Kirish';
+    send.textContent = reg ? 'Hisob ochish' : 'Kirish';
+    swap.textContent = reg ? 'Hisobim bor' : 'Yangi hisob ochish';
+  };
+  const forgot = h('p', { class: 'small muted' }, 'Parolingni unutdingmi? Mentoringdan vaqtinchalik parol so‘ra.');
+  paint();
+  app.replaceChildren(h('main', { class: 'auth' },
+    h('section', { class: 'pitch' }, h('div', { class: 'logo' }, 'Fluent Mind'), h('div', {}, h('h1', {}, 'Ozroq o‘rgan, ko‘proq gapir'), h('p', {}, 'IELTS, Multilevel, kundalik suhbat va sahna nutqi uchun ovozli mashq.')),
+      h('div', { class: 'ratio' }, h('div', {}, h('i', {}), h('strong', {}, '20% o‘rganish')), h('div', {}, h('i', {}), h('strong', {}, '80% mashq')))),
+    h('form', { class: 'stack', onsubmit: async e => {
+      e.preventDefault(); send.disabled = true;
+      try {
+        await api('/auth/' + mode, { email: email.value, password: pw.value, name: name.value });
+        state.user = await api('/me');
+        route();
+      } catch (x) { err.textContent = x.message; err.hidden = false; }
+      send.disabled = false;
+    } }, title, nameF, field('Email', email), field('Parol (kamida 8 belgi)', pw), err, send, swap, forgot)));
+}
+
+// Time on learning pages and practice pages feeds the 20/80 split on "O‘sishim". Hidden tabs do not count.
+let clock = null;
+const LEARN = new Set(['videos', 'prepare']), PRACTICE = new Set(['start', 'general', 'public', 'talk', 'partner', 'structures', 'grammar', 'shadowing', 'vocab']);
+function closeClock() {
+  if (!clock) return;
+  const seconds = Math.round((clock.sum + (document.hidden ? 0 : Date.now() - clock.from)) / 1000), kind = clock.kind;
+  clock = null;
+  if (seconds >= 5 && state.user) fetch('/api/events', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind, data: { seconds } }) }).catch(() => {});
+}
+document.addEventListener('visibilitychange', () => { if (!clock) return; if (document.hidden) clock.sum += Date.now() - clock.from; else clock.from = Date.now(); });
+addEventListener('pagehide', closeClock);
+
+export async function route() {
+  const mine = ++turn;
+  leave(); hush(); closeClock();
+  if (!state.user) return auth();
+  let path = decodeURIComponent(location.hash.slice(2)) || 'home';
+  const old = Object.keys(OLD).find(k => path === k || path.startsWith(k + '/'));
+  if (old) path = OLD[old];
+  const [view, ...args] = path.split('/'), section = SECTION[view] || view, cur = curTrack();
+  if (LEARN.has(view) || PRACTICE.has(view)) clock = { kind: LEARN.has(view) ? 'learn' : 'practice', sum: 0, from: Date.now() };
+  const page = h('main', { class: 'page stack' }, h('p', { class: 'muted' }, 'Yuklanmoqda…')), days = h('span', { class: 'streak' });
+  const showStreak = () => { days.textContent = streak ? `${streak} kun ketma-ket` : ''; };
+  showStreak();
+  const pick = id => { store.set('track', id); section === 'topics' && location.hash !== '#/topics' ? location.hash = '#/topics' : route(); };
+  document.body.classList.remove('nav-open');
+  app.replaceChildren(h('div', { class: 'shell' },
+    h('aside', { class: 'side' }, h('a', { class: 'logo', href: '#/home' }, 'Fluent Mind'), NAV.map(([group, items]) => [group && h('div', { class: 'group' }, group), items.map(([p, label, ic]) => h('a', { class: 'nav', href: '#/' + p, 'aria-current': section === p && 'page' }, icon(ic), label))])),
+    h('div', { class: 'main' }, h('header', { class: 'top' },
+      btn(icon('menu'), e => { e.stopPropagation(); document.body.classList.toggle('nav-open'); }, 'icon-b menu', { 'aria-label': 'Menyu' }),
+      h('div', { class: 'track', role: 'group', 'aria-label': 'Yo‘nalish' }, TRACKS.map(([id, label]) => h('button', { type: 'button', 'aria-pressed': String(id === cur), onclick: () => pick(id) }, label))),
+      h('div', { class: 'me' }, days, h('details', {}, h('summary', {}, state.user.name.split(' ')[0]), h('div', { class: 'drop' }, link('Parolni almashtirish', '#/account'), btn('Chiqish', async () => { try { await api('/auth/logout', {}); state.user = null; route(); } catch (e) { toast(e.message); } }))))), page)));
+  scrollTo(0, 0);
+  api('/progress').then(p => { streak = p.streak; showStreak(); }).catch(() => {});
+  try {
+    const nodes = await (VIEWS[view] || home.home)(args);
+    if (mine === turn) page.replaceChildren(...[nodes].flat().filter(Boolean));
+  } catch (e) {
+    if (mine !== turn || !state.user) return;
+    console.error(e);
+    page.replaceChildren(h('p', { class: 'note bad' }, e.message), h('div', {}, btn('Qayta yuklash', route, 'go')));
+  }
+}
+addEventListener('hashchange', route);
+document.addEventListener('click', e => {
+  // A link to the page already open restarts it, for example to leave a running session.
+  if (e.target.closest('a[href^="#/"]')?.getAttribute('href') === location.hash) route();
+  if (!e.target.closest('.side')) document.body.classList.remove('nav-open');
+});
+api('/me').then(u => { state.user = u; }).catch(() => {}).finally(route);

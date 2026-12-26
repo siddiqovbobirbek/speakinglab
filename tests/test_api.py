@@ -1,0 +1,237 @@
+import json
+import os
+import tempfile
+import time
+
+os.environ["DATA_DIR"] = tempfile.mkdtemp()
+os.environ["OPENAI_API_KEY"] = ""
+
+import pytest
+from fastapi import HTTPException
+from fastapi.testclient import TestClient
+
+from backend import ai, config, content, db
+from backend.main import app, said_word
+
+db.init()
+n = 0
+
+
+def user(role=None):
+    global n
+    n += 1
+    c = TestClient(app)
+    r = c.post("/api/auth/register", json={"name": f"User{n} Test", "email": f"u{n}@example.com", "password": "password1"})
+    assert r.status_code == 200, r.text
+    c.uid = r.json()["id"]
+    if role:
+        with db.connect() as con:
+            con.execute("UPDATE users SET role=? WHERE id=?", (role, c.uid))
+    return c
+
+
+def test_auth():
+    c = user()
+    assert c.get("/api/me").json()["ai"] is False
+    assert c.post("/api/auth/logout", json={}).status_code == 200
+    assert c.get("/api/me").status_code == 401
+    assert c.post("/api/auth/login", json={"email": f"u{n}@example.com", "password": "wrongpass"}).status_code == 401
+    assert c.post("/api/auth/login", json={"email": f"U{n}@Example.com", "password": "password1"}).status_code == 200
+    assert TestClient(app).get("/api/content/part1").status_code == 401
+
+
+def test_content_meets_mvp_plan():
+    d = content.DATA
+    assert len(d["part1"]) >= 10 and all(len(t["q"]) == 5 for t in d["part1"])
+    assert len(d["part2"]) == 8
+    for c in d["part2"]:
+        assert len(c["w"]) == 20 and all(len(w) == 5 for w in c["w"]) and len(c["s"]) == 15 and len(c["m"]) == 2
+        for w in c["w"]:
+            assert all(said_word(w[0], e) for e in w[2:]), w
+    assert len(d["structures"]) >= 15 and all(content.uses_pattern(s, e[1]) for s in d["structures"] for e in s["ex"])
+    assert 3 <= len(d["grammar"]) and len(d["shadowing"]) >= 5
+    assert content.find("shadowing", "morning-person")["l"][0][0].endswith("person.")  # pauses do not cut the line
+    assert len(d["vocab"]) == 5 and all(len(t["w"]) == 12 for t in d["vocab"])
+
+
+@pytest.mark.parametrize("word,text,ok", [
+    ("deadline", "I had two deadlines", True), ("motivate", "It motivated me", True), ("bus", "a business", False),
+    ("look up to", "I look up to her", True), ("down-to-earth", "She is down to earth", True), ("skill", "skilful", False)])
+def test_said_word(word, text, ok):
+    assert said_word(word, text) is ok
+
+
+def test_vocab_schedule():
+    c = user()
+    w = [{"word": "Deadline", "meaning": "muddat"}, {"word": "salary"}]
+    assert c.post("/api/vocab/queue", json={"source": "x", "words": w}).json()["added"] == 2
+    assert c.post("/api/vocab/queue", json={"source": "x", "words": w}).json()["added"] == 0
+    go = lambda: c.post("/api/vocab/activate", json={"text": "My deadline is near", "words": w}).json()["activated"]
+    for step, days in ((1, 3), (2, 7), (3, 14)):
+        a = go()
+        assert [x["key"] for x in a] == ["deadline"] and a[0]["step"] == step
+        assert abs(a[0]["due"] - time.time() - days * 86400) < 5
+        assert go()[0]["step"] == step  # practising early does not skip an interval
+        with db.connect() as con:
+            con.execute("UPDATE srs SET due=1 WHERE user_id=?", (c.uid,))
+    assert go()[0]["due"] is None
+    p = c.get("/api/progress").json()
+    assert p["words_active"] == 1 and p["words_due"] == 1 and p["streak"] == 1
+
+
+def test_structure_and_grammar():
+    c = user()
+    assert c.post("/api/structures/would-rather/verify", json={"text": "I like tea very much"}).json()["ok"] is False
+    assert c.post("/api/structures/would-rather/verify", json={"text": "I\u2019d rather stay home than go out"}).json()["ok"] is True
+    g = lambda **k: c.post("/api/grammar/conditionals/result", json={"total": 5, **k}).json()["status"]
+    ans = "If I had a year, I would travel"
+    assert g(correct=3, answer=ans) == "drilling" and g(correct=5, answer="I like it") == "drilling" and g(correct=4, answer=ans) == "automatic"
+
+
+def test_partner_rules():
+    a, b, m = user(), user(), user()
+    prof = lambda c, g, w: c.post("/api/partner/profile", json={"gender": g, "speak_with": w, "level": "B1", "practise": "IELTS", "free": "evening", "visible": True})
+    prof(a, "female", "same"), prof(b, "female", "anyone"), prof(m, "male", "anyone")
+    ids = lambda c: {p["id"] for p in c.get("/api/partner/list").json()}
+    assert ids(a) == {b.uid} and a.uid not in ids(m) and b.uid in ids(m)
+    assert m.post("/api/partner/invite", json={"to": a.uid, "topic": "health"}).status_code == 404
+    iid = a.post("/api/partner/invite", json={"to": b.uid, "topic": "health"}).json()["id"]
+    act = lambda c, x: c.post(f"/api/partner/invites/{iid}", json={"action": x}).status_code
+    assert act(a, "accept") == 409 and act(m, "accept") == 404 and act(a, "good") == 409
+    assert act(b, "accept") == 200 and act(b, "spoke") == 200 and act(b, "good") == 200
+    assert a.post(f"/api/partner/invites/{iid}", json={"action": "report", "reason": "x"}).status_code == 200
+    assert ids(a) == set() and a.uid not in ids(b)
+
+
+def test_room_access():
+    from starlette.websockets import WebSocketDisconnect
+    a, b, x = user(), user(), user()
+    with db.connect() as con:
+        con.execute("INSERT INTO invites VALUES('r1',?,?,'health','accepted',?)", (a.uid, b.uid, time.time()))
+    o = {"origin": "http://testserver"}
+    for c, hd in ((x, o), (a, {"origin": "http://evil.example"})):
+        with pytest.raises(WebSocketDisconnect):
+            with c.websocket_connect("/ws/room/r1", headers=hd):
+                pass
+
+
+def test_mentor():
+    s, m = user(), user("mentor")
+    assert s.get("/api/mentor/students").status_code == 403
+    assert m.post("/api/mentor/tasks", json={"user_id": s.uid, "title": "Do Part 1", "link": "javascript:alert(1)"}).status_code == 422
+    assert m.post("/api/mentor/tasks", json={"user_id": s.uid, "title": "Do Part 1", "link": "#/exam/part1", "due": "2027-01-05"}).status_code == 200
+    t = s.get("/api/tasks").json()[0]
+    assert m.post(f"/api/tasks/{t['id']}/done").status_code == 404
+    assert s.post(f"/api/tasks/{t['id']}/done").status_code == 200
+    assert next(r for r in m.get("/api/mentor/students").json() if r["id"] == s.uid)["tasks_done"] == 1
+
+
+def test_ai(monkeypatch):
+    c = user()
+    body = {"mode": "ielts", "ref": "Part 1", "turns": [{"question": "Q?", "answer": "If I will have time"}], "metrics": {"wpm": 100}}
+    assert c.post("/api/ai/evaluate", json=body).status_code == 503
+    sent = {}
+
+    async def fake(path, **kw):
+        sent.update(path=path, **kw)
+        crit = {"score": "5.5", "comment": "x"}
+        return {"text": "hello", "choices": [{"message": {"content": json.dumps({"fluency": crit, "lexical": crit, "grammar": crit, "summary": "s", "upgrades": [],
+                "errors": [{"quote": "If I will have", "fix": "If I have", "why": "w", "topic": "conditionals"}]})}}]}
+    monkeypatch.setattr(config, "OPENAI_API_KEY", "test")
+    monkeypatch.setattr(ai, "_post", fake)
+    assert c.post("/api/ai/evaluate", json=body).status_code == 200
+    assert sent["json"]["response_format"]["json_schema"]["strict"] is True
+    g = c.get("/api/srs/grammar").json()[0]
+    assert g["key"] == "conditionals" and g["status"] == "drilling" and g["data"]["errors"][0]["fix"] == "If I have"
+    assert c.post("/api/ai/transcribe", files={"file": ("a", b"123", "audio/webm;codecs=opus")}).json()["text"] == "hello"
+    assert c.post("/api/ai/transcribe", files={"file": ("a", b"123", "text/html")}).status_code == 415
+    monkeypatch.setattr(config, "AI_DAILY_LIMIT", 3)
+    assert c.post("/api/ai/evaluate", json=body).status_code == 429
+
+
+def test_messages_and_recordings():
+    s, x, m = user(), user(), user("mentor")
+    assert s.post("/api/messages", json={"text": "Savol bor"}).json()[0]["from_mentor"] == 0
+    row = lambda: next(r for r in m.get("/api/mentor/students").json() if r["id"] == s.uid)
+    assert row()["question"] is True and row()["recording"] is False
+    assert x.post(f"/api/mentor/messages/{s.uid}", json={"text": "hi"}).status_code == 403
+    assert m.post(f"/api/mentor/messages/{s.uid}", json={"text": "Zo‘r"}).status_code == 200
+    assert s.get("/api/messages").json()[0]["text"] == "Zo‘r" and x.get("/api/messages").json() == [] and row()["question"] is False
+    up = lambda b: s.post("/api/recordings", files={"file": ("a", b, "audio/webm;codecs=opus")}, data={"peaks": "0.1,0.5"}).json()["which"]
+    assert [up(b"one"), up(b"two"), up(b"three")] == ["first", "latest", "latest"]
+    assert s.get("/api/recordings").json()["latest"]["day"] == 1
+    assert s.get("/api/recordings/first/audio").content == b"one" and m.get(f"/api/mentor/recordings/{s.uid}/latest").content == b"three"
+    assert x.get("/api/recordings/first/audio").status_code == 404 and x.get(f"/api/mentor/recordings/{s.uid}/latest").status_code == 403
+    assert s.post("/api/recordings/delete", json={}).status_code == 200 and s.get("/api/recordings/first/audio").status_code == 404
+
+
+def test_progress_numbers():
+    c = user()
+    ev = lambda kind, ref="", **d: c.post("/api/events", json={"kind": kind, "ref": ref, "data": d})
+    ev("practice", seconds=99999)
+    p = c.get("/api/progress").json()
+    assert p["streak"] == 0 and p["practice_seconds"] == 1800 and p["band"] is None
+    ev("speaking", "part1:music", pauses=9, seconds=60), ev("speaking", "part1:home", pauses=3, seconds=60)
+    ev("general", "shopping", step=1), ev("general", "shopping", step=3)
+    ev("checkin", "", confidence=2, scale=5), ev("checkin", "", confidence=4, scale=5)
+    with db.connect() as con:
+        for marks in ({"fluency": "5.5", "lexical": "5.5", "grammar": "5"}, {"fluency": "6", "lexical": "6", "grammar": "6"}):
+            db.log(con, c.uid, "score", "part1:music", marks)
+    p = c.get("/api/progress").json()
+    assert (p["pauses"]["first"], p["pauses"]["last"]) == (9, 3) and p["confidence"]["last"] == 4 and p["general_steps"] == {"shopping": [1, 3]}
+    assert (p["band"]["first"], p["band"]["last"], p["latest"]["score"]["part1:music"]["band"]) == ("5.5", "6.0", "6.0")
+    assert next(w for w in p["week"] if w["kind"] == "topic")["done"] == 3 and p["streak"] == 1
+
+
+def test_ai_partner_fix(monkeypatch):
+    c = user()
+
+    async def fake(path, **kw):
+        return {"choices": [{"message": {"content": json.dumps({"reply": "Nice!", "fix": {"quote": "he teached me", "fix": "he taught me", "topic": "past-perfect"}})}}]}
+    monkeypatch.setattr(config, "OPENAI_API_KEY", "test")
+    monkeypatch.setattr(ai, "_post", fake)
+    r = c.post("/api/ai/partner", json={"topic": "Food", "history": [{"who": "learner", "text": "he teached me"}]})
+    assert r.json()["fix"]["fix"] == "he taught me" and c.get("/api/srs/grammar").json()[0]["key"] == "past-perfect"
+
+
+def test_bad_event_data_is_harmless():
+    c, m = user(), user("mentor")
+    for d in ({"seconds": "x"}, {"seconds": [1]}, {"seconds": -5}, {"seconds": 10**12}, {"step": "a"}):
+        for kind in ("speaking", "learn", "general", "checkin"):
+            assert c.post("/api/events", json={"kind": kind, "ref": "r", "data": d}).status_code == 200
+    assert c.post("/api/events", content='{"kind":"speaking","ref":"r","data":{"seconds":NaN}}', headers={"content-type": "application/json"}).status_code in (200, 422)
+    assert c.get("/api/progress").status_code == 200 and m.get("/api/mentor/students").status_code == 200
+
+
+def test_passwords():
+    s, m, other = user(), user("mentor"), user()
+    email = s.get("/api/me").json()["email"]
+    log_in = lambda pw: TestClient(app).post("/api/auth/login", json={"email": email, "password": pw}).status_code
+    assert s.post("/api/auth/password", json={"old": "nope", "new": "password2"}).status_code == 403
+    assert s.post("/api/auth/password", json={"old": "password1", "new": "password2"}).status_code == 200
+    assert s.get("/api/me").status_code == 200 and log_in("password1") == 401 and log_in("password2") == 200
+    assert other.post(f"/api/mentor/students/{s.uid}/password", json={}).status_code == 403
+    assert m.post(f"/api/mentor/students/{m.uid}/password", json={}).status_code == 404
+    temp = m.post(f"/api/mentor/students/{s.uid}/password", json={}).json()["password"]
+    assert s.get("/api/me").status_code == 401 and log_in(temp) == 200
+
+
+def test_pronunciation(monkeypatch):
+    c, broken = user(), []
+
+    async def fake(path, **kw):
+        if "tools" in kw["json"]:
+            if broken:
+                raise HTTPException(502, "down")
+            args = {"score": "7", "comment": "Yaxshi", "words": [{"word": "world", "tip": "r"}]}
+            return {"choices": [{"message": {"tool_calls": [{"function": {"arguments": json.dumps(args)}}]}}]}
+        crit = {"score": "6", "comment": "x"}
+        return {"choices": [{"message": {"content": json.dumps({"fluency": crit, "lexical": crit, "grammar": crit, "summary": "s", "upgrades": [], "errors": []})}}]}
+    monkeypatch.setattr(config, "OPENAI_API_KEY", "test")
+    monkeypatch.setattr(ai, "_post", fake)
+    body = {"mode": "ielts", "ref": "part1:music", "turns": [{"question": "Q", "answer": "A"}], "wav": "UklGRg=="}
+    assert c.post("/api/ai/evaluate", json=body).json()["pronunciation"]["score"] == "7"
+    assert c.get("/api/progress").json()["band"]["last"] == "6.5"  # 6.25 rounds up, as IELTS does
+    broken.append(1)
+    r = c.post("/api/ai/evaluate", json=body)
+    assert r.status_code == 200 and r.json()["pronunciation"] is None and r.json()["fluency"]["score"] == "6"

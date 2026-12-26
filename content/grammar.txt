@@ -1,0 +1,92 @@
+// ## id | nom | yo'nalishlar ; hear: misol ; rule: qoida ; d: kontekst | topshiriq | to'g'ri javoblar ( / bilan) ; real: savol ; match: regex
+## conditionals | Conditionals | ielts multilevel
+when: Faraz qilganda
+rule: Real kelajak: If + present, will. Xayoliy hozir: If + past, would. O‘tgan afsus: If + had done, would have.
+hear: If it rains, we'll stay at home.
+hear: If I had more time, I'd learn Spanish.
+hear: If I'd known, I would have called you.
+d: Senda vaqt yo‘q. Orzu qilyapsan: ko‘proq vaqtim bo‘lsa, ko‘proq o‘qirdim. | If I / have more time / read more | If I had more time, I'd read more / If I had more time, I would read more
+d: Ertaga yomg‘ir yog‘ishi mumkin. | If it / rain / stay home (I) | If it rains, I'll stay home / If it rains, I will stay home / If it rains, I'll stay at home
+d: Kecha avtobusga kechikding, chunki kech turding. | If I / get up earlier / catch the bus | If I had got up earlier, I would have caught the bus / If I'd got up earlier, I would have caught the bus / If I'd gotten up earlier, I would have caught the bus
+d: Do‘sting maslahat so‘rayapti: o‘rningda bo‘lsam, unga qo‘ng‘iroq qilardim. | If I / be you / call him | If I were you, I'd call him / If I were you, I would call him / If I was you, I'd call him
+d: Pul yetmaydi, lekin orzu: boy bo‘lsam, dunyo bo‘ylab sayohat qilardim. | If I / be rich / travel the world | If I were rich, I'd travel the world / If I were rich, I would travel the world / If I was rich, I would travel the world
+real: What would you do if you had a whole year free?
+match: \bif\b.*\b(would|wouldn't|'d|will|'ll|won't|could|might)|\b(would|wouldn't|i'd|will|i'll|could|might)\b.*\bif\b
+## past-perfect | Past Simple va Present Perfect | ielts multilevel
+when: Tajriba va voqeani aytganda
+rule: Aniq vaqt (yesterday, in 2020, when I was…) → Past Simple. Natija yoki tajriba, vaqti aytilmaydi → Present Perfect.
+hear: I've been to Samarkand twice.
+hear: I went there last spring.
+hear: I've lived here since 2015.
+d: Tajriba: hayotingda Turkiyada bo‘lgansan (vaqti muhim emas). | I / be / to Turkey | I've been to Turkey / I have been to Turkey
+d: Aniq vaqt: o‘tgan yili bording. | I / go there / last year | I went there last year
+d: Bu yerda 2018-yildan beri yashaysan. | I / live here / since 2018 | I've lived here since 2018 / I have lived here since 2018 / I've been living here since 2018
+d: Kecha bir film ko‘rding. | I / see a film / yesterday | I saw a film yesterday / I watched a film yesterday
+d: Sushini hech qachon yemagansan. | I / never / eat sushi | I've never eaten sushi / I have never eaten sushi
+real: Tell me about a place you have visited and what you did there.
+match: \b(i've|i have|we've|we have|he's|she's|has) (never |always |just |already )?(been|[a-z]+ed|visited|seen|gone|done|had|made|lived|eaten|met|taken|known)\b
+## relative-clauses | Relative clauses | ielts multilevel
+when: Odam yoki joyni tasvirlaganda
+rule: Odam → who, narsa → which / that, joy → where. Ikki kalta gapni bitta tabiiy gapga ulang.
+hear: I have a friend who speaks four languages.
+hear: It's a city where everyone knows each other.
+hear: She gave me a book that changed my life.
+d: Ulang: I have a friend. He lives in London. | who | I have a friend who lives in London / I have a friend that lives in London
+d: Ulang: This is the café. We first met here. | where | This is the café where we first met / This is the cafe where we first met
+d: Ulang: I bought a phone. It has a great camera. | which / that | I bought a phone that has a great camera / I bought a phone which has a great camera
+d: Ulang: She's the teacher. She helped me most. | who | She's the teacher who helped me most / She is the teacher who helped me most / She's the teacher who helped me the most
+d: Ulang: I like films. They make me think. | that | I like films that make me think / I like films which make me think
+real: Describe a person who is important to you.
+match: \b[a-z]+ (who|which|that|where|whose) [a-z']+ [a-z']+
+## comparatives | Comparatives | ielts multilevel
+when: Ikki narsani solishtirganda
+rule: Qisqa so‘z: -er than. Uzun so‘z: more … than. Kuchaytirish: far, much, a bit. Teng: as … as.
+hear: It's far cheaper than before.
+hear: Trains are more comfortable than buses.
+hear: My flat isn't as big as yours.
+d: Metro avtobusdan tezroq. | The metro / fast / the bus | The metro is faster than the bus
+d: Hozir hayot ancha qimmatroq. | Life / far / expensive / before | Life is far more expensive than before
+d: Bu film kitobdan yaxshiroq. | This film / good / the book | This film is better than the book
+d: Qishloq shahar kabi shovqinli emas. | The village / not as noisy / the city | The village isn't as noisy as the city
+d: Bugun kechagidan biroz sovuqroq. | Today / a bit / cold / yesterday | Today is a bit colder than yesterday / It's a bit colder today than yesterday
+real: Compare your life now with your life five years ago.
+match: \b(more|less|better|worse|[a-z]{2,}er) ([a-z]+ )?than\b|\bas [a-z]+ as\b
+## speculative-modals | Speculative Modals | ielts multilevel
+when: Taxmin qilganda
+rule: Aniq bilmasang: might / could / may (balki), must (aniq shunday), can't (bo‘lishi mumkin emas).
+hear: They might be students.
+hear: He must be really tired.
+hear: It can't be easy to live there.
+d: Rasmda ikki kishi: balki do‘stlardir. | They / might / friends | They might be friends / They may be friends
+d: U 12 soat ishladi. Aniq charchagan. | He / must / tired | He must be tired
+d: Uning uyi juda qimmat, kambag‘al bo‘lishi mumkin emas. | She / can't / poor | She can't be poor / She cannot be poor
+d: Eshik taqilladi. Balki pochtachidir. | It / could / the postman | It could be the postman / It might be the postman
+d: Kelajak: odamlar uydan ishlashi mumkin. | People / might / work from home | People might work from home / People may work from home / People could work from home
+real: How might cities be different in fifty years?
+match: \b(might|may|could|must) (not )?[a-z]+|\b(can't|cannot) be\b
+## question-tags | Question Tags | general
+when: Suhbatdoshni gapga tortganda
+rule: Tasdiq gap → inkor tag (isn't it?). Inkor gap → tasdiq tag (is it?). Ohang pastga: tasdiq kutasan.
+hear: It's a lovely day, isn't it?
+hear: You haven't eaten yet, have you?
+hear: She works here, doesn't she?
+d: Havo sovuq, shunday emasmi? | It's cold | It's cold, isn't it / It is cold, isn't it
+d: Sen shu yerda yashaysan, to‘g‘rimi? | You live here | You live here, don't you
+d: U kelmadi, shundaymi? (ayol) | She didn't come | She didn't come, did she
+d: Biz uchrashganmiz, to‘g‘rimi? | We've met | We've met, haven't we / We have met, haven't we
+d: Sen suza olasan, to‘g‘rimi? | You can swim | You can swim, can't you
+real: Start a chat with a stranger at a bus stop. Use at least one question tag.
+match: \b(isn't|aren't|wasn't|weren't|don't|doesn't|didn't|haven't|hasn't|can't|won't|wouldn't|is|are|was|do|does|did|have|has|can|will) (it|you|he|she|we|they|there)\W*($|\s)
+## inversion-cleft | Inversion & Cleft Sentences | public
+when: Fikrga urg‘u berganda
+rule: Urg‘u berish uchun: What we need is… / It was … that… / Never have I… (teskari tartib).
+hear: What we need is courage.
+hear: Never have I felt so alive.
+hear: It was my mother who taught me to speak.
+d: Urg‘u ber: We need time. | What we need … | What we need is time
+d: Urg‘u ber: I have never seen such courage. | Never have I … | Never have I seen such courage
+d: Urg‘u ber: My teacher believed in me. | It was … who … | It was my teacher who believed in me
+d: Urg‘u ber: I love the silence. | What I love … | What I love is the silence
+d: Urg‘u ber: We rarely listen. | Rarely do we … | Rarely do we listen
+real: Give a 30-second opening for a speech about something you believe in.
+match: \bwhat (i|we|you|they|he|she|people|matters)\b.*\b(is|was)\b|\b(never|rarely|seldom) (have|has|had|do|does|did|will)\b|\bit (is|was)\b.*\b(who|that)\b

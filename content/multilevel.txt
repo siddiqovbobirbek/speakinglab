@@ -1,0 +1,41 @@
+// p11: savol ; pic: vaziyat tasviri ; p12: savol ; p2: topshiriq savoli ; topic: bahs ; pro / con: dalil
+## set-1 | Set 1: City life
+uz: Shahar hayoti
+p11: What do you usually do at the weekend?
+p11: Where do you like to meet your friends?
+p11: What kind of transport do you use most often?
+pic: A crowded city street with cars, shops and people hurrying past
+pic: A quiet village road with trees, a bicycle and two neighbours talking
+p12: What do you see in these two scenes?
+p12: What are the advantages of living in each place?
+p12: Which place would you prefer to live in, and why?
+p2: Tell me about a time when you got lost.
+p2: How did you feel at that moment?
+p2: Why do people depend so much on maps in their phones?
+topic: Private cars should be banned from city centres.
+pro: cleaner air
+pro: safer streets for children
+pro: more space for cafés and trees
+con: harder for older people to get around
+con: small shops may lose customers
+con: public transport is not good enough yet
+## set-2 | Set 2: Learning
+uz: O‘qish va o‘rganish
+p11: What did you enjoy most at school?
+p11: How do you usually learn new words?
+p11: When do you find it easiest to concentrate?
+pic: A classroom where students are working together around one table
+pic: A student studying alone at home with a laptop and headphones
+p12: What do you see in these two scenes?
+p12: How are these two ways of learning different?
+p12: Which way works better for you, and why?
+p2: Tell me about something difficult that you learned to do.
+p2: How did you feel when you finally managed it?
+p2: Why do some people give up learning new things?
+topic: Online lessons can fully replace traditional schools.
+pro: lessons from anywhere in the world
+pro: learners study at their own pace
+pro: no time lost on travel
+con: less contact with classmates
+con: easy to get distracted
+con: not everyone has a good internet connection

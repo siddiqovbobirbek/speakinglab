@@ -1,0 +1,45 @@
+// ## id | sarlavha | yo'nalish (ielts, general, public) | aksent (British, American) | audio fayl (frontend/audio/..., bo'sh bo'lishi mumkin)
+// l: *urg'uli so'z*, ‿ = bog'lab aytish, | = pauza
+## silence | Don't fear the silence | public | British
+uz: Jimlikdan qo‘rqma
+l: I *used*‿to be‿a*fraid*‿of *silence*.
+l: *Now*‿I *use*‿it.
+l: A *pause* | gives *people* *time*‿to *think*.
+l: And‿it *gives*‿me *time* | to *breathe*.
+## morning-person | Are you a morning person? | ielts | British
+uz: Tongda turasanmi?
+l: To be *honest*, | I'm‿*not* much‿of‿a *morning* person.
+l: I *set*‿an‿a*larm*, | but‿I *usually* hit *snooze* | at *least* *twice*.
+l: *Once*‿I've had‿a *cup*‿of *tea*, though, | I'm *fine*.
+l: At the *weekend*, | I'd *rather* stay‿in *bed* | than‿go‿*out* for *breakfast*.
+## home-town | Where are you from? | ielts | American
+uz: Qayerdansan?
+l: I'm *from*‿a *small* *town* | in the *mountains*.
+l: It's *kind*‿of *quiet*, | but the *people*‿are *really* *friendly*.
+l: When‿I was‿a *kid*, | there *wasn't*‿a *lot* to *do*.
+l: *Now* there's‿a *movie* theater, | a *couple*‿of *cafés* | and‿a *great* *park*.
+## technology-kids | Children and technology | ielts | British
+uz: Bolalar va texnologiya
+l: I *think*‿it de*pends*‿on | *how* they *use*‿it.
+l: If they're *learning* something *new*, | then‿it *can* be *useful*.
+l: *Having* *said* that, | too much *screen* time | *isn't* good for *anyone*.
+l: *Personally*, | I'd *set*‿a *limit*‿of‿an *hour*‿a *day*.
+## coffee-order | At the coffee shop | general | American
+uz: Qahvaxonada
+l: *Hi*, | can‿I *get*‿a *medium* *latte*, please?
+l: *Actually*, | could you *make*‿it‿an *iced* one?
+l: *That's*‿it, *thanks*. | *How* much do‿I *owe* you?
+l: *Oh*, | and do you *have*‿any *oat* milk?
+## catching-up | Catching up with a friend | general | British
+uz: Do‘st bilan ko‘rishish
+l: I *haven't* *seen* you‿in‿*ages*! | *How* have you *been*?
+l: I've been *meaning* to *call* you, | but‿*work's* been *crazy*.
+l: We should *grab*‿a *coffee* *sometime*.
+l: How‿a*bout* *Thursday*, | if you're‿a*round*?
+## speech-fear | Opening: The fear of speaking | public | American
+uz: Sahnadagi qo‘rquv
+l: *Five* years‿a*go*, | I *stood*‿on‿a *stage* just like *this* one.
+l: I *opened* my *mouth*, | and *nothing* came *out*.
+l: *That* *silence* | was the *longest* *moment*‿of my *life*.
+l: But‿it *taught* me *something*: | *courage*‿is *not* the‿*absence*‿of *fear*.
+l: *Courage*‿is *speaking* | *while* your *voice*‿is *shaking*.

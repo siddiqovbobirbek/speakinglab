@@ -1,0 +1,121 @@
+// ## id | formula | to'plam (ielts, multilevel, general, public) ; ex: qayerda | misol ; say: *urg'u* va ‿ bog'lanish ; match: regex (kichik harf)
+## would-rather | I'd rather … than … | ielts
+meaning: Men … qilishni afzal ko‘raman (… dan ko‘ra)
+task: Uyda o‘tirish yoki tashqariga chiqish: qaysi birini afzal ko‘rasan va nega?
+ex: Part 1 | I'd rather cook at home than eat out.
+ex: Part 3 | Many people would rather save money than spend it on travel.
+ex: Part 1 | I'd rather text than call, to be honest.
+say: I'd *rather* *cook*‿at *home* than‿*eat*‿*out*.
+match: \b(i'd|we'd|they'd|he'd|she'd|would) (much )?rather (not )?[a-z]+
+## not-only | Not only does …, but … also … | ielts
+meaning: Nafaqat …, balki … ham
+task: Yaqin insoningning ikkita yaxshi xislatini shu struktura bilan ayt.
+ex: Part 2 | Not only does she teach, but she also runs a charity.
+ex: Part 3 | Not only does tourism create jobs, but it also protects old buildings.
+ex: Part 3 | Not only do they work hard, but they also help each other.
+say: Not *only* does‿she *teach*, but she‿*also* *runs*‿a *charity*.
+match: \bnot only (do|does|did|is|are|was|were|has|have|can|will)\b.*\b(but|also)\b
+## the-more | The more …, the more … | ielts
+meaning: Qancha ko‘p …, shuncha ko‘p …
+task: Til o‘rganish haqida shu struktura bilan gap tuz.
+ex: Part 2 | The more I learned about him, the more I respected him.
+ex: Part 3 | The more choices people have, the harder it is to decide.
+ex: Part 1 | The more I practise, the easier it gets.
+say: The *more*‿I *practise*, the *easier*‿it *gets*.
+match: \bthe (more|less|[a-z]+er)\b.*\bthe (more|less|[a-z]+er)\b
+## hadnt-been | If it hadn't been for …, I wouldn't have … | ielts
+meaning: … bo‘lmaganida, men … qilmagan bo‘lardim
+task: Senga yordam bergan inson haqida gap tuz.
+ex: Part 2 | If it hadn't been for my teacher, I wouldn't have applied.
+ex: Part 2 | If it hadn't been for the rain, we wouldn't have met.
+ex: Part 3 | If it hadn't been for the internet, many people wouldn't have found work.
+say: If‿it *hadn't* been for my *teacher*, I *wouldn't*‿have‿ap*plied*.
+match: \bif it (hadn't|had not) been for\b.*\b(wouldn't|would not|would|couldn't|might)\b
+## on-the-one-hand | On the one hand …, on the other hand … | multilevel
+meaning: Bir tomondan …, boshqa tomondan …
+task: Katta shaharda yashashning ikki tomonini ayt.
+ex: Part 3 | On the one hand, it's cheap. On the other hand, it takes time.
+ex: Part 1.2 | On the one hand, a city is exciting; on the other hand, it's noisy.
+ex: Part 3 | On the one hand, phones help us learn. On the other hand, they distract us.
+say: On the *one* hand, it's *cheap*. On the‿*other* hand, it takes *time*.
+match: \bon (the )?one hand\b.*\bon the other( hand)?\b
+## whereas | …, whereas … | multilevel
+meaning: …, holbuki / esa …
+task: Shahar va qishloqni bitta gapda solishtir.
+ex: Part 1.2 | The first scene is crowded, whereas the second one is calm.
+ex: Part 3 | Adults learn by rules, whereas children learn by playing.
+ex: Part 1.2 | My brother loves sport, whereas I prefer reading.
+say: The *first* scene‿is *crowded*, where*as* the *second* one‿is *calm*.
+match: [a-z']+ [a-z']+ .*\bwhereas\b [a-z']+ [a-z']+
+## main-reason | The main reason why … is that … | multilevel
+meaning: … ning asosiy sababi shuki, …
+task: Nega ingliz tilini o‘rganayotganingni ayt.
+ex: Part 2 | The main reason why I like it is that it's quiet.
+ex: Part 3 | The main reason why people move is that they need work.
+ex: Part 1.1 | The main reason why I get up early is that I have classes.
+say: The *main* *reason* why‿I *like*‿it‿is that‿it's *quiet*.
+match: \b(main|biggest) reason (why|that)?\b.*\b(is|was) (that|because)?\b
+## as-long-as | … as long as … | multilevel
+meaning: … agar (faqat) … bo‘lsa
+task: Qanday sharoitda chet elda yashashga rozi bo‘larding?
+ex: Part 3 | Online lessons work well as long as you're motivated.
+ex: Part 1.1 | I don't mind walking as long as it isn't raining.
+ex: Part 3 | Tourism is fine as long as people respect nature.
+say: I don't *mind* *walking*‿as *long*‿as‿it‿*isn't* *raining*.
+match: [a-z']+ .*\bas long as\b [a-z']+ [a-z']+
+## end-up | end up + verb-ing | general
+meaning: oxir-oqibat … qilib qolmoq
+task: Rejang o‘zgarib ketgan kun haqida gap tuz.
+ex: Daily talk | We ended up staying until midnight.
+ex: Daily talk | I always end up doing the dishes.
+ex: Story | They ended up taking a taxi.
+say: We‿*ended*‿*up* *staying*‿until *midnight*.
+match: \b(end|ends|ended|ending) up [a-z]+ing\b
+## get-used-to | get used to + verb-ing / noun | general
+meaning: … ga ko‘nikmoq
+task: Yangi narsaga qanday ko‘nikkaningni ayt.
+ex: Daily talk | I'm getting used to waking up early.
+ex: Daily talk | You'll get used to the noise.
+ex: Story | It took me a month to get used to living alone.
+say: I'm *getting* *used*‿to *waking*‿*up*‿*early*.
+match: \b(get|gets|getting|got|gotten) used to [a-z']+
+## feel-like | I feel like + verb-ing | general
+meaning: … qilgim kelyapti
+task: Hozir nima qilging kelyapti (yoki kelmayapti)?
+ex: Daily talk | I feel like going for a walk.
+ex: Daily talk | I don't feel like cooking tonight.
+ex: Daily talk | Do you feel like watching a film?
+say: I *don't* *feel* like *cooking*‿to*night*.
+match: \b(feel|feels|felt|feeling) like [a-z]+ing\b
+## turns-out | It turns out (that) … | general
+meaning: Ma’lum bo‘lishicha, …
+task: Kutilmagan yangilikni ayt.
+ex: Daily talk | It turns out we live on the same street.
+ex: Story | It turned out that the shop was closed.
+ex: Daily talk | It turns out I was wrong.
+say: It *turns*‿*out* we *live*‿on the *same* *street*.
+match: \b(turns|turned) out\b [a-z']+ [a-z']+
+## imagine | Imagine …ing / Imagine a world where … | public
+meaning: Tasavvur qiling, …
+task: Nutqingni shu struktura bilan boshla.
+ex: Opening | Imagine a world where no child is afraid to speak.
+ex: Opening | Imagine waking up without your phone.
+ex: Closing | Imagine what we could do together.
+say: I*magine*‿a *world* | where *no* *child*‿is‿a*fraid* to *speak*.
+match: \bimagine\b( [a-z']+){3,}
+## rule-of-three | It's not about …, it's about … | public
+meaning: Gap … da emas, … da
+task: O‘zing ishongan fikrni shu qolipda ayt.
+ex: Key message | It's not about talent, it's about practice.
+ex: Key message | It's not about speaking fast, it's about being understood.
+ex: Closing | It's not about me, it's about all of us.
+say: It's *not*‿about *talent*, | it's‿about *practice*.
+match: \bnot about\b .*\babout\b [a-z']+
+## what-if | What if I told you (that) … ? | public
+meaning: Agar men sizga … desam-chi?
+task: Tinglovchini hayratlantiradigan faktni ayt.
+ex: Hook | What if I told you that fear can help you?
+ex: Hook | What if I told you ten minutes a day is enough?
+ex: Transition | What if I told you there's another way?
+say: *What*‿if‿I *told* you | that *fear* can *help* you?
+match: \bwhat if i told you\b [a-z']+ [a-z']+

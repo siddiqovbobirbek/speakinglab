@@ -1,0 +1,267 @@
+// q: savol (5 ta) ; v: so'z | ma'no ; s: struktura | misol ; i: g'oya
+## weekends | Weekends
+uz: Dam olish kunlari
+q: What do you usually do at the weekend?
+q: Do you prefer busy or quiet weekends?
+q: What did you do last weekend?
+q: Do you ever work or study at weekends?
+q: What would your perfect weekend look like?
+v: unwind | dam olib yengillashmoq
+v: catch up with | ko‘rishib gaplashib olmoq
+v: spontaneous | rejasiz
+v: errands | mayda yumushlar
+v: sleep in | ertalab kech turmoq
+v: a change of scenery | muhit almashishi
+s: I tend to …, mainly because … | I tend to stay in, mainly because I'm tired.
+s: If the weather's nice, I'll … | If the weather's nice, I'll go for a walk.
+s: What I look forward to most is … | What I look forward to most is breakfast with my family.
+m: I tend to keep my weekends quiet, mainly because my week is so noisy. I sleep in, run a few errands and catch up with my friends.
+i: Shanba va yakshanbani solishtir.
+i: O‘tgan dam olish kunidan bitta aniq lahza ayt.
+## music | Music
+uz: Musiqa
+v: background music | fon musiqasi
+m: It depends on my mood. When I'm tired, I play something catchy because it puts me in a good mood. I've never been to a live concert, but I'd love to go.
+q: What kind of music do you like?
+q: When do you usually listen to music?
+q: Have you ever been to a concert?
+q: Did you learn a musical instrument at school?
+q: Has your taste in music changed over the years?
+v: catchy | tez yodda qoladigan
+v: lyrics | qo‘shiq matni
+v: live | jonli ijro
+v: playlist | qo‘shiqlar ro‘yxati
+v: put me in a good mood | kayfiyatimni ko‘tarmoq
+s: It depends on … | It depends on my mood.
+s: I've never been …, but I'd love to … | I've never been to a concert, but I'd love to go.
+s: I can't … without … | I can't study without music.
+i: Kayfiyat bilan bog‘lang: sport, dars, yo‘l.
+i: Bolalikdagi va hozirgi didingni solishtir.
+## home | Home
+uz: Uy va xona
+q: Do you live in a house or a flat?
+q: Which room do you like most?
+q: Who do you live with?
+q: Is there anything you would like to change in your home?
+q: What kind of home would you like to have in the future?
+v: spacious | keng
+v: cosy | shinam
+v: share a room | xonani bo‘lishmoq
+v: natural light | tabiiy yorug‘lik
+v: clutter | keraksiz narsalar uyumi
+v: feel at home | o‘zini uyidagidek his qilmoq
+s: It's not very …, but it's … | It's not very spacious, but it's cosy.
+s: The room I spend most time in is … | The room I spend most time in is the kitchen.
+s: I wish it had … | I wish it had a balcony.
+m: I live in a flat with my parents. It's not very spacious, but it's cosy. The room I spend most time in is the kitchen, because it gets a lot of natural light.
+i: Xonangdagi bitta buyumni tasvirla.
+i: Bolalikdagi uying bilan solishtir.
+## weather | Weather
+uz: Ob-havo
+v: unpredictable | oldindan aytib bo‘lmaydigan
+m: It tends to be scorching in summer and chilly in winter. I prefer spring because it's mild. Whenever it rains, I feel sleepy.
+q: What is the weather like in your country?
+q: What is your favourite season?
+q: Does the weather affect your mood?
+q: Do you prefer hot or cold weather?
+q: Has the weather in your area changed in recent years?
+v: scorching | jazirama issiq
+v: mild | iliq, mo‘tadil
+v: chilly | salqin
+v: heatwave | kuchli issiq davri
+v: wrap up warm | issiq kiyinmoq
+s: It tends to be … | It tends to be dry in summer.
+s: Whenever it …, I … | Whenever it rains, I feel sleepy.
+s: Compared to …, … | Compared to last year, this winter is mild.
+i: Fasl + sevimli mashg‘ulot + sabab.
+i: Ob-havo rejangni buzgan kunni esla.
+## reading-books | Books and reading
+uz: Kitob o‘qish
+v: plot | syujet
+m: Yes, I'm a bit of a bookworm. I'm halfway through a detective novel, and it's a real page-turner. There's nothing better than a good book on a rainy day.
+q: Do you like reading?
+q: What kind of books do you enjoy?
+q: Did you read much as a child?
+q: Do you prefer paper books or e-books?
+q: Would you like to write a book one day?
+v: page-turner | qo‘ldan qo‘yib bo‘lmaydigan kitob
+v: bookworm | kitobxon
+v: flick through | varaqlab chiqmoq
+v: genre | janr
+v: get lost in a book | kitobga sho‘ng‘ib ketmoq
+s: I'm halfway through … | I'm halfway through a detective novel.
+s: There's nothing better than … | There's nothing better than a good book.
+s: If I wrote a book, it would be about … | If I wrote a book, it would be about my family.
+i: Oxirgi o‘qigan kitobingni bir gapda ayt.
+i: Qog‘oz va ekran: his, narx, qulaylik.
+## travel | Travelling
+uz: Sayohat
+v: off the beaten track | odamlar kam boradigan joy
+m: I love it. The last place I visited was Samarkand. I always travel light, and I try the local cuisine first. I've always wanted to see the ocean.
+q: Do you like travelling?
+q: Where did you last go on holiday?
+q: Do you prefer travelling alone or with others?
+q: Which country would you most like to visit?
+q: What do you always take with you when you travel?
+v: sightseeing | diqqatga sazovor joylarni ko‘rish
+v: travel light | yuksiz sayohat qilmoq
+v: local cuisine | mahalliy taomlar
+v: jet lag | vaqt farqidan charchash
+v: bucket list | orzular ro‘yxati
+s: The last place I visited was … | The last place I visited was Samarkand.
+s: I've always wanted to … | I've always wanted to see the ocean.
+s: I never travel without … | I never travel without a book.
+i: Bitta joy + bitta detal (ta’m, hid, ovoz).
+i: Yolg‘iz va guruh bilan sayohat farqi.
+## teachers | Teachers
+uz: Ustozlar
+v: down-to-earth | kamtarin, sodda
+m: Yes, my history teacher. What I liked about her was her sense of humour. She was strict but fair, and she could really bring a subject to life.
+q: Do you have a favourite teacher?
+q: Would you like to be a teacher in the future?
+q: What was your first teacher like?
+q: Do you still keep in touch with any of your teachers?
+q: What makes someone a good teacher?
+v: strict but fair | talabchan, lekin adolatli
+v: bring a subject to life | fanni jonli o‘rgatmoq
+v: approachable | muomalasi oson
+v: keep in touch | aloqada bo‘lmoq
+v: patient | sabrli
+s: What I liked about … was … | What I liked about her was her sense of humour.
+s: I'm not cut out for … | I'm not cut out for teaching.
+s: He/She always made sure that … | She always made sure that everyone understood.
+i: Bitta aniq voqeani ayt: ustoz senga qachon yordam bergan?
+i: Kasb haqida fikr: sabr, maosh, foyda.
+## hometown | Hometown
+uz: Ona shahrim
+v: hustle and bustle | shovqin-suron
+m: I'm from a small, lively town. It's best known for its bread. If I could change one thing, I'd plant more trees, because summers there are really hot.
+q: Where is your hometown?
+q: What do you like most about it?
+q: Is there anything you would like to change about it?
+q: Has it changed much since you were a child?
+q: Would you recommend it to visitors?
+v: lively | gavjum, jonli
+v: residential area | turar joy hududi
+v: get around | shahar bo‘ylab yurmoq
+v: landmark | diqqatga sazovor joy
+v: tight-knit | ahil, jips
+s: It's best known for … | It's best known for its bread.
+s: There used to be … | There used to be a cinema here.
+s: If I could change one thing, … | If I could change one thing, I'd plant more trees.
+i: O‘zgarishlar: yangi binolar, yo‘llar, parklar.
+i: Mehmonga nima ko‘rsatgan bo‘larding?
+## work-or-study | Work or studies
+uz: Ish va o‘qish
+v: rewarding | mamnuniyat beruvchi
+m: I'm currently studying economics. I chose it because I enjoy solving problems. The workload is heavy, but the career prospects are good.
+q: Do you work or are you a student?
+q: Why did you choose that job or subject?
+q: What part of it do you find most interesting?
+q: Is there anything you find difficult about it?
+q: What would you like to do in the future?
+v: major in | …yo‘nalishida o‘qimoq
+v: hands-on | amaliy
+v: workload | ish hajmi
+v: deadline | topshirish muddati
+v: career prospects | karyera istiqboli
+s: I'm currently …ing | I'm currently studying economics.
+s: I chose it because … | I chose it because I enjoy solving problems.
+s: I'm hoping to … | I'm hoping to work abroad.
+i: Oddiy kuningdan bitta misol keltir.
+i: Qiyin tomoni va uni qanday yengasan?
+## morning-routine | Morning routine
+uz: Tonggi odatlar
+v: rush out | shoshib chiqib ketmoq
+m: To be honest, I'm not much of a morning person. I hit the snooze button twice, grab a bite and head out. I used to skip breakfast, but now I never do.
+q: What do you usually do in the morning?
+q: Do you like getting up early?
+q: Has your morning routine changed recently?
+q: What do you usually have for breakfast?
+q: Would you like to change anything about your mornings?
+v: early bird | erta turuvchi
+v: hit the snooze button | budilnikni keyinga surmoq
+v: grab a bite | tez tamaddi qilmoq
+v: groggy | uyqusi ochilmagan
+v: head out | uydan chiqmoq
+s: The first thing I do is … | The first thing I do is drink water.
+s: I'm not much of a … | I'm not much of a morning person.
+s: I used to …, but now … | I used to skip breakfast, but now I never do.
+i: Dam olish kuni bilan ish kunini solishtir.
+i: Bitta kulgili odatingni ayt.
+## food-cooking | Food and cooking
+uz: Ovqat va pishirish
+v: from scratch | noldan, boshidan
+m: I'm a big fan of home-cooked food, so I'd rather eat at home than eat out. My mum has a mouth-watering soup recipe that she makes from scratch.
+q: What is your favourite food?
+q: Do you enjoy cooking?
+q: Who does the cooking in your home?
+q: Do you prefer eating at home or in restaurants?
+q: Is there any food you don't like?
+v: home-cooked | uyda pishirilgan
+v: recipe | retsept
+v: have a sweet tooth | shirinlikni yoqtirmoq
+v: mouth-watering | ishtahani ochadigan
+v: eat out | tashqarida ovqatlanmoq
+s: I'd rather … than … | I'd rather eat at home than go out.
+s: I'm a big fan of … | I'm a big fan of soup.
+s: I can't stand … | I can't stand onions.
+i: Oilaviy retsept haqida gapir.
+i: Narx, vaqt va ta’m bo‘yicha solishtir.
+## friends | Friends
+uz: Do‘stlar
+v: reliable | ishonchli
+m: I have a small, close-knit group. We've known each other since school and we have a lot in common. We usually end up talking until midnight.
+q: Do you have a lot of friends?
+q: How often do you see your friends?
+q: What do you usually do together?
+q: Do you prefer spending time with one friend or in a group?
+q: How did you meet your best friend?
+v: close-knit group | ahil davra
+v: hang out | birga vaqt o‘tkazmoq
+v: get on well | yaxshi chiqishmoq
+v: have a lot in common | umumiy jihatlari ko‘p bo‘lmoq
+v: lose touch | aloqani yo‘qotmoq
+s: We've known each other since … | We've known each other since school.
+s: I prefer … because … | I prefer small groups because you can really talk.
+s: We usually end up …ing | We usually end up talking until midnight.
+i: Do‘stlik qanday boshlangani haqida qisqa voqea.
+i: Onlayn va jonli muloqot farqi.
+## mobile-phones | Mobile phones
+uz: Telefon
+v: screen time | ekran qarshisidagi vaqt
+m: Too often, I'm afraid. I mostly use it for messaging, but it's addictive. I'd find it hard to live without maps, for example.
+q: How often do you use your phone?
+q: What do you mostly use it for?
+q: Could you live without your phone for a week?
+q: Do you prefer calling or texting?
+q: When did you get your first phone?
+v: scroll through | (lentani) varaqlamoq
+v: notification | bildirishnoma
+v: addictive | o‘rgatib qo‘yadigan
+v: battery life | batareya quvvati
+v: voice message | ovozli xabar
+s: I'd find it hard to … | I'd find it hard to live without maps.
+s: I mostly use it for …ing | I mostly use it for messaging.
+s: It's more … than … | It's more personal than texting.
+i: Telefonsiz qolgan kuningni esla.
+i: Foydali va zararli tomoni.
+## being-bored | Being bored
+uz: Zerikish
+v: pass the time | vaqtni o‘tkazmoq
+m: I hardly ever get bored, because I'm always busy. When I am, I tend to daydream. It might actually help you be creative.
+q: Do you often get bored?
+q: What do you do when you are bored?
+q: Were you often bored as a child?
+q: What kinds of things do you find boring?
+q: Do you think being bored can be useful?
+v: kill time | vaqt o‘tkazmoq
+v: tedious | zerikarli
+v: restless | bezovta, joyida o‘tira olmaydigan
+v: daydream | xayol surmoq
+v: monotonous | bir xil, zerikarli
+s: I hardly ever … | I hardly ever get bored.
+s: When I'm bored, I tend to … | When I'm bored, I tend to eat.
+s: It might actually help you … | It might actually help you be creative.
+i: Zerikish ijodga yordam beradimi?
+i: Navbatda turish, uzun yig‘ilish kabi misollar.
