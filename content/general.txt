@@ -99,3 +99,153 @@ q: Tell a funny or embarrassing story from your life.
 q: Tell the story of how you met a friend.
 k: Hikoya: vaziyat → burilish → his → xulosa.
 k: Past Simple asosiy voqea, Past Continuous fon uchun.
+## food-eating-out | Food and eating out
+uz: Ovqat va kafe
+v: order | buyurtma bermoq | Are you ready to order?
+v: starving | juda och | I'm starving. Let's eat.
+v: bill | hisob (kafeda) | Could we have the bill, please?
+v: recommend | tavsiya qilmoq | What do you recommend?
+v: spicy | achchiq | This soup is too spicy for me.
+v: leftovers | ortib qolgan ovqat | We had leftovers for lunch.
+e: I haven't eaten all day. I'm ___. | starving
+e: Excuse me, can we have the ___, please? | bill
+e: It's my first time here. What do you ___? | recommend
+e: Can I have some water? This curry is really ___. | spicy
+tr: Hisobni keltirib bera olasizmi? | Could we have the bill, please / Can we have the bill, please / Could I have the bill, please / Can I have the bill, please
+tr: Men go‘sht yemayman. | I don't eat meat / I do not eat meat
+tr: Bu juda mazali ekan. | This is delicious / It's delicious / This is really delicious / This is very tasty
+idiom: a piece of cake | juda oson ish | Making this salad is a piece of cake.
+idiom: have a sweet tooth | shirinlikni yaxshi ko‘rmoq | I have a sweet tooth, so I always want dessert.
+idiom: my mouth is watering | og‘zimdan suvim kelyapti | That smells amazing. My mouth is watering.
+q: What is your favourite dish, and how is it made?
+q: Do you prefer eating at home or eating out? Why?
+q: Tell me about the best meal you have had recently.
+q: You are in a café with a friend from abroad. Recommend a local dish and explain what is in it.
+q: Is there any food you didn't like as a child but enjoy now?
+k: Kafeda I want o‘rniga I'd like yoki Could I have de.
+k: Taomni tasvirla: nimadan + qanday pishadi + ta’mi.
+## travel-directions | Travel and directions
+uz: Sayohat va yo‘l so‘rash
+v: get lost | adashib qolmoq | It's easy to get lost in the old town.
+v: straight ahead | to‘g‘riga | The station is straight ahead.
+v: corner | burchak, muyulish | There is a bank on the corner.
+v: book | band qilmoq | You should book your ticket early.
+v: delayed | kechiktirilgan | Our flight was delayed.
+v: luggage | yuk, bagaj | My luggage is very heavy.
+e: We didn't have a map, so it was easy to get ___. | lost
+e: Our train was ___ by two hours. | delayed
+e: Can I leave my ___ at the hotel until six? | luggage
+e: It's a popular hotel, so ___ a room early. | book
+tr: Kechirasiz, vokzalga qanday borsam bo‘ladi? | Excuse me, how can I get to the station / Excuse me, how do I get to the station / Excuse me, how can I get to the train station / Excuse me, how do I get to the train station
+tr: To‘g‘riga yuring, keyin chapga buriling. | Go straight ahead, then turn left / Go straight, then turn left / Go straight on, then turn left / Go straight and then turn left
+tr: Bu yerdan uzoqmi? | Is it far from here / Is that far from here
+idiom: off the beaten track | odam kam boradigan joyda | We found a quiet village off the beaten track.
+idiom: hit the road | yo‘lga chiqmoq | It's getting late. Let's hit the road.
+idiom: in the middle of nowhere | hech narsa yo‘q, chekka joyda | Our car broke down in the middle of nowhere.
+q: Tell me about a place you visited and really liked.
+q: Have you ever got lost? What did you do?
+q: A tourist asks you how to get from your home to the nearest shop. Give directions.
+q: How do you usually prepare for a trip?
+q: Which country would you like to visit, and what would you do there?
+k: Yo‘l so‘rashni Excuse me bilan boshla.
+k: Luggage sanalmaydi: a luggage emas, some luggage yoki a suitcase.
+## health-doctor | Health and seeing a doctor
+uz: Sog‘liq va shifokor
+v: appointment | qabulga yozilish | I have an appointment at ten.
+v: headache | bosh og‘rig‘i | I've got a terrible headache.
+v: sore throat | tomoq og‘rig‘i | She can't sing because she has a sore throat.
+v: get better | tuzalmoq | I hope you get better soon.
+v: prescription | retsept | The doctor gave me a prescription.
+v: exhausted | holdan toygan | I was exhausted after the exam.
+e: I'd like to make an ___ with the doctor. | appointment
+e: It hurts when I swallow. I have a sore ___. | throat
+e: You need a ___ to buy this medicine. | prescription
+e: I worked for twelve hours and now I'm ___. | exhausted
+tr: Boshim og‘riyapti. | I have a headache / I've got a headache / My head hurts / My head is hurting
+tr: O‘zimni yaxshi his qilmayapman. | I don't feel well / I'm not feeling well / I do not feel well / I don't feel good
+tr: Tezroq tuzalib ket! | Get well soon / I hope you get better soon / I hope you feel better soon
+idiom: under the weather | biroz tobi yo‘q | I'm feeling a bit under the weather today.
+idiom: as fit as a fiddle | sog‘lom va baquvvat | My grandfather is eighty and as fit as a fiddle.
+idiom: back on my feet | tuzalib, oyoqqa turgan | After a week in bed, I'm back on my feet.
+q: What do you do when you catch a cold?
+q: You are at the doctor's. Explain what is wrong and how long you have felt this way.
+q: What helps you relax after a stressful day?
+q: Which healthy habit would you like to start, and why?
+q: What advice would you give to a friend who is always tired?
+k: Kasallik haqida: I have + a headache / a cold / a sore throat.
+k: Maslahat berish: You should… yoki Why don't you…?
+## daily-routine-home | Home and daily routine
+uz: Uy va kun tartibi
+v: chores | uy yumushlari | We share the chores at home.
+v: tidy up | yig‘ishtirmoq | I tidy up my room on Sundays.
+v: do the washing-up | idish yuvmoq | I cook and my brother has to do the washing-up.
+v: commute | ishga yoki o‘qishga qatnamoq | I commute by bus every day.
+v: cosy | shinam | Their flat is small but cosy.
+v: neighbour | qo‘shni | Our neighbour is very friendly.
+e: Your room is a mess! Please ___ up. | tidy
+e: Cooking and cleaning are the ___ I like least. | chores
+e: The room is small and warm. It's really ___. | cosy
+e: I live far from work, so I ___ for an hour every day. | commute
+tr: Men odatda soat yettida turaman. | I usually get up at seven / I usually get up at seven o'clock / I usually wake up at seven / I usually wake up at seven o'clock
+tr: Bugun idish yuvish navbati kimniki? | Whose turn is it to do the washing-up today / Whose turn is it to wash the dishes today / Whose turn is it to do the dishes today
+tr: Biz bu uyda besh yildan beri yashaymiz. | We've lived in this house for five years / We have lived in this house for five years / We've been living in this house for five years / We have been living in this house for five years
+idiom: make yourself at home | o‘z uyingdagidek his qil | Come in and make yourself at home.
+idiom: an early bird | erta turadigan odam | I'm an early bird, so I study before breakfast.
+idiom: home sweet home | o‘z uyim, o‘lan to‘shagim | After two weeks away, home sweet home!
+q: Describe a typical weekday from morning to evening.
+q: What does your home look like, and which room do you like most?
+q: Which household chore do you hate, and why?
+q: How is your weekend routine different from your weekday routine?
+q: What would you change about your daily routine?
+k: Odatlar uchun Present Simple: I get up, she gets up.
+k: Usually, often, never fe’ldan oldin keladi: I usually walk.
+## work-study | Work and study
+uz: Ish va o‘qish
+v: deadline | topshirish muddati | The deadline is on Friday.
+v: colleague | hamkasb | My colleague helped me with the report.
+v: put off | keyinga surmoq | Don't put off your homework.
+v: day off | dam olish kuni | Monday is my day off.
+v: in charge of | mas’ul | She is in charge of the project.
+v: revise | takrorlab tayyorlanmoq | I need to revise for the test.
+e: I have to finish this today. The ___ is tomorrow. | deadline
+e: I'm not working tomorrow. It's my day ___. | off
+e: We have an exam next week, so let's ___ together. | revise
+e: This is Malika, my ___ from the office. | colleague
+tr: Siz nima ish qilasiz? | What do you do / What do you do for a living / What's your job / What is your job
+tr: Menga ko‘proq vaqt kerak. | I need more time / I need some more time
+tr: Bugun kechikib qolganim uchun uzr. | Sorry I'm late today / I'm sorry I'm late today / Sorry for being late today / I'm sorry for being late today
+idiom: learn the ropes | ishning sirlarini o‘rganmoq | It took me a month to learn the ropes.
+idiom: call it a day | bugungi ishni tugatmoq | We're all tired. Let's call it a day.
+idiom: burn the midnight oil | yarim tungacha ishlamoq | Before exams I often burn the midnight oil.
+q: What do you do, and what do you like about it?
+q: Tell me about a teacher or a colleague who helped you a lot.
+q: How do you organise your time when you have a lot to do?
+q: Call your teacher or manager. Explain why you will be late and say when you will arrive.
+q: What would your dream job be like?
+k: I work as a… va I'm in charge of… ishni tushuntirishga yetadi.
+k: Learn = o‘rganmoq, study = o‘qimoq, shug‘ullanmoq. Adashtirma.
+## plans-invitations | Plans and invitations
+uz: Reja va takliflar
+v: make it | yetib bormoq, kela olmoq | Sorry, I can't make it tonight.
+v: cancel | bekor qilmoq | We had to cancel the picnic.
+v: look forward to | intiqlik bilan kutmoq | I look forward to your party.
+v: free | bo‘sh, band emas | Are you free on Saturday?
+v: pick up | olib ketmoq | I can pick up the tickets after work.
+v: instead | o‘rniga | Let's meet on Sunday instead.
+e: I'd love to come, but I can't ___ it. | make
+e: It was raining, so we had to ___ the trip. | cancel
+e: Are you ___ tomorrow evening, or are you busy? | free
+e: I can't do Friday. How about Saturday ___? | instead
+tr: Ertaga kechqurun bo‘shmisiz? | Are you free tomorrow evening / Are you free tomorrow night
+tr: Kinoga borsak-chi? | Why don't we go to the cinema / How about going to the cinema / Shall we go to the cinema / Let's go to the cinema
+tr: Afsuski, bora olmayman. | I'm afraid I can't come / Unfortunately, I can't come / I'm afraid I can't make it / Unfortunately, I can't make it
+idiom: play it by ear | vaziyatga qarab hal qilmoq | We have no fixed plan. Let's play it by ear.
+idiom: take a rain check | taklifni keyinga qoldirmoq | I'm busy tonight. Can I take a rain check?
+idiom: the more the merrier | ko‘p bo‘lsak, yana yaxshi | Bring your friends. The more the merrier!
+q: What are you going to do this weekend?
+q: Invite a friend to do something with you. Say what, when and where.
+q: A friend invites you, but you are busy. Say no politely and suggest another day.
+q: Do you like to plan everything or decide at the last minute?
+q: Tell me about a plan that changed suddenly.
+k: Tayyor reja: I'm meeting… Niyat: I'm going to… Hozirgi qaror: I'll…
+k: Rad etishda uch qadam: rahmat + sabab + boshqa kun taklif qil.

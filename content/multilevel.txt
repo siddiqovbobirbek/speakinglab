@@ -39,3 +39,163 @@ pro: no time lost on travel
 con: less contact with classmates
 con: easy to get distracted
 con: not everyone has a good internet connection
+## set-3 | Set 3: Health and sport
+uz: Sog‘liq va sport
+p11: What do you do to stay healthy?
+p11: Which sport do you enjoy watching or playing?
+p11: How many hours do you usually sleep at night?
+pic: A busy gym where people are running on machines and lifting weights
+pic: An early morning park where a few people are jogging and stretching
+p12: What do you see in these two scenes?
+p12: What are the advantages of exercising in each place?
+p12: Where would you prefer to exercise, and why?
+p2: Tell me about a time when you tried a new sport or activity.
+p2: How did you feel before and after it?
+p2: Why do many people find it hard to exercise regularly?
+topic: Schools should have a sports lesson every day.
+pro: children move more and sleep better
+pro: team games teach cooperation
+pro: a break from sitting helps students concentrate
+con: less time for other important subjects
+con: not every school has a proper sports hall
+con: some children feel embarrassed in sports lessons
+## set-4 | Set 4: Technology
+uz: Texnologiya
+p11: How often do you use your phone during the day?
+p11: Which app is the most useful for you?
+p11: What did you use a computer for last week?
+pic: A family sitting at the dinner table, each person looking at a phone
+pic: A family playing a board game together and laughing
+p12: What do you see in these two scenes?
+p12: How do these two evenings affect family relationships?
+p12: Which evening is more like your own home, and why?
+p2: Tell me about a time when technology let you down.
+p2: What did you do to solve the problem?
+p2: How would people's lives change without the internet for a week?
+topic: Children under fourteen should not have their own smartphones.
+pro: fewer distractions from schoolwork
+pro: less risk of meeting dangerous people online
+pro: more time to play outside with friends
+con: parents cannot reach their children easily
+con: phones can be useful for learning
+con: children need to learn to use technology responsibly
+## set-5 | Set 5: Work and money
+uz: Ish va pul
+p11: What job did you want to do when you were a child?
+p11: Do you prefer working alone or with other people?
+p11: What do you usually spend your money on?
+pic: A large modern office where many people are working at computers
+pic: A man running his own small bakery and serving customers
+p12: What do you see in these two scenes?
+p12: What are the advantages and disadvantages of each kind of work?
+p12: Which kind of work would suit you better, and why?
+p2: Tell me about a time when you worked very hard for something.
+p2: How did you feel about the result?
+p2: Is a high salary more important than an interesting job? Why?
+topic: Students should work part-time while they are at university.
+pro: they learn to manage their own money
+pro: work experience helps them find a job later
+pro: they become more independent
+con: less time and energy for studying
+con: part-time jobs are often badly paid
+con: students may become too tired and stressed
+## set-6 | Set 6: Travel
+uz: Sayohat
+p11: Which place in your country would you recommend to a visitor?
+p11: Do you prefer travelling by train or by plane?
+p11: What do you always take with you on a trip?
+pic: A group of tourists following a guide around a famous old monument
+pic: A young traveller with a backpack asking a local person for directions
+p12: What do you see in these two scenes?
+p12: How are these two ways of travelling different?
+p12: Which way of travelling would you choose, and why?
+p2: Tell me about a trip that you remember well.
+p2: What made it so memorable?
+p2: What can people learn from visiting other places?
+topic: Tourism does more good than harm to historic cities.
+pro: it creates jobs for local people
+pro: money from tickets helps to repair old buildings
+pro: visitors learn about local culture
+con: streets become crowded and noisy
+con: prices rise for the people who live there
+con: too many visitors can damage old monuments
+## set-7 | Set 7: Food
+uz: Ovqat
+p11: What do you usually have for breakfast?
+p11: Who cooks most often in your family?
+p11: Which dish from another country would you like to try?
+pic: Young people eating burgers and chips in a fast-food restaurant
+pic: A grandmother and her grandchildren cooking a traditional dish at home
+p12: What do you see in these two scenes?
+p12: Why do people choose each way of eating?
+p12: Which meal would you enjoy more, and why?
+p2: Tell me about a special meal that you had with other people.
+p2: Why was that meal important to you?
+p2: How have people's eating habits changed in recent years?
+topic: Fast-food advertising should be banned.
+pro: children would ask for less unhealthy food
+pro: it could help to reduce health problems
+pro: people would think more carefully about what they eat
+con: adults can make their own choices
+con: companies and their workers could lose money
+con: advertising is only one reason why people eat badly
+## set-8 | Set 8: Nature and environment
+uz: Tabiat va atrof-muhit
+p11: What is your favourite season, and why?
+p11: How often do you spend time in nature?
+p11: What do you do at home to save water or electricity?
+pic: A river bank covered with plastic bottles and bags
+pic: Volunteers planting young trees in a city park
+p12: What do you see in these two scenes?
+p12: What do these scenes tell us about people and nature?
+p12: Which problem should your town deal with first, and why?
+p2: Tell me about a time when you did something useful for your area.
+p2: How did other people react?
+p2: Why do some people not care about the environment?
+topic: Plastic bags should be completely banned in shops.
+pro: less rubbish in streets and rivers
+pro: animals would be better protected
+pro: people would get used to reusable bags
+con: plastic bags are cheap and convenient
+con: other kinds of bags also need energy to produce
+con: small shops would have to pay more
+## set-9 | Set 9: Free time and media
+uz: Bo‘sh vaqt va media
+p11: What do you like to do when you have a free evening?
+p11: What was the last film or series you watched?
+p11: How do you usually find out about the news?
+pic: A large audience watching a play in a theatre
+pic: A person lying on a sofa and watching a series on a laptop
+p12: What do you see in these two scenes?
+p12: How are these two kinds of entertainment different?
+p12: Which one would you choose after a long day, and why?
+p2: Tell me about a book, film or programme that you enjoyed.
+p2: How did it make you feel?
+p2: Why do people like stories about other people's lives?
+topic: Social media has made people less sociable.
+pro: people talk less face to face
+pro: it is easy to compare your life with others and feel bad
+pro: many online friendships are not very deep
+con: it helps people stay in touch over long distances
+con: shy people can express themselves more easily
+con: people can find others with the same interests
+## set-10 | Set 10: Family and generations
+uz: Oila va avlodlar
+p11: Who do you spend most time with in your family?
+p11: What did you enjoy doing with your grandparents?
+p11: Which family celebration do you like best?
+pic: A large family with grandparents, parents and children in one house
+pic: A young couple living in a small modern flat
+p12: What do you see in these two scenes?
+p12: What are the good and bad sides of each way of living?
+p12: How would you like to live in the future, and why?
+p2: Tell me about some useful advice that an older person gave you.
+p2: How did that advice help you?
+p2: Why do parents and children sometimes disagree?
+topic: Young people should live separately from their parents after they get married.
+pro: they learn to solve their own problems
+pro: they have more privacy
+pro: there are fewer arguments about everyday things
+con: housing is expensive for a young family
+con: grandparents can help with small children
+con: older parents may feel lonely
