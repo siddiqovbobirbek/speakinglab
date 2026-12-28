@@ -1,9 +1,11 @@
 import asyncio
 import hashlib
 import json
+import logging
 import math
 import re
 import secrets
+import sqlite3
 import time
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
@@ -17,6 +19,7 @@ from pydantic import BaseModel, Field, StringConstraints
 
 from . import ai, config, content, db
 
+log = logging.getLogger("speakinglab")
 SESSION_DAYS = 30
 ONLINE_SECONDS = 90
 
@@ -53,7 +56,7 @@ def user_from_cookie(cookies):
     if not t:
         return None
     with db.connect() as con:
-        row = con.execute("SELECT u.* FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token=? AND s.expires>?",
+        row = con.execute("SELECT u.* FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token=? AND s.expires>? AND u.blocked=0",
                           (token_hash(t), time.time())).fetchone()
         if row and time.time() - row["last_seen"] > 20:
             con.execute("UPDATE users SET last_seen=? WHERE id=?", (time.time(), row["id"]))
@@ -68,8 +71,14 @@ def current(request: Request):
 
 
 def mentor(u=Depends(current)):
-    if u["role"] != "mentor":
+    if u["role"] not in ("mentor", "admin"):
         raise HTTPException(403, "Bu bo‘lim faqat mentorlar uchun.")
+    return u
+
+
+def admin(u=Depends(current)):
+    if u["role"] != "admin":
+        raise HTTPException(403, "Bu bo‘lim faqat administrator uchun.")
     return u
 
 
@@ -109,9 +118,10 @@ def open_session(con, response, user_id):
 def register(b: Register, request: Request, response: Response):
     throttle(f"reg:{request.client.host}", 30)
     with db.connect() as con:
-        if con.execute("SELECT 1 FROM users WHERE email=?", (b.email,)).fetchone():
+        try:
+            cur = con.execute("INSERT INTO users(email,name,pw,created) VALUES(?,?,?,?)", (b.email, b.name, hash_pw(b.password), time.time()))
+        except sqlite3.IntegrityError:
             raise HTTPException(409, "Bu email allaqachon ro‘yxatdan o‘tgan.")
-        cur = con.execute("INSERT INTO users(email,name,pw,created) VALUES(?,?,?,?)", (b.email, b.name, hash_pw(b.password), time.time()))
         open_session(con, response, cur.lastrowid)
         return public(con.execute("SELECT * FROM users WHERE id=?", (cur.lastrowid,)).fetchone())
 
@@ -123,6 +133,8 @@ def login(b: Login, request: Request, response: Response):
         u = con.execute("SELECT * FROM users WHERE email=?", (b.email,)).fetchone()
         if not u or not check_pw(b.password, u["pw"]):
             raise HTTPException(401, "Email yoki parol noto‘g‘ri.")
+        if u["blocked"]:
+            raise HTTPException(403, "Hisobing bloklangan. Mentoringga murojaat qil.")
         open_session(con, response, u["id"])
         return public(u)
 
@@ -161,7 +173,15 @@ def me(u=Depends(current)):
 def get_content(name: str, u=Depends(current)):
     if name not in content.DATA:
         raise HTTPException(404, "Bunday bo‘lim yo‘q.")
-    return content.DATA[name]
+    return videos() if name == "videos" else content.DATA[name]
+
+
+def videos():
+    """Lessons from content/videos.txt with the admin's link, professor and length on top."""
+    with db.connect() as con:
+        own = {r["id"]: r for r in con.execute("SELECT * FROM videos")}
+    return [{**v, "url": [[own[v["id"]]["url"]]], "meta": [own[v["id"]]["professor"], own[v["id"]]["length"], *v["meta"][2:]]} if v["id"] in own else v
+            for v in content.DATA["videos"]]
 
 
 EVENT_KINDS = Literal["video", "checkin", "speaking", "shadowing", "general", "mindset", "public", "learn", "practice"]
@@ -316,9 +336,12 @@ async def structure_verify(sid: str, b: Said, u=Depends(current)):
     if not ok:
         feedback = "Struktura eshitilmadi. Qolipni to‘liq gap ichida ayt."
     elif ai.enabled():
-        charge(u)
-        r = await ai.check_structure(item["title"], item["meaning"][0][0], b.text)
-        ok, feedback = r["ok"], r["feedback"]
+        try:
+            charge(u)
+            r = await ai.check_structure(item["title"], item["meaning"][0][0], b.text)
+            ok, feedback = r["ok"], r["feedback"]
+        except HTTPException:  # AI down or daily limit reached: the pattern check above still counts, as it does without a key
+            feedback = "AI hozir javob bermadi, faqat qolip tekshirildi."
     with db.connect() as con:
         state = None
         if ok:
@@ -485,7 +508,7 @@ def compatible(con, uid):
     mine, out = json.loads(mine["profile"]), []
     rows = con.execute("""SELECT p.user_id,p.profile,u.name,u.last_seen,
         (SELECT COUNT(*) FROM ratings WHERE ratee=u.id AND good=1) good, (SELECT COUNT(*) FROM ratings WHERE ratee=u.id) rated
-        FROM partners p JOIN users u ON u.id=p.user_id WHERE p.visible=1 AND u.id!=?1
+        FROM partners p JOIN users u ON u.id=p.user_id WHERE p.visible=1 AND u.blocked=0 AND u.id!=?1
         AND NOT EXISTS(SELECT 1 FROM reports r WHERE (r.reporter=?1 AND r.reported=u.id) OR (r.reporter=u.id AND r.reported=?1))
         ORDER BY u.last_seen DESC LIMIT 200""", (uid,))
     for r in rows:
@@ -559,7 +582,8 @@ def respond(iid: str, b: Respond, u=Depends(current)):
             con.execute("UPDATE invites SET status=? WHERE id=?", ("accepted" if b.action == "accept" else "declined", iid))
         elif b.action == "report":
             con.execute("INSERT INTO reports(reporter,reported,invite,reason,ts) VALUES(?,?,?,?,?)", (u["id"], other, iid, b.reason, time.time()))
-            con.execute("UPDATE invites SET status='closed' WHERE id=?", (iid,))
+            # Every invite between the two, or the reported person could still come back through another one.
+            con.execute("UPDATE invites SET status='closed' WHERE (a=?1 AND b=?2) OR (a=?2 AND b=?1)", (u["id"], other))
         elif r["status"] not in ("accepted", "spoke"):
             raise HTTPException(409, "Avval suhbat bo‘lishi kerak.")
         elif b.action == "spoke":
@@ -697,10 +721,10 @@ def student(con, uid):
 
 @app.post("/api/mentor/students/{uid}/password")
 def reset_password(uid: int, u=Depends(mentor)):
-    """There is no email service, so a mentor hands a one-time password to a learner who forgot theirs."""
+    """There is no email service, so a mentor hands a one-time password to a learner who forgot theirs. An admin can do it for mentors too."""
     temp = "".join(secrets.choice("abcdefghjkmnpqrstuvwxyz23456789") for _ in range(10))
     with db.connect() as con:
-        student(con, uid)
+        managed(con, uid) if u["role"] == "admin" else student(con, uid)
         con.execute("UPDATE users SET pw=? WHERE id=?", (hash_pw(temp), uid))
         con.execute("DELETE FROM sessions WHERE user_id=?", (uid,))
     return {"password": temp}
@@ -796,6 +820,88 @@ def reports(u=Depends(mentor)):
     with db.connect() as con:
         return [dict(r) for r in con.execute("""SELECT r.id,r.reason,r.ts,a.name reporter,b.name reported,b.email reported_email FROM reports r
             JOIN users a ON a.id=r.reporter JOIN users b ON b.id=r.reported ORDER BY r.ts DESC LIMIT 100""")]
+
+
+# ---------- admin ----------
+def managed(con, uid):
+    """An account the admin may change. Admins are off limits, so nobody can lock the site's owner out from the browser."""
+    r = con.execute("SELECT * FROM users WHERE id=?", (uid,)).fetchone()
+    if not r:
+        raise HTTPException(404, "Foydalanuvchi topilmadi.")
+    if r["role"] == "admin":
+        raise HTTPException(403, "Administrator hisobini bu yerdan o‘zgartirib bo‘lmaydi.")
+    return r
+
+
+async def hang_up(uid):
+    for peers in list(rooms.values()):
+        if uid in peers:
+            await peers[uid].close(4403)
+
+
+@app.get("/api/admin/users")
+def admin_users(q: str = "", u=Depends(admin)):
+    with db.connect() as con:
+        rows = [dict(r) for r in con.execute("SELECT id,name,email,role,blocked,created,last_seen FROM users ORDER BY created DESC")]
+    q = q.strip().casefold()
+    found = [r for r in rows if q in r["name"].casefold() or q in r["email"]]
+    return {"total": len(rows), "found": len(found), "users": found[:100]}
+
+
+class Account(BaseModel):
+    role: Literal["student", "mentor"] | None = None
+    blocked: bool | None = None
+
+
+@app.post("/api/admin/users/{uid}")
+async def admin_change(uid: int, b: Account, u=Depends(admin)):
+    with db.connect() as con:
+        managed(con, uid)
+        if b.role:
+            con.execute("UPDATE users SET role=? WHERE id=?", (b.role, uid))
+        if b.blocked is not None:
+            con.execute("UPDATE users SET blocked=? WHERE id=?", (int(b.blocked), uid))
+        if b.blocked:
+            con.execute("DELETE FROM sessions WHERE user_id=?", (uid,))
+    log.warning("admin %s changed user %s: %s", u["id"], uid, b.model_dump(exclude_none=True))
+    if b.blocked:
+        await hang_up(uid)
+    return {"ok": True}
+
+
+@app.post("/api/admin/users/{uid}/delete")
+async def admin_delete(uid: int, u=Depends(admin)):
+    with db.connect() as con:
+        managed(con, uid)
+        # These two have no foreign key, and SQLite may give a freed id to the next person who registers.
+        con.execute("DELETE FROM ratings WHERE ?1 IN (rater, ratee)", (uid,))
+        con.execute("DELETE FROM reports WHERE ?1 IN (reporter, reported)", (uid,))
+        con.execute("DELETE FROM users WHERE id=?", (uid,))
+    for which in ("first", "latest"):
+        audio_path(uid, which).unlink(missing_ok=True)
+    log.warning("admin %s deleted user %s", u["id"], uid)
+    await hang_up(uid)
+    return {"ok": True}
+
+
+class Video(BaseModel):
+    url: text(300, 0) = ""
+    professor: text(80, 0) = ""
+    length: text(30, 0) = ""
+
+
+@app.post("/api/admin/videos/{vid}")
+def admin_video(vid: str, b: Video, u=Depends(admin)):
+    if not content.find("videos", vid):
+        raise HTTPException(404, "Dars topilmadi.")
+    yt = re.match(r"(?:https?://)?(?:www\.|m\.)?(?:youtu\.be/|youtube(?:-nocookie)?\.com/(?:watch\?(?:[^#\s]*&)?v=|embed/|shorts/|live/))([\w-]{11})(?![\w-])", b.url)
+    if yt:
+        b.url = f"https://youtu.be/{yt[1]}"  # one spelling, which the player understands
+    elif b.url and not re.fullmatch(r"https://[^\s/]+/\S+\.(mp4|webm)(\?\S*)?", b.url, re.I):
+        raise HTTPException(422, "YouTube havolasi yoki https bilan boshlanadigan .mp4 manzilini kirit.")
+    with db.connect() as con:
+        con.execute("INSERT OR REPLACE INTO videos VALUES(?,?,?,?)", (vid, b.url, b.professor, b.length))
+    return {"url": b.url}
 
 
 CSP = ("default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; "

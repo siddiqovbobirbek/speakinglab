@@ -39,6 +39,13 @@ Mentor “O‘sishim va mentor” sahifasida o‘quvchi ovozini eshitadi, xabar 
 
 O‘quvchi parolini unutsa, mentor o‘sha sahifada vaqtinchalik parol beradi. Mentor parolini unutsa, boshqa hisob ochib, uni mentor qiling.
 
+## Administrator
+
+    %LOCALAPPDATA%\SpeakingLab\venv\Scripts\python -m backend.make_mentor egasi@example.com --admin
+
+Admin mentorning hamma ishini qila oladi va “Boshqaruv” sahifasida hisoblarni bloklaydi, o‘chiradi, mentor tayinlaydi, video havolalarini kiritadi.
+Adminlarning o‘zini saytdan o‘zgartirib bo‘lmaydi. Saytda kiritilgan video havolasi `content/videos.txt` dagidan ustun turadi.
+
 ## Serverga qo‘yish
 
 Frontend va backend bitta jarayonda ishlaydi, alohida frontend hosting shart emas.

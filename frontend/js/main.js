@@ -8,6 +8,7 @@ import * as drills from './views/drills.js';
 import { vocab } from './views/vocab.js';
 import { talk, partner } from './views/partner.js';
 import { mind } from './views/mind.js';
+import { admin } from './views/admin.js';
 
 export const NAV = [
   [null, [['home', 'Bosh sahifa', 'home']]],
@@ -15,7 +16,8 @@ export const NAV = [
   ['80% mashq', [['topics', 'Mavzular', 'grid'], ['talk', 'AI bilan suhbat', 'chat'], ['structures', 'Structures va Chunks', 'copy'], ['grammar', 'Grammar', 'lines'], ['shadowing', 'Shadowing', 'wave'], ['vocab', 'Vocabulary', 'book']]],
   ['Holat va natija', [['mind', 'Ishonch', 'heart'], ['growth', 'O‘sishim va mentor', 'chart']]],
 ];
-const VIEWS = { home: home.home, growth: home.growth, account: home.account, videos, topics: topics.topics, start: topics.start, prepare: topics.prepare, general: general.general, public: general.publicTask,
+const ADMIN = ['Sayt', [['admin', 'Boshqaruv', 'shield']]];
+const VIEWS = { admin, home: home.home, growth: home.growth, account: home.account, videos, topics: topics.topics, start: topics.start, prepare: topics.prepare, general: general.general, public: general.publicTask,
   talk, partner, structures: drills.structures, grammar: drills.grammar, shadowing: drills.shadowing, vocab, mind };
 const SECTION = { start: 'topics', prepare: 'topics', general: 'topics', public: 'topics', partner: 'talk' };
 // Addresses from the first version of the site, still used by tasks mentors have already assigned.
@@ -68,7 +70,8 @@ export async function route() {
   const mine = ++turn;
   leave(); hush(); closeClock();
   if (!state.user) return auth();
-  let path = decodeURIComponent(location.hash.slice(2)) || 'home';
+  let path = 'home';
+  try { path = decodeURIComponent(location.hash.slice(2)) || path; } catch { /* a broken link opens the home page */ }
   const old = Object.keys(OLD).find(k => path === k || path.startsWith(k + '/'));
   if (old) path = OLD[old];
   const [view, ...args] = path.split('/'), section = SECTION[view] || view, cur = curTrack();
@@ -79,7 +82,7 @@ export async function route() {
   const pick = id => { store.set('track', id); section === 'topics' && location.hash !== '#/topics' ? location.hash = '#/topics' : route(); };
   document.body.classList.remove('nav-open');
   app.replaceChildren(h('div', { class: 'shell' },
-    h('aside', { class: 'side' }, h('a', { class: 'logo', href: '#/home' }, 'Fluent Mind'), NAV.map(([group, items]) => [group && h('div', { class: 'group' }, group), items.map(([p, label, ic]) => h('a', { class: 'nav', href: '#/' + p, 'aria-current': section === p && 'page' }, icon(ic), label))])),
+    h('aside', { class: 'side' }, h('a', { class: 'logo', href: '#/home' }, 'Fluent Mind'), [...NAV, ...(state.user.role === 'admin' ? [ADMIN] : [])].map(([group, items]) => [group && h('div', { class: 'group' }, group), items.map(([p, label, ic]) => h('a', { class: 'nav', href: '#/' + p, 'aria-current': section === p && 'page' }, icon(ic), label))])),
     h('div', { class: 'main' }, h('header', { class: 'top' },
       btn(icon('menu'), e => { e.stopPropagation(); document.body.classList.toggle('nav-open'); }, 'icon-b menu', { 'aria-label': 'Menyu' }),
       h('div', { class: 'track', role: 'group', 'aria-label': 'Yo‘nalish' }, TRACKS.map(([id, label]) => h('button', { type: 'button', 'aria-pressed': String(id === cur), onclick: () => pick(id) }, label))),

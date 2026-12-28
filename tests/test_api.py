@@ -5,6 +5,7 @@ import time
 
 os.environ["DATA_DIR"] = tempfile.mkdtemp()
 os.environ["OPENAI_API_KEY"] = ""
+os.environ["COOKIE_SECURE"] = "0"  # the test client speaks plain HTTP, whatever .env says
 
 import pytest
 from fastapi import HTTPException
@@ -235,3 +236,111 @@ def test_pronunciation(monkeypatch):
     broken.append(1)
     r = c.post("/api/ai/evaluate", json=body)
     assert r.status_code == 200 and r.json()["pronunciation"] is None and r.json()["fluency"]["score"] == "6"
+
+
+def test_report_closes_every_invite():
+    a, b = user(), user()
+    for c in (a, b):
+        c.post("/api/partner/profile", json={"gender": "male", "level": "B1", "practise": "IELTS", "free": "morning", "visible": True})
+    one, two, three = [a.post("/api/partner/invite", json={"to": b.uid, "topic": "x"}).json()["id"] for _ in range(3)]
+    for i in (one, two):
+        assert b.post(f"/api/partner/invites/{i}", json={"action": "accept"}).status_code == 200
+    assert a.post(f"/api/partner/invites/{one}", json={"action": "report"}).status_code == 200
+    assert {i["status"] for i in b.get("/api/partner/invites").json()} == {"closed"}
+    assert b.post(f"/api/partner/invites/{three}", json={"action": "accept"}).status_code == 409
+
+
+def test_structures_survive_ai_outage(monkeypatch):
+    c, s = user(), content.DATA["structures"][0]
+
+    async def down(*_, **__):
+        raise HTTPException(502, "down")
+    monkeypatch.setattr(config, "OPENAI_API_KEY", "test")
+    monkeypatch.setattr(ai, "_post", down)
+    r = c.post(f"/api/structures/{s['id']}/verify", json={"text": s["ex"][0][-1]})
+    assert r.status_code == 200 and r.json()["ok"], r.text
+
+
+def test_duplicate_email():
+    c = user()
+    r = c.post("/api/auth/register", json={"name": "Again", "email": f"u{n}@example.com", "password": "password1"})
+    assert r.status_code == 409
+
+
+def test_topic_content_is_complete():
+    """A missing row or an answer key the site itself rejects would leave a learner stuck."""
+    for t in content.DATA["multilevel"]:
+        assert [len(t[k]) for k in ("uz", "p11", "pic", "p12", "p2", "topic", "pro", "con")] == [1, 3, 2, 3, 3, 1, 3, 3], t["id"]
+    for t in content.DATA["general"]:
+        assert [len(t[k]) for k in ("uz", "v", "e", "tr", "idiom", "q", "k")] == [1, 6, 4, 3, 3, 5, 2], t["id"]
+        assert all(len(r) == n for k, n in (("v", 3), ("e", 2), ("tr", 2), ("idiom", 3)) for r in t[k]), t["id"]
+        assert all("___" in q and a == a.lower() for q, a in t["e"]), t["id"]
+        assert all(said_word(r[0], r[2]) for r in t["v"] + t["idiom"]), t["id"]
+
+
+def test_admin():
+    boss, teacher, c, other = user("admin"), user("mentor"), user(), user()
+    for who in (teacher, c):
+        assert who.get("/api/admin/users").status_code == 403
+        for path in (f"users/{other.uid}", f"users/{other.uid}/delete", "videos/answer-shape"):
+            assert who.post("/api/admin/" + path, json={}).status_code == 403
+    assert boss.get("/api/mentor/students").status_code == 200
+    mail = c.get("/api/me").json()["email"]
+    assert [x["id"] for x in boss.get("/api/admin/users", params={"q": mail.upper()}).json()["users"]] == [c.uid]
+    # block: signed out at once, cannot come back, invisible to partners
+    for p in (c, other):
+        p.post("/api/partner/profile", json={"gender": "male", "level": "B1", "practise": "IELTS", "free": "morning", "visible": True})
+    seen = lambda: c.uid in [x["id"] for x in other.get("/api/partner/list").json()]
+    login = lambda: TestClient(app).post("/api/auth/login", json={"email": mail, "password": "password1"}).status_code
+    assert seen() and boss.post(f"/api/admin/users/{c.uid}", json={"blocked": True}).status_code == 200
+    assert c.get("/api/me").status_code == 401 and login() == 403 and not seen()
+    boss.post(f"/api/admin/users/{c.uid}", json={"blocked": False})
+    assert login() == 200
+    # roles; nobody becomes an admin here, and admins are out of reach
+    assert boss.post(f"/api/admin/users/{other.uid}", json={"role": "mentor"}).status_code == 200
+    assert other.get("/api/mentor/students").status_code == 200
+    assert boss.post(f"/api/admin/users/{other.uid}", json={"role": "admin"}).status_code == 422
+    assert boss.post(f"/api/mentor/students/{other.uid}/password", json={}).status_code == 200
+    assert teacher.post(f"/api/mentor/students/{other.uid}/password", json={}).status_code == 404
+    for path in (f"admin/users/{boss.uid}", f"admin/users/{boss.uid}/delete", f"mentor/students/{boss.uid}/password"):
+        assert boss.post("/api/" + path, json={"blocked": True}).status_code == 403
+
+
+def test_admin_delete_leaves_nothing():
+    boss, a, b = user("admin"), user(), user()
+    a.post("/api/recordings", files={"file": ("s", b"x", "audio/webm")}, data={"peaks": "1"})
+    path = config.DATA_DIR / "recordings" / f"{a.uid}-first"
+    assert path.exists()
+    with db.connect() as con:
+        con.execute("INSERT INTO ratings VALUES('del',?,?,1)", (b.uid, a.uid))
+        con.execute("INSERT INTO reports(reporter,reported,invite,reason,ts) VALUES(?,?,'del','',0)", (a.uid, b.uid))
+    assert boss.post(f"/api/admin/users/{a.uid}/delete", json={}).status_code == 200
+    assert not path.exists() and a.get("/api/me").status_code == 401
+    with db.connect() as con:
+        assert not con.execute("SELECT 1 FROM ratings WHERE invite='del'").fetchone() and not con.execute("SELECT 1 FROM reports WHERE invite='del'").fetchone()
+    assert boss.post(f"/api/admin/users/{a.uid}/delete", json={}).status_code == 404
+
+
+def test_admin_videos():
+    boss = user("admin")
+    save = lambda url: boss.post("/api/admin/videos/filling-pauses", json={"url": url, "professor": "Prof. Karimova", "length": "8 daqiqa"})
+    for url in ("https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=5s", "youtu.be/dQw4w9WgXcQ?si=a", "https://m.youtube.com/watch?app=desktop&v=dQw4w9WgXcQ", "https://youtube.com/shorts/dQw4w9WgXcQ"):
+        assert save(url).json() == {"url": "https://youtu.be/dQw4w9WgXcQ"}, url
+    v = next(x for x in boss.get("/api/content/videos").json() if x["id"] == "filling-pauses")
+    assert v["url"] == [["https://youtu.be/dQw4w9WgXcQ"]] and v["meta"] == ["Prof. Karimova", "8 daqiqa", "Majburiy"]
+    for url in ("javascript:alert(1)", "http://example.com/a.mp4", "https://evil.example/?u=youtu.be/dQw4w9WgXcQ", "hello"):
+        assert save(url).status_code == 422, url
+    assert save("https://cdn.example.com/a.mp4").status_code == 200 and save("").json() == {"url": ""}
+    assert boss.post("/api/admin/videos/none", json={}).status_code == 404
+
+
+def test_old_database_gets_new_column(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "DATA_DIR", tmp_path)
+    db.init()
+    with db.connect() as con:
+        con.execute("ALTER TABLE users DROP COLUMN blocked")
+        con.execute("INSERT INTO users(email,name,pw,created) VALUES('old@example.com','Old','x',0)")
+    db.init()
+    db.init()
+    with db.connect() as con:
+        assert con.execute("SELECT blocked FROM users").fetchone()["blocked"] == 0

@@ -6,9 +6,9 @@ export async function videos([id]) {
   const v = list.find(x => x.id === id) || today || list[0], get = k => v[k]?.[0][0] || '', key = `notes:${state.user.id}:${v.id}`;
   const notes = h('textarea', { 'aria-label': 'Eslatma', placeholder: 'Asosiy fikrni o‘z so‘zing bilan yoz' });
   notes.value = store.get(key, '');
+  notes.addEventListener('input', () => store.set(key, notes.value));
   const finish = btn(seen[v.id] ? 'Dars tugatilgan' : 'Darsni tugatdim', async () => {
     if (notes.value.trim().length < 10) return toast('Avval kamida bitta gap eslatma yoz.');
-    store.set(key, notes.value);
     finish.disabled = true;
     await track('video', v.id);
     finish.textContent = 'Dars tugatilgan';

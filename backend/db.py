@@ -33,6 +33,8 @@ CREATE TABLE IF NOT EXISTS recordings(
   user_id INTEGER NOT NULL REFERENCES users ON DELETE CASCADE, which TEXT NOT NULL, mime TEXT NOT NULL,
   peaks TEXT NOT NULL, ts REAL NOT NULL, PRIMARY KEY(user_id, which));
 CREATE TABLE IF NOT EXISTS reports(id INTEGER PRIMARY KEY, reporter INTEGER NOT NULL, reported INTEGER NOT NULL, invite TEXT NOT NULL, reason TEXT NOT NULL, ts REAL NOT NULL);
+-- What the admin typed in for a lesson; content/videos.txt stays the default.
+CREATE TABLE IF NOT EXISTS videos(id TEXT PRIMARY KEY, url TEXT NOT NULL, professor TEXT NOT NULL, length TEXT NOT NULL);
 """
 
 DAY = 86400
@@ -56,6 +58,8 @@ def init():
     with connect() as con:
         con.execute("PRAGMA journal_mode=WAL")
         con.executescript(SCHEMA)
+        if "blocked" not in {r["name"] for r in con.execute("PRAGMA table_info(users)")}:
+            con.execute("ALTER TABLE users ADD COLUMN blocked INTEGER NOT NULL DEFAULT 0")
 
 
 def log(con, user_id, kind, ref="", data=None):

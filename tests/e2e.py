@@ -96,6 +96,8 @@ async def sweep(browser, base, name, size):
         await p.click(f".track button:has-text('{t}')")
         await visit(p, "topics")
         await p.wait_for_selector(".topic")
+    await visit(p, "%E0%A4%A")
+    await expect(p.locator(".page h1")).to_contain_text("Salom")
     for path in PAGES:
         await visit(p, path)
         await p.wait_for_selector(".page h1")
@@ -222,6 +224,9 @@ async def talk_flow(browser, base):
     await expect(p.locator(".trust .on")).to_have_count(4)
     await visit(p, "videos/answer-shape")
     await p.fill("textarea", "Answer, reason, example.")
+    await visit(p, "home")
+    await visit(p, "videos/answer-shape")  # unfinished notes survive leaving the page
+    await expect(p.locator("textarea")).to_have_value("Answer, reason, example.")
     await p.click("text=Darsni tugatdim")
     await p.wait_for_selector("text=Dars tugatilgan")
     await visit(p, "growth")
@@ -245,6 +250,39 @@ async def mentor_flow(browser, base):
     await expect(p.locator("#toast")).to_contain_text("yuborildi")
     if SHOTS:
         await p.screenshot(path=SHOTS / "mentor.png", full_page=True)
+
+
+async def admin_flow(browser, base):
+    p, victim = await person(browser, base, "Boshliq", viewport={"width": 390, "height": 844}), await person(browser, base, "Mehmon")
+    assert not await victim.locator("a.nav:has-text('Boshqaruv')").count()
+    with sqlite3.connect(pathlib.Path(DATA) / "speakinglab.db", timeout=10) as con:
+        con.execute("UPDATE users SET role='admin' WHERE email='boshliq@example.com'")
+    con.close()
+    await p.reload()
+    await p.click(".menu")
+    await p.click("a.nav:has-text('Boshqaruv')")
+    await p.get_by_label("Foydalanuvchini qidirish").fill("mehmon@")
+    row = p.locator(".user")
+    await expect(row).to_have_count(1)
+    await row.get_by_text("Mentor qilish").click()
+    await expect(row).to_contain_text("Mentorlikdan olish")
+    await row.get_by_text("Bloklash").click()
+    await expect(row).to_contain_text("Bloklangan")
+    lesson = p.locator("form", has_text="Hikoya aytish")
+    await lesson.get_by_label("Video havolasi").fill("https://www.youtube.com/watch?v=dQw4w9WgXcQ")
+    await lesson.get_by_text("Saqlash").click()
+    await expect(p.locator("#toast")).to_contain_text("Dars saqlandi")
+    w = await p.evaluate("() => [document.documentElement.scrollWidth, innerWidth]")
+    assert w[0] <= w[1], f"admin overflows: {w}"
+    if SHOTS:
+        await p.screenshot(path=SHOTS / "admin-phone.png")
+        await p.set_viewport_size({"width": 1360, "height": 850})
+        await p.screenshot(path=SHOTS / "admin.png")
+    await row.get_by_text("O‘chirish").click()
+    await row.get_by_text("Butunlay o‘chirilsinmi?").click()
+    await expect(p.locator(".page")).to_contain_text("Hech kim topilmadi")
+    await visit(p, "videos/telling-a-story")
+    await expect(p.get_by_label("Videoni boshlash")).to_be_visible()
 
 
 async def ai_flow(browser, base):
@@ -332,7 +370,7 @@ def serve(**env):
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
-    env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", **env}
+    env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "COOKIE_SECURE": "0", **env}
     return subprocess.Popen([sys.executable, "-m", "uvicorn", "backend.main:app", "--port", str(port), "--log-level", "warning"], cwd=ROOT, env=env), f"http://localhost:{port}"
 
 
@@ -352,7 +390,7 @@ async def main():
         async with async_playwright() as pw:
             br = await pw.chromium.launch(channel="chrome", args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--autoplay-policy=no-user-gesture-required"])
             jobs = {"desktop": sweep(br, base, "Desktop", {"width": 1360, "height": 850}), "phone": sweep(br, base, "Phone", {"width": 390, "height": 844}),
-                    "exam": exam_flow(br, base), "drills": drill_flow(br, base), "shadowing": shadow_flow(br, base), "talk": talk_flow(br, base), "mentor": mentor_flow(br, base),
+                    "exam": exam_flow(br, base), "drills": drill_flow(br, base), "shadowing": shadow_flow(br, base), "talk": talk_flow(br, base), "mentor": mentor_flow(br, base), "admin": admin_flow(br, base),
                     "call": call_flow(br, base), "ai": ai_flow(br, smart), "fallback": fallback_flow(br, base)}
             res = await asyncio.gather(*jobs.values(), return_exceptions=True)
             await br.close()

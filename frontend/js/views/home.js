@@ -2,7 +2,7 @@ import { h, api, btn, link, card, muted, head, field, select, bar, toast, state,
 import { wave } from '../speech.js';
 
 const WEEK = { video: 'video dars', topic: 'mavzu', shadowing: 'shadowing' };
-const TILES = [['topics', 'grid', 'Mavzular', 'AI so‘raydi, baholaydi, o‘rgatadi'], ['talk', 'chat', 'AI bilan suhbat', 'Istalgan mavzuda erkin gap'], ['structures', 'copy', 'Structures va Chunks', 'Tabiiy gap qoliplari'], ['grammar', 'lines', 'Grammar', 'Gapirish uchun grammatika'], ['shadowing', 'wave', 'Shadowing', 'Native ortidan takrorla'], ['vocab', 'book', 'Vocabulary', 'So‘zni gapda ishlat'], ['mind', 'heart', 'Ishonch', 'Hayajon, energiya, diqqat'], ['growth', 'chart', 'O‘sishim va mentor', 'O‘zingdagi farqni eshit'], ['videos', 'video', 'Video darslar', 'Professorlardan qisqa darslar']];
+const TILES = [['topics', 'grid', 'Mavzular', 'Savolga javob ber, o‘rgan, qayta javob ber'], ['talk', 'chat', 'AI bilan suhbat', 'Istalgan mavzuda erkin gap'], ['structures', 'copy', 'Structures va Chunks', 'Tabiiy gap qoliplari'], ['grammar', 'lines', 'Grammar', 'Gapirish uchun grammatika'], ['shadowing', 'wave', 'Shadowing', 'Native ortidan takrorla'], ['vocab', 'book', 'Vocabulary', 'So‘zni gapda ishlat'], ['mind', 'heart', 'Ishonch', 'Hayajon, energiya, diqqat'], ['growth', 'chart', 'O‘sishim va mentor', 'O‘zingdagi farqni eshit'], ['videos', 'video', 'Video darslar', 'Professorlardan qisqa darslar']];
 
 async function todayTopic(p) {
   const kind = curTrack(), list = await content({ ielts: 'part1', general: 'general', multilevel: 'multilevel', public: 'public' }[kind]);
@@ -36,7 +36,7 @@ export function account() {
 }
 
 export async function growth() {
-  if (state.user.role === 'mentor') return mentorPanel();
+  if (state.user.role !== 'student') return mentorPanel();
   const [p, rec, msgs, tasks] = await Promise.all([api('/progress'), api('/recordings'), api('/messages'), api('/tasks')]);
   const player = h('audio', { hidden: true });
   const voice = (which, dark) => { const r = rec[which]; return h('section', { class: 'card stack voice' + (dark ? ' dark' : '') }, h('h3', {}, r ? (dark && r.day === 1 ? 'Oxirgi javob' : `${r.day}-kun`) : dark ? 'Keyingi javob' : '1-kun'), r ? wave(r.peaks.map(x => Math.max(12, x * 100)), dark) : muted(dark ? 'Ikkinchi mavzudan keyin yangi ovozing shu yerda chiqadi.' : 'Birinchi mavzuga javob bersang, ovozing shu yerda saqlanadi.'), h('div', {}, r ? btn('Eshitish', () => { player.src = `/api/recordings/${which}/audio`; player.play().catch(() => toast('Yozuvni ijro etib bo‘lmadi.')); }, dark ? 'go' : '') : link('Javob berish', '#/topics', dark ? 'go' : ''))); };
@@ -67,7 +67,7 @@ async function mentorPanel() {
         try { const r = await api(`/mentor/students/${s.id}/password`, {}); pw.replaceChildren(h('p', {}, 'Yangi parol: ', h('strong', {}, r.password)), muted('Uni o‘quvchiga shaxsan ayt. Bu sahifadan chiqsang, qayta ko‘rinmaydi.')); } catch (e) { toast(e.message); }
       });
       pw.append(reset);
-      detail.replaceChildren(card(h('h2', {}, s.name), s.recording && h('div', { class: 'row' }, [['first', 'Birinchi javobi'], ['latest', 'Oxirgi javobi']].map(([w, l]) => btn(l, () => { player.hidden = false; player.src = `/api/mentor/recordings/${s.id}/${w}`; player.play().catch(() => toast('Bu yozuv hali yo‘q.')); }))), player, log, text,  h('div', {}, btn('Xabar yuborish', async () => { if (!text.value.trim()) return toast('Avval xabar yoz.'); try { log.replaceChildren(thread(await api('/mentor/messages/' + s.id, { text: text.value }))); text.value = ''; } catch (e) { toast(e.message); } }, 'go'))),
+      detail.replaceChildren(card(h('div', { class: 'stack tight' }, h('h2', {}, s.name), h('p', { class: 'small muted' }, s.email)), s.recording && h('div', { class: 'row' }, [['first', 'Birinchi javobi'], ['latest', 'Oxirgi javobi']].map(([w, l]) => btn(l, () => { player.hidden = false; player.src = `/api/mentor/recordings/${s.id}/${w}`; player.play().catch(() => toast('Bu yozuv hali yo‘q.')); }))), player, log, text,  h('div', {}, btn('Xabar yuborish', async () => { if (!text.value.trim()) return toast('Avval xabar yoz.'); try { log.replaceChildren(thread(await api('/mentor/messages/' + s.id, { text: text.value }))); text.value = ''; } catch (e) { toast(e.message); } }, 'go'))),
         card(h('h2', {}, 'Parolini unutdimi?'), pw),
         card(h('h2', {}, 'Topshiriq berish'), h('form', { class: 'stack mid', onsubmit: async e => { e.preventDefault(); try { await api('/mentor/tasks', { user_id: s.id, title: title.value, link: where.value, due: due.value }); toast('Topshiriq yuborildi.'); title.value = ''; } catch (x) { toast(x.message); } } }, field('Topshiriq', title), field('Bo‘lim', where), field('Muddat', due), h('button', { class: 'btn ink' }, 'Topshirish'))));
     } catch (e) { toast(e.message); }
