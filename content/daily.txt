@@ -1,0 +1,182 @@
+// Kunlik savol: har kuni hammaga bittadan, shu tartibda aylanadi. Yangi savolni oxiriga qo'sh.
+// ## id | savol ; uz: tarjima ; s: boshlash uchun gap ; w: so'z | ma'no (3 ta)
+## superpower | If you could have one superpower, what would it be?
+uz: Bitta super kuching bo‘lsa, qaysi birini tanlarding?
+s: If I had one superpower, it would be …
+w: invisible | ko‘rinmas
+w: fly | uchmoq
+w: rescue | qutqarmoq
+## favourite-food | What food could you eat every day?
+uz: Qaysi ovqatni har kuni yeyishing mumkin?
+s: I could eat … every day because …
+w: delicious | mazali
+w: spicy | achchiq
+w: homemade | uyda tayyorlangan
+## pet-talks | Imagine your pet can talk. What does it say?
+uz: Tasavvur qil: uy hayvoning gapira oladi. U nima deydi?
+s: My cat would probably say …
+w: hungry | och
+w: lazy | dangasa
+w: complain | shikoyat qilmoq
+## best-day | What was the best part of your day today?
+uz: Bugungi kuningning eng yaxshi qismi nima bo‘ldi?
+s: The best part of my day was when …
+w: laugh | kulmoq
+w: surprise | kutilmagan hodisa
+w: relax | dam olmoq
+## desert-island | You are on an island. Which three things do you take?
+uz: Kimsasiz oroldasan. O‘zing bilan qaysi uchta narsani olasan?
+s: First of all, I would take …
+w: survive | omon qolmoq
+w: knife | pichoq
+w: useful | foydali
+## funny-moment | Tell me about something funny that happened to you.
+uz: Boshingdan o‘tgan kulgili voqeani aytib ber.
+s: You won't believe this, but …
+w: embarrassed | uyalib qolgan
+w: suddenly | to‘satdan
+w: fall over | yiqilib tushmoq
+## dream-house | Describe your dream house.
+uz: Orzuingdagi uyni tasvirla.
+s: My dream house has …
+w: garden | bog‘
+w: view | manzara
+w: upstairs | yuqori qavatda
+## famous-dinner | Which famous person would you like to have dinner with?
+uz: Qaysi mashhur odam bilan kechki ovqat yeyishni xohlarding?
+s: I'd love to have dinner with …
+w: invite | taklif qilmoq
+w: curious | qiziquvchan
+w: career | karyera
+## new-planet | You discover a new planet. What is it like?
+uz: Yangi sayyora kashf qilding. U qanaqa?
+s: On my planet, there is …
+w: discover | kashf qilmoq
+w: strange | g‘alati
+w: creature | jonzot
+## no-phone | Could you live for a week without your phone?
+uz: Bir hafta telefonsiz yashay olasanmi?
+s: To be honest, I think I …
+w: miss | sog‘inmoq
+w: bored | zerikkan
+w: message | xabar
+## hero | Who is your hero in real life?
+uz: Hayotdagi qahramoning kim?
+s: My hero is … because …
+w: brave | jasur
+w: kind | mehribon
+w: admire | havas qilmoq
+## time-machine | You have a time machine. Where do you go?
+uz: Vaqt mashinang bor. Qayerga borasan?
+s: I would travel to …
+w: future | kelajak
+w: past | o‘tmish
+w: century | asr
+## perfect-weekend | Describe your perfect weekend.
+uz: Mukammal dam olish kuningni tasvirla.
+s: On my perfect weekend, I would …
+w: wake up late | kech uyg‘onmoq
+w: outdoors | ochiq havoda
+w: together | birga
+## school-rule | Which school rule would you change?
+uz: Maktabdagi qaysi qoidani o‘zgartirarding?
+s: If I were the head teacher, I would …
+w: rule | qoida
+w: allow | ruxsat bermoq
+w: homework | uy vazifasi
+## scared | What are you a little afraid of?
+uz: Nimadan biroz qo‘rqasan?
+s: I'm a little afraid of …
+w: dark | qorong‘i
+w: spider | o‘rgimchak
+w: calm | xotirjam
+## million | You win a million dollars. What do you do first?
+uz: Million dollar yutding. Birinchi nima qilasan?
+s: The first thing I would do is …
+w: win | yutmoq
+w: spend | sarflamoq
+w: donate | xayriya qilmoq
+## robot | Your robot does one job for you. Which job?
+uz: Roboting bitta ishingni qilib beradi. Qaysi ishni?
+s: My robot would …
+w: clean | tozalamoq
+w: boring | zerikarli
+w: save time | vaqtni tejamoq
+## country-visit | Which country would you like to visit and why?
+uz: Qaysi davlatga borishni xohlaysan va nega?
+s: I've always wanted to visit …
+w: culture | madaniyat
+w: sightseeing | diqqatga sazovor joylarni ko‘rish
+w: abroad | chet elda
+## good-friend | What makes someone a good friend?
+uz: Yaxshi do‘st qanday bo‘ladi?
+s: A good friend is someone who …
+w: trust | ishonmoq
+w: support | qo‘llab-quvvatlamoq
+w: honest | rostgo‘y
+## invention | Invent something new. What does it do?
+uz: Yangi narsa ixtiro qil. U nima qiladi?
+s: My invention can …
+w: invent | ixtiro qilmoq
+w: button | tugma
+w: solve | hal qilmoq
+## favourite-place | Describe your favourite place in your town.
+uz: Shahringdagi eng yaxshi ko‘rgan joyingni tasvirla.
+s: My favourite place is …
+w: peaceful | osoyishta
+w: crowded | gavjum
+w: nearby | yaqin atrofda
+## film-hero | Which film or cartoon character are you like?
+uz: Qaysi film yoki multfilm qahramoniga o‘xshaysan?
+s: I think I'm a bit like …
+w: character | qahramon
+w: clever | aqlli
+w: stubborn | qaysar
+## morning-night | Are you better in the morning or at night?
+uz: Ertalab yaxshiroq ishlaysanmi yoki kechqurun?
+s: I'm definitely better …
+w: energy | kuch-quvvat
+w: sleepy | uyquli
+w: early | erta
+## teach-me | Teach me how to do something in one minute.
+uz: Menga bir daqiqada biror narsani o‘rgat.
+s: First, you need to …
+w: then | keyin
+w: careful | ehtiyotkor
+w: finally | nihoyat
+## childhood-game | What game did you love as a small child?
+uz: Kichkinaligingda qaysi o‘yinni yaxshi ko‘rarding?
+s: When I was little, I loved …
+w: hide | yashirinmoq
+w: team | jamoa
+w: outside | tashqarida
+## animal-day | You are an animal for one day. Which one?
+uz: Bir kunga hayvonga aylanding. Qaysi biriga?
+s: I would be … because …
+w: wild | yovvoyi
+w: hunt | ov qilmoq
+w: fast | tez
+## gift | What is the best present you have ever got?
+uz: Olgan eng yaxshi sovg‘ang nima?
+s: The best present I've ever got was …
+w: present | sovg‘a
+w: unexpected | kutilmagan
+w: keep | saqlamoq
+## message-future | Say something to yourself in ten years.
+uz: O‘n yildan keyingi o‘zingga biror gap ayt.
+s: Hi, future me! I hope you …
+w: proud | faxrlangan
+w: dream | orzu
+w: remember | eslamoq
+## president | You lead your city for one day. What do you change?
+uz: Bir kunga shahar hokimisan. Nimani o‘zgartirasan?
+s: The first thing I would change is …
+w: improve | yaxshilamoq
+w: traffic | yo‘l harakati
+w: free | bepul
+## learn-anything | If you could learn anything in one night, what would it be?
+uz: Bir kechada istalgan narsani o‘rgana olsang, nimani tanlarding?
+s: If I could learn anything, I'd choose …
+w: skill | ko‘nikma
+w: instrument | musiqa asbobi
+w: language | til

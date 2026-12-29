@@ -18,6 +18,7 @@ export function h(tag, props, ...kids) {
 const PATHS = {
   home: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', video: 'M4 6h11v12H4zM15 10l5-3v10l-5-3', grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', chat: 'M4 5h16v11H9l-5 4z',
   copy: 'M8 4h12v12H8zM4 8v12h12', lines: 'M4 5h16M4 10h11M4 15h16M4 20h8', wave: 'M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4', book: 'M6 4h13v16H7a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1zM5 17a2 2 0 0 1 2-2h12',
+  star: 'M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200-5.600-3.100-5.600 3.100 1.200-6.200L3 9.500l6.300-.8z',
   heart: 'M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.500A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z', chart: 'M4 20h16M4 15l5-5 4 3 7-8', shield: 'M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z', play: 'M7 4l13 8-13 8z', menu: 'M4 6h16M4 12h16M4 18h16',
 };
 export function icon(name) {
@@ -75,7 +76,11 @@ export const forget = name => { delete cache[name]; };
 export const TRACKS = [['ielts', 'IELTS'], ['general', 'General'], ['multilevel', 'Multilevel'], ['public', 'Public Speaking']];
 export const curTrack = () => { const t = store.get('track', 'ielts'); return TRACKS.some(x => x[0] === t) ? t : 'ielts'; };
 export const forTrack = list => list.filter(x => !x.for || x.for[0][0].split(' ').includes(curTrack()));
-export const track = (kind, ref, data = {}) => api('/events', { kind, ref, data }).catch(e => toast(e.message));
+export const track = (kind, ref, data = {}) => api('/events', { kind, ref, data }).then(r => {
+  if (r.xp || r.badges?.length) toast([r.xp && `+${r.xp} XP`, r.level && `${r.level}-darajaga chiqding!`, r.badges.length && `Yangi nishon: ${r.badges.join(', ')}`].filter(Boolean).join(' · '));
+  dispatchEvent(new Event('xp'));
+  return r;
+}).catch(e => toast(e.message));
 
 // Clean-up callbacks run when the learner leaves a page: stop the microphone, voices, timers and calls.
 let leaving = [];

@@ -11,7 +11,7 @@ import pytest
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
-from backend import ai, config, content, db
+from backend import ai, config, content, db, main
 from backend.main import app, said_word
 
 db.init()
@@ -265,6 +265,33 @@ def test_duplicate_email():
     c = user()
     r = c.post("/api/auth/register", json={"name": "Again", "email": f"u{n}@example.com", "password": "password1"})
     assert r.status_code == 409
+
+
+def test_daily_question_and_xp():
+    assert len(content.DATA["daily"]) >= 30 and all([len(d[k]) for k in ("uz", "s", "w")] == [1, 1, 3] for d in content.DATA["daily"])
+    today = TestClient(app).get("/api/daily").json()  # visitors see it too
+    c = user()
+    send = lambda kind, ref, **data: c.post("/api/events", json={"kind": kind, "ref": ref, "data": data})
+    r = send("daily", today["id"], seconds=40, words=50).json()
+    assert r["xp"] == 30 and r["badges"] == ["Birinchi ovoz"] and r["level"] is None
+    assert send("daily", today["id"], seconds=40).json()["xp"] == 0  # once a day
+    other = next(d["id"] for d in content.DATA["daily"] if d["id"] not in (today["id"], main.daily_item(-1)["id"]))
+    assert send("daily", other).status_code == 409
+    assert send("speaking", "part1:music", seconds=600).json()["badges"] == ["Gapga usta"]
+    assert [send("speaking", f"part1:{i}").json()["level"] for i in range(3)] == [None, None, 2]
+    g = c.get("/api/progress").json()["game"]
+    assert (g["xp"], g["level"], g["from"], g["next"], g["daily_done"]) == (110, 2, 100, 300, True)
+    assert send("practice", "", seconds=60).json() == {"ok": True}
+    assert TestClient(app).get("/api/daily").json()["answered"] >= 1
+
+
+def test_streak_badge_keeps_the_best_run():
+    c, now = user(), time.time()
+    with db.connect() as con:
+        for ago in (20, 19, 18, 5):
+            con.execute("INSERT INTO events(user_id,kind,ref,data,ts) VALUES(?,'speaking','talk','{}',?)", (c.uid, now - ago * db.DAY))
+    b = {x["id"]: x for x in c.get("/api/progress").json()["game"]["badges"]}
+    assert b["streak3"]["have"] and (b["streak7"]["now"], b["streak7"]["have"]) == (3, False)
 
 
 def test_every_track_has_lessons():

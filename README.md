@@ -26,6 +26,7 @@ Modellar: `gpt-transcribe` (nutq → matn), `gpt-6-luna` (tahlil), `gpt-audio-1.
 Xato bo‘lsa, server fayl nomi va qator raqamini ko‘rsatadi.
 
 - Video: `content/videos.txt` ichida `url:` qatoriga YouTube havolasi yoki `.mp4` manzilini yozing.
+- Kunlik savol: `content/daily.txt` oxiriga qo‘shing. Savollar har kuni navbat bilan almashadi (Toshkent vaqti). Ro‘yxatni o‘zgartirish bugungi savolni ham almashtirishi mumkin.
 - PDF/MP3: `frontend/materials/` papkasiga qo‘ying, keyin `pdf: materials/nom.pdf` deb yozing.
 - Shadowing uchun native MP3: `frontend/audio/` ga qo‘ying va sarlavha oxiriga ` | audio/nom.mp3` qo‘shing.
 

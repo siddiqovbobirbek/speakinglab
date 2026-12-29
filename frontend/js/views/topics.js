@@ -110,7 +110,7 @@ function summary(turns) {
   return { seconds: sum('seconds'), words: sum('words'), wpm: secs ? Math.round(sum('words', timed) / secs * 60) : 0, pauses: sum('pauses'), fillers: sum('fillers'), repeats: sum('repeats') };
 }
 const longest = turns => turns.filter(t => t.blob && t.seconds >= 3).sort((a, b) => b.seconds - a.seconds)[0];
-const saveVoice = turns => { // the longest answer represents today's voice on "O‘sishim"
+export const saveVoice = turns => { // the longest answer represents today's voice on "O‘sishim"
   const best = longest(turns);
   if (!best) return;
   const f = new FormData(); f.append('file', best.blob, 'speech'); f.append('peaks', best.peaks.join(','));

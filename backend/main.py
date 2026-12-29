@@ -184,7 +184,7 @@ def videos():
             for v in content.DATA["videos"]]
 
 
-EVENT_KINDS = Literal["video", "checkin", "speaking", "shadowing", "general", "mindset", "public", "learn", "practice"]
+EVENT_KINDS = Literal["video", "checkin", "speaking", "shadowing", "general", "mindset", "public", "daily", "learn", "practice"]
 
 
 def numbers(data):
@@ -204,9 +204,18 @@ def add_event(b: Event, u=Depends(current)):
     b.data = numbers(b.data)
     if b.kind in ("learn", "practice"):
         b.data = {"seconds": min(1800, b.data.get("seconds", 0))}
+        with db.connect() as con:
+            db.log(con, u["id"], b.kind, b.ref, b.data)
+        return {"ok": True}
+    if b.kind == "daily" and b.ref not in (daily_item()["id"], daily_item(-1)["id"]):  # yesterday's: answered across midnight
+        raise HTTPException(409, "Bu savolning kuni o‘tgan. Bugungi savolni och.")
     with db.connect() as con:
+        before = game_of(con, u["id"])
         db.log(con, u["id"], b.kind, b.ref, b.data)
-    return {"ok": True}
+        after = game_of(con, u["id"])
+    had = {x["id"] for x in before["badges"] if x["have"]}
+    return {"ok": True, "xp": after["xp"] - before["xp"], "level": after["level"] if after["level"] > before["level"] else None,
+            "badges": [x["title"] for x in after["badges"] if x["have"] and x["id"] not in had]}
 
 
 WEEK_GOALS = {"video": 2, "topic": 5, "shadowing": 2}
@@ -215,6 +224,51 @@ TOPIC_KINDS = ("speaking", "public", "general")
 
 def day_of(ts):
     return int((ts + 5 * 3600) // db.DAY)  # Tashkent (UTC+5), so a "day" matches the learner's calendar
+
+
+def daily_item(shift=0):
+    items = content.DATA["daily"]
+    return items[(day_of(time.time()) + shift) % len(items)]
+
+
+@app.get("/api/daily")
+def daily():
+    """Today's question. Open to visitors: it is what they try before signing up."""
+    start = day_of(time.time()) * db.DAY - 5 * 3600
+    with db.connect() as con:
+        n = con.execute("SELECT COUNT(DISTINCT user_id) FROM events WHERE kind='daily' AND ts>=?", (start,)).fetchone()[0]
+    return {**daily_item(), "answered": n}
+
+
+XP = {"daily": 30, "speaking": 20, "public": 20, "shadowing": 15, "video": 15, "general": 10, "structure": 10, "grammar": 10, "vocab": 10, "mindset": 5}
+LEVELS = ["Yangi ovoz", "Dadil", "Suhbatdosh", "Hikoyachi", "Notiq", "Usta", "Afsona"]
+
+
+def game_of(con, uid):
+    """XP, level and badges, worked out from the practice history. The same exercise counts once a day."""
+    rows = con.execute(f"""SELECT DISTINCT kind, CASE kind WHEN 'daily' THEN '' ELSE ref END AS ref, CAST((ts + {5 * 3600}) / {db.DAY} AS INTEGER) AS day
+                           FROM events WHERE user_id=? AND kind NOT IN ('ai','learn','practice')""", (uid,)).fetchall()
+    xp, level = sum(XP.get(r["kind"], 0) for r in rows), 1
+    while xp >= 50 * level * (level + 1):  # 100, 300, 600, 1000 ...
+        level += 1
+    days, best, run = {r["day"] for r in rows}, 0, 0
+    for d in sorted(days):
+        run = run + 1 if d - 1 in days else 1
+        best = max(best, run)
+    one = lambda sql: con.execute(sql, (uid,)).fetchone()[0]
+    minutes = int(one("SELECT TOTAL(json_extract(data,'$.seconds')) FROM events WHERE user_id=? AND kind NOT IN ('ai','learn','practice')") // 60)
+    words = one("SELECT COUNT(*) FROM srs WHERE user_id=? AND kind='vocab' AND status='active'")
+    kinds = lambda *k: [r for r in rows if r["kind"] in k]
+    tracks = {"ielts": any(r["ref"].startswith(("part", "mock")) for r in kinds("speaking")), "multilevel": any(r["ref"].startswith("multilevel") for r in kinds("speaking")),
+              "general": kinds("general"), "public": kinds("public")}
+    badges = [("voice", "Birinchi ovoz", "Birinchi marta ovozda javob ber", len(kinds("daily", "speaking", "public")), 1),
+              ("streak3", "Uch kun ketma-ket", "3 kun uzilishsiz mashq qil", best, 3), ("streak7", "Bir hafta", "7 kun uzilishsiz mashq qil", best, 7), ("streak30", "Temir iroda", "30 kun uzilishsiz mashq qil", best, 30),
+              ("daily7", "Har kuni savol", "7 ta kunlik savolga javob ber", len(kinds("daily")), 7), ("talk10", "Gapga usta", "Jami 10 daqiqa gapir", minutes, 10), ("talk60", "Bir soat ovozda", "Jami 60 daqiqa gapir", minutes, 60),
+              ("words10", "So‘z yig‘uvchi", "10 ta so‘zni gapda ishlat", words, 10), ("words50", "So‘z boyi", "50 ta so‘zni gapda ishlat", words, 50),
+              ("shadow5", "Aks sado", "5 ta shadowing matnini mashq qil", len({r["ref"] for r in kinds("shadowing")}), 5), ("tracks", "Sayyoh", "To‘rtta yo‘nalishning hammasini sinab ko‘r", sum(bool(v) for v in tracks.values()), 4)]
+    return {"xp": xp, "level": level, "title": LEVELS[min(level, len(LEVELS)) - 1], "from": 50 * level * (level - 1), "next": 50 * level * (level + 1),
+            "daily_done": any(r["day"] == day_of(time.time()) for r in kinds("daily")),
+            "badges": [{"id": i, "title": t, "how": how, "now": min(n, goal), "goal": goal, "have": n >= goal} for i, t, how, n, goal in badges]}
 
 
 def band_of(data):
@@ -252,7 +306,7 @@ def progress_of(con, uid):
         return {"first": values[-1], "last": values[0], "count": len(values)} if values else None
     count = lambda sql, *a: con.execute(sql, (uid, *a)).fetchone()[0]
     return {
-        "streak": streak,
+        "streak": streak, "game": game_of(con, uid),
         "week": [{"kind": k, "goal": g, "done": min(done[k], g)} for k, g in WEEK_GOALS.items()],
         "latest": latest, "general_steps": {k: sorted(v) for k, v in steps.items()},
         "band": change([band_of(r["data"]) for r in rows if r["kind"] == "score" and r["ref"].startswith(("part", "mock"))]),

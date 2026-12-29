@@ -1,4 +1,4 @@
-import { h, btn, link, icon, api, state, leave, toast, field, store, TRACKS, curTrack } from './core.js';
+import { h, btn, link, icon, api, state, leave, toast, field, store, track, TRACKS, curTrack } from './core.js';
 import { hush } from './speech.js';
 import * as home from './views/home.js';
 import * as topics from './views/topics.js';
@@ -9,25 +9,25 @@ import { vocab } from './views/vocab.js';
 import { talk, partner } from './views/partner.js';
 import { mind } from './views/mind.js';
 import { admin } from './views/admin.js';
+import { daily, trial, guest } from './views/daily.js';
 
 export const NAV = [
-  [null, [['home', 'Bosh sahifa', 'home']]],
+  [null, [['home', 'Bosh sahifa', 'home'], ['daily', 'Kunlik savol', 'star']]],
   ['20% o‘rganish', [['videos', 'Video darslar', 'video']]],
   ['80% mashq', [['topics', 'Mavzular', 'grid'], ['talk', 'AI bilan suhbat', 'chat'], ['structures', 'Structures va Chunks', 'copy'], ['grammar', 'Grammar', 'lines'], ['shadowing', 'Shadowing', 'wave'], ['vocab', 'Vocabulary', 'book']]],
   ['Holat va natija', [['mind', 'Ishonch', 'heart'], ['growth', 'O‘sishim va mentor', 'chart']]],
 ];
 const ADMIN = ['Sayt', [['admin', 'Boshqaruv', 'shield']]];
-const VIEWS = { admin, home: home.home, growth: home.growth, account: home.account, videos, topics: topics.topics, start: topics.start, prepare: topics.prepare, general: general.general, public: general.publicTask,
+const VIEWS = { admin, daily, try: daily, home: home.home, growth: home.growth, account: home.account, videos, topics: topics.topics, start: topics.start, prepare: topics.prepare, general: general.general, public: general.publicTask,
   talk, partner, structures: drills.structures, grammar: drills.grammar, shadowing: drills.shadowing, vocab, mind };
-const SECTION = { start: 'topics', prepare: 'topics', general: 'topics', public: 'topics', partner: 'talk' };
+const SECTION = { start: 'topics', prepare: 'topics', general: 'topics', public: 'topics', partner: 'talk', try: 'daily' };
 // Addresses from the first version of the site, still used by tasks mentors have already assigned.
 const OLD = { 'exam/part1': 'topics/part1', 'exam/part2': 'topics/part2', 'exam/simulation': 'topics/mock', 'exam/multilevel': 'topics', progress: 'growth', support: 'growth' };
 
 const app = document.getElementById('app');
-let turn = 0, streak = null;
+let turn = 0, streak = null, game = null;
 
-function auth() {
-  let mode = 'login';
+function auth(mode = 'login') {
   const name = h('input', { autocomplete: 'name', maxlength: 60 }), email = h('input', { type: 'email', required: true, autocomplete: 'email' }), pw = h('input', { type: 'password', required: true, minlength: 8 });
   const nameF = field('Isming', name), err = h('p', { class: 'note bad', hidden: true, role: 'alert' }), title = h('h3', {}), send = h('button', { class: 'btn go' }), swap = btn('', () => { mode = mode === 'login' ? 'register' : 'login'; paint(); }, 'white');
   const paint = () => {
@@ -41,13 +41,17 @@ function auth() {
   const forgot = h('p', { class: 'small muted' }, 'Parolingni unutdingmi? Mentoringdan vaqtinchalik parol so‘ra.');
   paint();
   app.replaceChildren(h('main', { class: 'auth' },
-    h('section', { class: 'pitch' }, h('div', { class: 'logo' }, 'Fluent Mind'), h('div', {}, h('h1', {}, 'Ozroq o‘rgan, ko‘proq gapir'), h('p', {}, 'IELTS, Multilevel, kundalik suhbat va sahna nutqi uchun ovozli mashq.')),
+    h('section', { class: 'pitch' }, h('div', { class: 'logo' }, 'Fluent Mind'), h('div', {}, h('h1', {}, 'Ozroq o‘rgan, ko‘proq gapir'), h('p', {}, 'IELTS, Multilevel, kundalik suhbat va sahna nutqi uchun ovozli mashq.'), h('div', { class: 'row', style: 'margin-top:24px' }, link('Ro‘yxatdan o‘tmasdan sinab ko‘r', '#/try', 'go'))),
       h('div', { class: 'ratio' }, h('div', {}, h('i', {}), h('strong', {}, '20% o‘rganish')), h('div', {}, h('i', {}), h('strong', {}, '80% mashq')))),
     h('form', { class: 'stack', onsubmit: async e => {
       e.preventDefault(); send.disabled = true;
       try {
         await api('/auth/' + mode, { email: email.value, password: pw.value, name: name.value });
         state.user = await api('/me');
+        const g = guest.result;
+        guest.result = null;
+        history.replaceState(null, '', location.hash === '#/try' ? '#/home' : location.href);
+        if (g) await track('daily', g.ref, g.metrics);
         route();
       } catch (x) { err.textContent = x.message; err.hidden = false; }
       send.disabled = false;
@@ -58,7 +62,7 @@ function auth() {
 let clock = null;
 // Choosing a track opens the section's own list again, so an open lesson or a picked tab cannot hide the change.
 const FILTERED = new Set(['topics', 'videos', 'structures', 'grammar', 'shadowing']);
-const LEARN = new Set(['videos', 'prepare']), PRACTICE = new Set(['start', 'general', 'public', 'talk', 'partner', 'structures', 'grammar', 'shadowing', 'vocab']);
+const LEARN = new Set(['videos', 'prepare']), PRACTICE = new Set(['start', 'general', 'public', 'talk', 'partner', 'structures', 'grammar', 'shadowing', 'vocab', 'daily', 'try']);
 function closeClock() {
   if (!clock) return;
   const seconds = Math.round((clock.sum + (document.hidden ? 0 : Date.now() - clock.from)) / 1000), kind = clock.kind;
@@ -68,10 +72,11 @@ function closeClock() {
 document.addEventListener('visibilitychange', () => { if (!clock) return; if (document.hidden) clock.sum += Date.now() - clock.from; else clock.from = Date.now(); });
 addEventListener('pagehide', closeClock);
 
+let refresh = () => {};
 export async function route() {
   const mine = ++turn;
   leave(); hush(); closeClock();
-  if (!state.user) return auth();
+  if (!state.user) return location.hash === '#/try' ? trial(app, mode => { leave(); auth(mode); }) : auth();
   let path = 'home';
   try { path = decodeURIComponent(location.hash.slice(2)) || path; } catch { /* a broken link opens the home page */ }
   const old = Object.keys(OLD).find(k => path === k || path.startsWith(k + '/'));
@@ -79,7 +84,7 @@ export async function route() {
   const [view, ...args] = path.split('/'), section = SECTION[view] || view, cur = curTrack();
   if (LEARN.has(view) || PRACTICE.has(view)) clock = { kind: LEARN.has(view) ? 'learn' : 'practice', sum: 0, from: Date.now() };
   const page = h('main', { class: 'page stack' }, h('p', { class: 'muted' }, 'Yuklanmoqda…')), days = h('span', { class: 'streak' });
-  const showStreak = () => { days.textContent = streak ? `${streak} kun ketma-ket` : ''; };
+  const showStreak = () => { days.textContent = [streak && `${streak} kun ketma-ket`, game && `${game.level}-daraja · ${game.xp} XP`].filter(Boolean).join(' · '); };
   showStreak();
   const pick = id => { store.set('track', id); FILTERED.has(section) && location.hash !== '#/' + section ? location.hash = '#/' + section : route(); };
   document.body.classList.remove('nav-open');
@@ -88,9 +93,10 @@ export async function route() {
     h('div', { class: 'main' }, h('header', { class: 'top' },
       btn(icon('menu'), e => { e.stopPropagation(); document.body.classList.toggle('nav-open'); }, 'icon-b menu', { 'aria-label': 'Menyu' }),
       h('div', { class: 'track', role: 'group', 'aria-label': 'Yo‘nalish' }, TRACKS.map(([id, label]) => h('button', { type: 'button', 'aria-pressed': String(id === cur), onclick: () => pick(id) }, label))),
-      h('div', { class: 'me' }, days, h('details', {}, h('summary', {}, state.user.name.split(' ')[0]), h('div', { class: 'drop' }, link('Parolni almashtirish', '#/account'), btn('Chiqish', async () => { try { await api('/auth/logout', {}); state.user = null; route(); } catch (e) { toast(e.message); } }))))), page)));
+      h('div', { class: 'me' }, days, h('details', {}, h('summary', {}, state.user.name.split(' ')[0]), h('div', { class: 'drop' }, link('Parolni almashtirish', '#/account'), btn('Chiqish', async () => { try { await api('/auth/logout', {}); state.user = null; streak = game = null; route(); } catch (e) { toast(e.message); } }))))), page)));
   scrollTo(0, 0);
-  api('/progress').then(p => { streak = p.streak; showStreak(); }).catch(() => {});
+  refresh = () => api('/progress').then(p => { streak = p.streak; game = p.game; showStreak(); }).catch(() => {});
+  refresh();
   try {
     const nodes = await (VIEWS[view] || home.home)(args);
     if (mine === turn) page.replaceChildren(...[nodes].flat().filter(Boolean));
@@ -101,6 +107,7 @@ export async function route() {
   }
 }
 addEventListener('hashchange', route);
+addEventListener('xp', () => state.user && refresh());
 document.addEventListener('click', e => {
   // A link to the page already open restarts it, for example to leave a running session.
   if (e.target.closest('a[href^="#/"]')?.getAttribute('href') === location.hash) route();

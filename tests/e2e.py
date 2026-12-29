@@ -28,10 +28,10 @@ window.SpeechRecognition = window.webkitSpeechRecognition = class {
   stop() { setTimeout(() => this.onend?.(), 20); } abort() { clearTimeout(this.t); } };
 speechSynthesis.speak = u => setTimeout(() => u.onend?.(), 60);
 """
-PAGES = ["home", "videos", "videos/speaking-anxiety", "topics", "topics/part2", "topics/part3", "topics/mock", "start/part1/weekends", "start/part2/useful-object", "start/part3/useful-object", "start/multilevel/set-1", "start/mock/full",
+PAGES = ["home", "daily", "videos", "videos/speaking-anxiety", "topics", "topics/part2", "topics/part3", "topics/mock", "start/part1/weekends", "start/part2/useful-object", "start/part3/useful-object", "start/multilevel/set-1", "start/mock/full",
          "prepare/part1/weekends", "prepare/part2/useful-object", "prepare/part3/useful-object", "general/friends-family", *[f"general/friends-family/{i}" for i in range(1, 9)], "public/hook", "talk", "talk/own", "partner", "partner/room/none",
          "structures", "structures/public", "structures/due", "grammar", "grammar/general", "grammar/comparatives", "shadowing", "shadowing/British", "shadowing/silence", "vocab", "mind", "mind/confidence", "mind/box-breathing", "growth", "exam/part1/teachers"]
-SHOW = {"home", "videos", "topics", "start/part1/weekends", "prepare/part1/weekends", "general/friends-family", "talk", "structures", "grammar", "shadowing/silence", "vocab", "mind", "growth", "partner", "topics/mock"}
+SHOW = {"home", "daily", "videos", "topics", "start/part1/weekends", "prepare/part1/weekends", "general/friends-family", "talk", "structures", "grammar", "shadowing/silence", "vocab", "mind", "growth", "partner", "topics/mock"}
 
 
 errors = []
@@ -110,6 +110,36 @@ async def sweep(browser, base, name, size):
             await p.screenshot(path=SHOTS / f"{name}-{path.replace('/', '_')}.png")
 
 
+async def guest_flow(browser, base):
+    """A visitor answers the question of the day, signs up, and the answer is already in the new account."""
+    c = await browser.new_context(base_url=base, permissions=["microphone"], viewport={"width": 390, "height": 844})
+    await c.add_init_script(MOCK)
+    p = await c.new_page()
+    p.set_default_timeout(12000)
+    p.on("pageerror", lambda e: errors.append(f"guest: {e}"))
+    sent = []
+    p.on("request", lambda r: r.method == "POST" and sent.append(r.url))
+    await p.goto("/")
+    await p.click("text=Ro‘yxatdan o‘tmasdan sinab ko‘r")
+    await answer(p, "I would fly to the moon because it is quiet", root=".trial")
+    await expect(p.locator(".trial")).to_contain_text("Zo‘r boshlanish!")
+    assert not sent, sent  # nothing leaves the visitor's browser for our server
+    if SHOTS:
+        await p.screenshot(path=SHOTS / "guest.png", full_page=True)
+    await p.click("text=Hisob ochish")
+    for field, value in (("Isming", "Mehmon"), ("Email", "guest@example.com"), ("Parol", "password1")):
+        await p.get_by_label(field).fill(value)
+    await p.locator("form button.go").click()
+    await expect(p.locator(".page h1")).to_contain_text("Salom, Mehmon")
+    await expect(p.locator(".page")).to_contain_text("30 / 100 XP")
+    await expect(p.locator("a.daily")).to_contain_text("bugun javob berding")
+    await visit(p, "daily")
+    await answer(p, "I would fly to the moon because it is quiet")
+    await expect(p.locator(".page")).to_contain_text("Natijang")
+    await visit(p, "growth")
+    await expect(p.locator(".badge.on")).to_have_count(1)
+
+
 async def filter_flow(browser, base):
     """The track switch at the top changes every list it is meant to change, also from inside an open lesson or tab."""
     p = await person(browser, base, "Filter")
@@ -127,10 +157,10 @@ async def filter_flow(browser, base):
             await expect(p.locator(".pills [aria-current]")).to_have_text(shown)
 
 
-async def answer(p, text, begin=True):
+async def answer(p, text, begin=True, root=".page"):
     """Give one spoken answer in the first microphone panel on the page."""
     await p.evaluate("t => { window.__say = t }", text)
-    box = p.locator(".page .mic").first
+    box = p.locator(f"{root} .mic").first
     if begin:
         await box.locator("button.go:visible").click()
     await expect(box.locator(".live-text")).to_have_text(text)
@@ -408,7 +438,7 @@ async def main():
             br = await pw.chromium.launch(channel="chrome", args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--autoplay-policy=no-user-gesture-required"])
             jobs = {"desktop": sweep(br, base, "Desktop", {"width": 1360, "height": 850}), "phone": sweep(br, base, "Phone", {"width": 390, "height": 844}),
                     "exam": exam_flow(br, base), "drills": drill_flow(br, base), "shadowing": shadow_flow(br, base), "talk": talk_flow(br, base), "mentor": mentor_flow(br, base), "admin": admin_flow(br, base),
-                    "call": call_flow(br, base), "ai": ai_flow(br, smart), "fallback": fallback_flow(br, base), "filter": filter_flow(br, base)}
+                    "call": call_flow(br, base), "ai": ai_flow(br, smart), "fallback": fallback_flow(br, base), "filter": filter_flow(br, base), "guest": guest_flow(br, base)}
             res = await asyncio.gather(*jobs.values(), return_exceptions=True)
             await br.close()
     finally:
