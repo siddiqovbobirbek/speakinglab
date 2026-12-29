@@ -75,7 +75,10 @@ iframe,video{width:100%;aspect-ratio:16/9;border:0;border-radius:24px;background
 .words.nums{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.nums .word{background:var(--card)}
 .days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;align-items:end;min-height:150px;text-align:center}.days div{display:grid;gap:4px;justify-items:center;min-width:0}.days i{display:block;width:70%;min-height:3px;border-radius:5px;background:var(--go)}
 /* roles and the share card */
-a.card.role .pic{font-size:62px}a.card.role{display:grid;justify-items:start;align-content:start;gap:4px}.share canvas{width:min(100%,340px);height:auto;border-radius:18px;display:block}.done{color:var(--ok)}
+a.card.role{display:flex;gap:10px;align-items:center;min-height:168px;background:var(--tint);transition:transform .18s}.role .grow{display:flex;flex-direction:column;gap:3px;align-self:stretch}.role strong{font:800 21px/1.2 var(--head)}.role .pic{font-size:clamp(76px,6.4vw,104px)}
+.role .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:12px}.tags span{background:#ffffffb8;border-radius:9px;padding:4px 10px;font-size:14px;font-weight:700}.tags .on{background:var(--ok);color:#fff}.role:hover{transform:translateY(-4px)}.role:hover .pic{animation:wiggle .5s}
+.roles .role:nth-child(8n+1){--tint:#e2ddff}.roles .role:nth-child(8n+2){--tint:#ffdcdc}.roles .role:nth-child(8n+3){--tint:#ffe9c7}.roles .role:nth-child(8n+4){--tint:#d2e9fb}.roles .role:nth-child(8n+5){--tint:#d3efdc}.roles .role:nth-child(8n+6){--tint:#ffe3d3}.roles .role:nth-child(8n+7){--tint:#d2f0ef}.roles .role:nth-child(8n+8){--tint:#f6dcf3}
+.share canvas{width:min(100%,340px);height:auto;border-radius:18px;display:block}.done{color:var(--ok)}
 /* children */
 .pic{font:400 40px/1.15 "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}img.pic{width:1.15em;height:1.15em;object-fit:contain;display:block;flex:none;user-select:none}.pic.in{font-size:26px;margin:-4px 0}.pic.mid{font-size:46px}.pic.huge{font-size:clamp(110px,20vw,170px)}
 .fox{display:flex;gap:14px;align-items:center}.fox .pic{font-size:62px}.fox p{position:relative;background:var(--card);border-radius:22px;padding:15px 20px;font-size:19px;font-weight:600}
@@ -96,6 +99,7 @@ a.card.role .pic{font-size:62px}a.card.role{display:grid;justify-items:start;ali
 /* wide screens: full rows of cards, and long lists in two columns so a row stays easy to follow */
 @media(min-width:1200px){.cols.steps{grid-template-columns:repeat(4,minmax(0,1fr))}.cols.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1600px){.words{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.list:has(>.topic),details>div>.list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}.list>.topic:nth-child(2),details>div>.list>li:nth-child(2){border-top:0;padding-top:0}.list>.topic:last-child,details>div>.list>li:last-child{padding-bottom:12px}.topic{grid-template-columns:minmax(0,1fr) 124px auto auto}}
+@media(min-width:640px) and (max-width:1499px){.cols.steps.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1000px){.split{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr)}.side{position:fixed;inset:0 auto 0 0;width:264px;z-index:30;transform:translateX(-105%);visibility:hidden;transition:transform .2s,visibility .2s}.nav-open .side{transform:none;visibility:visible;box-shadow:0 0 0 100vmax #0e293080}
 .btn.menu{display:inline-flex}.top{padding:10px 16px;gap:10px}.track{flex:1;min-width:0}.track button{padding:8px 12px}.me .streak{display:none}.me summary{max-width:70px}.page{padding:20px 16px 60px}h1{font-size:30px}.display{font-size:28px}.q{font-size:24px}.flip .formula{font-size:28px}.two{grid-template-columns:minmax(0,1fr)}
