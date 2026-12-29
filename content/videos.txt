@@ -99,3 +99,99 @@ m: I was walking home when I realised I had left my keys at work. I ran back, bu
 v: meanwhile | shu orada | Meanwhile, my friends were waiting.
 v: by the time | … gacha, … paytga kelib | By the time we arrived, it had finished.
 v: eventually | nihoyat | Eventually, we found the hotel.
+## keep-talking | Kichik suhbatni davom ettirish | mmmEnglish | 13:05 | Majburiy
+for: general
+url: https://www.youtube.com/watch?v=blUuMcKuzQE
+next: #/general/small-talk
+h: Ochiq savol ber: "What do you do at weekends?" "Do you like weekends?" dan yaxshiroq.
+h: Javobga qo‘shimcha qil: bitta gap o‘zing haqingda, keyin savol.
+h: Tinglayotganingni bildir: "Really?", "That sounds fun!"
+h: Xavfsiz mavzular: ob-havo, ovqat, sayohat, dam olish kunlari.
+m: That sounds fun! I've never been there myself, but I'd love to go. What did you like most about it?
+v: small talk | yengil suhbat | I'm not very good at small talk.
+v: keep the conversation going | suhbatni davom ettirmoq | Questions keep the conversation going.
+v: have in common | umumiy jihati bo‘lmoq | What do you two have in common?
+## what-to-say-next | Keyin nima deyish kerak? | Bob the Canadian | 7:20 | Qo‘shimcha
+for: general
+url: https://www.youtube.com/watch?v=AVRxTwvuE1k
+next: #/talk
+h: Fikr tugasa, suhbatdoshingning oxirgi so‘zini savolga aylantir: "A new job?"
+h: Batafsil so‘ra: "What was that like?", "How did it go?"
+h: Tushunmasang, so‘rashdan uyalma: "Sorry, what do you mean?"
+h: Mavzuni yumshoq almashtir: "That reminds me…"
+m: Oh, you've moved house? How did it go? That reminds me, I still haven't unpacked my own boxes from last year.
+v: that reminds me | aytgandek, esimga tushdi | That reminds me, I need to call my sister.
+v: how did it go | qanday o‘tdi | You had an interview, right? How did it go?
+v: what was that like | bu qanday bo‘ldi | You lived in Japan? What was that like?
+## order-food | Restoranda buyurtma berish | POC English | 6:02 | Qo‘shimcha
+for: general
+url: https://www.youtube.com/watch?v=9hUa6XQPCzg
+next: #/general/food-eating-out
+h: "I want…" o‘rniga: "Could I have…?" yoki "I'd like…, please."
+h: Maslahat so‘ra: "What do you recommend?"
+h: Cheklovni ayt: "Does this have any nuts in it?"
+h: Hisobni so‘ra: "Could we have the bill, please?"
+m: Hi, could I have the chicken soup, please? And what do you recommend for dessert? Great, I'll have that as well.
+v: recommend | tavsiya qilmoq | What do you recommend?
+v: bill | hisob | Could we have the bill, please?
+v: starter | birinchi yengil taom | We shared a starter.
+## ask-directions | Yo‘l so‘rash va ko‘rsatish | BBC Learning English | 6:16 | Qo‘shimcha
+for: general
+url: https://www.youtube.com/watch?v=hKLhepR2KY4
+next: #/general/travel-directions
+h: Muloyim boshla: "Excuse me, could you tell me how to get to…?"
+h: Asosiy fe’llar: go straight on, turn left, go past, cross.
+h: Mo‘ljal ayt: "It's opposite the bank."
+h: Eshitganingni takrorlab tekshir: "So, second left, then straight on?"
+m: Excuse me, could you tell me how to get to the museum? So, straight on, then second left, and it's opposite the bank. Thank you so much!
+v: straight on | to‘g‘riga | Go straight on for two minutes.
+v: opposite | qarshisida | The café is opposite the park.
+v: go past | yonidan o‘tmoq | You go past the school and turn right.
+## voice-tools | Odamlar tinglaydigan ovoz | Julian Treasure, TED | 9:59 | Majburiy
+for: public
+url: https://www.youtube.com/watch?v=eIho2S0ZahI
+next: #/public/pause-pace
+h: Ovoz ham asbob: balandlik, tezlik, ohang va pauza ma’noni o‘zgartiradi.
+h: Muhim gapni sekinroq va pastroq ovozda ayt.
+h: Bir xil ohang zeriktiradi: savol, sanash va xulosani turlicha ayt.
+h: Chiqishdan oldin lab, til va nafasni qizdirib ol.
+m: Let me tell you something important. When I slow down, you listen. And when I stop, you wait for the next word.
+v: tone | ohang | His tone was calm and friendly.
+v: pace | tezlik | She changed her pace to build tension.
+v: pitch | tovush balandligi | Try not to raise your pitch at the end.
+## one-idea | Bitta kuchli g‘oya | Chris Anderson, TED | 7:57 | Majburiy
+for: public
+url: https://www.youtube.com/watch?v=-FOCpMAww28
+next: #/public/explain-simply
+h: Nutqni bitta asosiy fikr atrofida qur, qolganini olib tashla.
+h: Tinglovchiga bu nega muhimligini boshidayoq ko‘rsat.
+h: Yangi narsani tanish narsaga o‘xshatib tushuntir.
+h: O‘zingdan so‘ra: bu g‘oya kimga foyda beradi?
+m: If you remember only one thing today, let it be this: learning a language is like learning to swim. You can't do it from a book.
+v: core idea | asosiy g‘oya | What is the core idea of your talk?
+v: worth sharing | ulashishga arziydigan | It's a story worth sharing.
+v: relevant | aloqador, muhim | Make it relevant to your audience.
+## start-a-speech | Nutqni qanday boshlash | Conor Neill | 8:47 | Majburiy
+for: public
+url: https://www.youtube.com/watch?v=w82a1FT5o88
+next: #/public/hook
+h: "My name is… and today I'll talk about…" bilan boshlama.
+h: Uch xil kuchli boshlash: savol, hayratli fakt yoki voqea.
+h: Birinchi gapdan oldin ikki soniya jim turib, zalga qara.
+h: Birinchi gapni yoddan bil, qolganini o‘z so‘zing bilan ayt.
+m: Three years ago, I couldn't say a single sentence in front of my class. Today, I want to tell you what changed.
+v: grab attention | e’tiborni tortmoq | A question can grab attention quickly.
+v: audience | tinglovchilar | Look at your audience before you speak.
+v: opening line | birinchi gap | Practise your opening line five times.
+## body-language | Sahnada tana tili | Kyle Murtagh | 6:03 | Qo‘shimcha
+for: public
+url: https://www.youtube.com/watch?v=pOpH916vEV8
+next: #/mind/stage-ground
+h: Oyoqni yelka kengligida qo‘y, tebranma.
+h: Qo‘l harakati gapga mos bo‘lsin: uchta fikr, uchta barmoq.
+h: Bir gapni bir odamga qarab ayt, keyin boshqasiga o‘t.
+h: Harakat qilsang, maqsad bilan yur: yangi fikr, yangi joy.
+m: I have three points for you today. First, stand still. Second, look at one person at a time. And third, let your hands help you.
+v: posture | qomat | Good posture helps your voice.
+v: eye contact | ko‘z aloqasi | Keep eye contact with one person at a time.
+v: gesture | qo‘l harakati | Every gesture should have a purpose.
