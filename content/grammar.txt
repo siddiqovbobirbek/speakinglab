@@ -90,3 +90,42 @@ d: Urg‘u ber: I love the silence. | What I love … | What I love is the silen
 d: Urg‘u ber: We rarely listen. | Rarely do we … | Rarely do we listen
 real: Give a 30-second opening for a speech about something you believe in.
 match: \bwhat (i|we|you|they|he|she|people|matters)\b.*\b(is|was)\b|\b(never|rarely|seldom) (have|has|had|do|does|did|will)\b|\bit (is|was)\b.*\b(who|that)\b
+## used-to-would | Used to va would | ielts multilevel
+when: Eski odatlarni aytganda
+rule: Ilgari bor edi, endi yo‘q → used to + fe’l. Takrorlangan harakat → would ham bo‘ladi. Holat (live, have, like) uchun faqat used to.
+hear: I used to live in a village.
+hear: Every summer, we would swim in the river.
+hear: I didn't use to like coffee.
+d: Ilgari Buxoroda yashagansan, hozir yo‘q. | I / live / in Bukhara | I used to live in Bukhara
+d: Bolaligingda har kuni futbol o‘ynagansan. | I / play football / every day | I used to play football every day / I would play football every day / I'd play football every day
+d: U ilgari chekardi, endi chekmaydi. (erkak) | He / smoke | He used to smoke
+d: Ilgari choyni yoqtirmasding. | I / not / like tea | I didn't use to like tea / I did not use to like tea / I never used to like tea
+d: Bu yerda ilgari bozor bo‘lgan. | There / be / a market here | There used to be a market here
+real: How was your life different when you were a child?
+match: \b(used to|use to) [a-z]+|\b(i|we|he|she|they|you) would [a-z]+|\b(i|we|he|she|they)'d [a-z]+
+## passive-voice | Passive Voice | ielts multilevel
+when: Kim qilgani muhim bo‘lmaganda
+rule: be + V3. Hozir: is made. O‘tgan: was built. Natija: has been closed. Bajaruvchini faqat muhim bo‘lsa qo‘sh: by …
+hear: The bridge was built in 1910.
+hear: Plov is made with rice and carrots.
+hear: The old cinema has been closed.
+d: Bu maktab 1990-yilda qurilgan. | This school / build / in 1990 | This school was built in 1990
+d: Ingliz tilida butun dunyoda gaplashiladi. | English / speak / all over the world | English is spoken all over the world
+d: Telefonim o‘g‘irlandi (kecha). | My phone / steal / yesterday | My phone was stolen yesterday
+d: Non har kuni ertalab yopiladi. | Bread / bake / every morning | Bread is baked every morning
+d: Yo‘l yopib qo‘yilgan (natija hozir ham bor). | The road / close (Present Perfect) | The road has been closed
+real: Describe how a traditional dish or product from your country is made.
+match: \b(is|are|was|were|been|be|being) (also |usually |often |always |then |first )?([a-z]+ed|made|built|spoken|stolen|written|done|given|taken|known|held|sold|grown|cut|put|sent|taught|found|kept|eaten|worn|seen|drunk|left)\b
+## indirect-questions | Indirect Questions | general
+when: Muloyim so‘raganda
+rule: Could you tell me / Do you know … dan keyin so‘z tartibi oddiy: where the station is (is the station emas). Ha/yo‘q savolida if ishlat.
+hear: Could you tell me where the station is?
+hear: Do you know what time it opens?
+hear: I was wondering if you could help me.
+d: Muloyim so‘ra: Where is the bank? | Could you tell me … | Could you tell me where the bank is
+d: Muloyim so‘ra: What time does the shop close? | Do you know … | Do you know what time the shop closes / Do you know when the shop closes
+d: Muloyim so‘ra: How much is it? | Could you tell me … | Could you tell me how much it is
+d: Muloyim so‘ra: Is he at home? | Do you know … | Do you know if he is at home / Do you know if he's at home / Do you know whether he is at home / Do you know whether he's at home
+d: Yordam so‘ra (juda muloyim). | I was wondering … / help me | I was wondering if you could help me / I was wondering whether you could help me
+real: You are in a new city. Ask a stranger for help politely, using two indirect questions.
+match: \b(could|can|would) you tell me (where|what|when|how|who|why|if|whether|which)\b|\bdo you know (where|what|when|how|who|why|if|whether|which)\b|\bwondering (if|whether|what|where|how|when)\b

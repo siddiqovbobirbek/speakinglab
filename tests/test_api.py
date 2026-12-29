@@ -44,7 +44,7 @@ def test_auth():
 def test_content_meets_mvp_plan():
     d = content.DATA
     assert len(d["part1"]) >= 10 and all(len(t["q"]) == 5 for t in d["part1"])
-    assert len(d["part2"]) == 8
+    assert len(d["part2"]) >= 8
     for c in d["part2"]:
         assert len(c["w"]) == 20 and all(len(w) == 5 for w in c["w"]) and len(c["s"]) == 15 and len(c["m"]) == 2
         for w in c["w"]:
@@ -52,7 +52,7 @@ def test_content_meets_mvp_plan():
     assert len(d["structures"]) >= 15 and all(content.uses_pattern(s, e[1]) for s in d["structures"] for e in s["ex"])
     assert 3 <= len(d["grammar"]) and len(d["shadowing"]) >= 5
     assert content.find("shadowing", "morning-person")["l"][0][0].endswith("person.")  # pauses do not cut the line
-    assert len(d["vocab"]) == 5 and all(len(t["w"]) == 12 for t in d["vocab"])
+    assert len(d["vocab"]) >= 5 and all(len(t["w"]) == 12 for t in d["vocab"])
 
 
 @pytest.mark.parametrize("word,text,ok", [
@@ -265,6 +265,12 @@ def test_duplicate_email():
     c = user()
     r = c.post("/api/auth/register", json={"name": "Again", "email": f"u{n}@example.com", "password": "password1"})
     assert r.status_code == 409
+
+
+def test_every_track_has_lessons():
+    tracks = {"ielts", "general", "multilevel", "public"}
+    lessons = [set(v["for"][0][0].split()) if "for" in v else tracks for v in content.DATA["videos"]]
+    assert all(t and t <= tracks for t in lessons) and set().union(*lessons) == tracks
 
 
 def test_topic_content_is_complete():

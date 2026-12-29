@@ -13,7 +13,7 @@ export async function general([id, step]) {
   if (!t) return generalList();
   const done = new Set(p.general_steps[id] || []), next = STEPS.findIndex((_, i) => !done.has(i + 1)), n = +step;
   if (!(n >= 1 && n <= 8)) return [head(`General Speaking: ${uz(t)}`, 'Har mavzuda 8 ta qadam, eng kattasi Speaking.'),
-    h('div', { class: 'cols', style: 'grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))' }, STEPS.map(([a, b], i) => h('a', { class: 'card step-card' + (i === 6 ? ' dark' : ''), href: `#/general/${id}/${i + 1}` }, h('span', { class: 'n' }, i + 1), h('h2', {}, a), h('p', { class: 'small muted' }, b), h('span', { class: 'end' }, done.has(i + 1) ? 'Bajarildi' : i === next ? 'Hozir shu yerdasan' : '')))),
+    h('div', { class: 'cols steps' }, STEPS.map(([a, b], i) => h('a', { class: 'card step-card' + (i === 6 ? ' dark' : ''), href: `#/general/${id}/${i + 1}` }, h('span', { class: 'n' }, i + 1), h('h2', {}, a), h('p', { class: 'small muted' }, b), h('span', { class: 'end' }, done.has(i + 1) ? 'Bajarildi' : i === next ? 'Hozir shu yerdasan' : '')))),
     h('div', { class: 'row' }, next < 0 ? link('So‘zlarni nutqda ishlatish', '#/vocab', 'go') : link(`Davom etish: ${STEPS[next][0]}`, `#/general/${id}/${next + 1}`, 'go'), link('Boshqa mavzu', '#/topics', 'white'))];
   const finish = btn(n < 8 ? 'Bajardim, keyingisi' : 'Mavzuni tugatish', async () => { finish.disabled = true; await track('general', id, { step: n }); location.hash = n < 8 ? `#/general/${id}/${n + 1}` : '#/general/' + id; }, 'go');
   return [head(`${n}. ${STEPS[n - 1][0]}`, `${uz(t)} · ${STEPS[n - 1][1]}`, link('Qadamlar', '#/general/' + id, 'white')), h('section', { class: 'card big stack' }, VIEW[n - 1](t)), h('div', {}, finish)];

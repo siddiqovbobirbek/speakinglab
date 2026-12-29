@@ -1,9 +1,11 @@
 // ## id | sarlavha | professor | davomiyligi | holat (Majburiy, Qo‘shimcha)
+// for: qaysi yo'nalishlarda chiqadi (ielts, general, multilevel, public; bo'sh joy bilan). Yozilmasa, hammasida chiqadi
 // url: YouTube havolasi yoki .mp4 ; pdf: frontend/materials/fayl.pdf ; mp3: model javob audiosi ; next: tugagach o'tiladigan sahifa
 // h: konspekt qatori ; m: model javob ; v: so'z | ma'no | misol
 // Litsenziyalangan video tayyor bo'lganda faqat url, professor va davomiylikni to'ldiring.
-## answer-shape | Savolga uch qadamda javob |  |  | Majburiy
-url:
+## answer-shape | Savolga uch qadamda javob | E2 IELTS | 16:48 | Majburiy
+for: ielts multilevel
+url: https://www.youtube.com/watch?v=OyPvI_NxZU8
 next: #/topics/part1
 h: Answer: savolga birinchi gapdayoq to‘g‘ridan-to‘g‘ri javob ber.
 h: Reason: bitta aniq sabab keltir (because, mainly because, the thing is).
@@ -13,8 +15,9 @@ m: Yes, I do, mainly because it helps me relax. For example, last night I listen
 v: mainly because | asosan … sababli | I like it mainly because it's quiet.
 v: the thing is | gap shundaki | The thing is, I don't have time.
 v: for instance | masalan | For instance, I walk to work.
-## linking-rhythm | So‘zlarni bog‘lash va urg‘u |  |  | Majburiy
-url:
+## linking-rhythm | So‘zlarni bog‘lash va urg‘u | Rachel's English | 3:20 | Majburiy
+for: ielts general multilevel public
+url: https://www.youtube.com/watch?v=EvhZPWJSub4
 next: #/shadowing
 h: Ingliz tilida har bir so‘z emas, ma’noli so‘zlar urg‘u oladi.
 h: Undosh + unli bog‘lanadi: "pick it up" → "pi-ki-tup".
@@ -24,8 +27,9 @@ m: I'd rather stay in bed than go out for breakfast.
 v: sentence stress | gap urg‘usi | Sentence stress carries the meaning.
 v: linking | tovushlarni bog‘lash | Linking makes you sound natural.
 v: intonation | ohang | Your intonation shows interest.
-## speaking-anxiety | Imtihondan oldingi hayajon |  |  | Majburiy
-url:
+## speaking-anxiety | Imtihondan oldingi hayajon | Matt Abrahams, TEDxPaloAlto | 13:45 | Majburiy
+for: ielts multilevel public
+url: https://www.youtube.com/watch?v=XIXvKKEQQJo
 next: #/topics/mock
 h: Hayajon normal holat: tana seni ishga tayyorlayapti.
 h: Boshlashdan oldin nafas chiqarishni nafas olishdan uzunroq qil.
@@ -35,8 +39,9 @@ m: That's an interesting question. Let me think for a second. I'd say it depends
 v: under pressure | bosim ostida | I work well under pressure.
 v: let me think | o‘ylab ko‘ray | Let me think for a moment.
 v: what I mean is | aytmoqchimanki | What I mean is, it takes time.
-## filling-pauses | Pauzani to‘ldirish |  |  | Majburiy
-url:
+## filling-pauses | Pauzani to‘ldirish | Alexander Lyon | 3:04 | Majburiy
+for: ielts general multilevel public
+url: https://www.youtube.com/watch?v=hUY8DiQgUUg
 next: #/topics/part1
 h: Jimlik xato emas. Bir soniyalik pauza ishonchli eshitiladi.
 h: "Um" o‘rniga tayyor bo‘lak ayt: well, let me see, to be honest.
@@ -46,8 +51,9 @@ m: Well, let me see. To be honest, I've never thought about it, but I suppose I'
 v: let me see | bir o‘ylab ko‘ray | Let me see, it was in May.
 v: to be honest | ochig‘ini aytsam | To be honest, I'm not sure.
 v: I suppose | menimcha, shekilli | I suppose it's a habit.
-## telling-a-story | Hikoya aytish |  |  | Qo‘shimcha
-url:
+## telling-a-story | Hikoya aytish | BBC Learning English | 32:36 | Qo‘shimcha
+for: ielts general public
+url: https://www.youtube.com/watch?v=kgq2dmB6eL4
 next: #/topics/part2
 h: Past context: qachon, qayerda, kim bilan?
 h: Core event: bitta voqea, bitta aniq detal.
@@ -57,3 +63,39 @@ m: It was raining, and we were waiting for the last bus. Suddenly, a stranger of
 v: suddenly | to‘satdan | Suddenly, the lights went out.
 v: at first | avvaliga | At first, I was nervous.
 v: in the end | oxir-oqibat | In the end, it was fine.
+## develop-answers | Javobni kengaytirishning yetti usuli | IELTS Jacky | 6:19 | Qo‘shimcha
+for: ielts multilevel
+url: https://www.youtube.com/watch?v=PJaiVcRaLYg
+next: #/topics/part1
+h: Bitta gap bilan to‘xtama: sabab, misol yoki solishtirish qo‘sh.
+h: O‘tmish va hozirni solishtir: I used to …, but now …
+h: Istisno qo‘sh: usually …, but sometimes …
+h: Ikki-uch gap yetarli. Part 1 da uzun nutq kerak emas.
+m: I usually cook at home, but sometimes I order pizza, especially on Fridays. When I was a student, I used to eat out nearly every day.
+v: especially | ayniqsa | I love fruit, especially melons.
+v: apart from | … dan tashqari | Apart from football, I like tennis.
+v: compared to | … ga nisbatan | It's quiet compared to the city.
+## weak-forms | Kuchsiz tovushlar va ritm | English with Tom | 7:02 | Qo‘shimcha
+for: ielts general multilevel
+url: https://www.youtube.com/watch?v=SrBHfslLP20
+next: #/shadowing
+h: Yordamchi so‘zlar ko‘pincha qisqaradi: can, was, for, to, and.
+h: Ritm urg‘uli so‘zlar orasida saqlanadi, qolganlari tez aytiladi.
+h: Urg‘u o‘zgarsa, ma’no ham o‘zgaradi: "I didn't say HE took it."
+h: Mashq: gapni avval sekin, keyin ritmni saqlab tez ayt.
+m: I was going to call you, but I couldn't find my phone, so I went for a walk instead.
+v: rhythm | ritm | English has a strong rhythm.
+v: weak form | kuchsiz shakl | "To" has a weak form.
+v: emphasis | urg‘u, ta’kid | Put the emphasis on the last word.
+## narrative-tenses | Hikoya zamonlari | Oxford English Now | 7:52 | Qo‘shimcha
+for: ielts general multilevel
+url: https://www.youtube.com/watch?v=nELxxIC0ftw
+next: #/grammar/past-perfect
+h: Asosiy voqealar ketma-ketligi: Past Simple.
+h: Voqea paytidagi fon: Past Continuous.
+h: Undan ham oldin bo‘lgan ish: Past Perfect (had + V3).
+h: Bitta hikoyada uchalasini bir martadan ishlatib ko‘r.
+m: I was walking home when I realised I had left my keys at work. I ran back, but the building was already closed.
+v: meanwhile | shu orada | Meanwhile, my friends were waiting.
+v: by the time | … gacha, … paytga kelib | By the time we arrived, it had finished.
+v: eventually | nihoyat | Eventually, we found the hotel.

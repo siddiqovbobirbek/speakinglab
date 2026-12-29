@@ -382,3 +382,191 @@ t3: Who is responsible for protecting nature: governments or individuals?
 t3: Can tourism be good for the environment?
 t3: Why do some people not care about environmental problems?
 t3: Should children learn about the environment at school?
+## new-skill | Describe a skill you learned that you are proud of | Activities & Hobbies
+uz: O‘zing faxrlanadigan ko‘nikma
+p: what the skill is
+p: when and why you learned it
+p: how you learned it
+p: and explain why you are proud of it
+w: from scratch | noldan | I learned to cook from scratch. | She built the website from scratch. | We had to start from scratch.
+w: get the hang of | uddasidan chiqa boshlamoq | It took me weeks to get the hang of it. | You'll get the hang of driving soon. | I can't get the hang of this game.
+w: trial and error | sinab ko‘rish va xato qilish | I learned by trial and error. | It was a lot of trial and error. | Trial and error taught me more than books.
+w: beginner | boshlovchi | I was a complete beginner. | This course is for beginners. | Even a beginner can do it.
+w: patience | sabr | It takes a lot of patience. | My teacher had endless patience. | I nearly lost my patience.
+w: breakthrough | keskin yutuq | My breakthrough came in the third month. | That lesson was a real breakthrough. | One small breakthrough kept me going.
+w: tutorial | o‘quv video, qo‘llanma | I watched a tutorial every evening. | The tutorials were free. | This tutorial explains it clearly.
+w: practise | mashq qilmoq | I practise every morning. | She practised for hours. | You need to practise regularly.
+w: frustrating | asabga teguvchi | The first week was frustrating. | It's frustrating to make the same mistake. | Learning alone can be frustrating.
+w: give up | taslim bo‘lmoq | I didn't want to give up. | Don't give up so early. | Many people give up after a month.
+w: sense of achievement | yutuq hissi | It gave me a sense of achievement. | There's a real sense of achievement when you finish. | I felt a great sense of achievement.
+w: self-taught | mustaqil o‘rgangan | He's a self-taught guitarist. | I'm completely self-taught. | Many programmers are self-taught.
+w: coordination | harakat muvofiqligi | It improved my coordination. | You need good coordination to juggle. | My coordination was terrible.
+w: step by step | qadamma-qadam | She explained it step by step. | I learned it step by step. | Take it step by step.
+w: come in handy | asqotmoq | It might come in handy one day. | These skills come in handy at work. | A second language can come in handy.
+w: confident | ishonchi komil | I feel confident now. | She's a confident swimmer. | I wasn't confident at first.
+w: progress | olg‘a siljish | I could see my progress. | Progress was slow at first. | We made good progress.
+w: master | mukammal egallamoq | It takes years to master the violin. | He mastered it in a year. | I want to master the basics first.
+w: challenge | sinov, qiyin vazifa | I enjoy a challenge. | The biggest challenge was time. | It was a real challenge for me.
+w: pay off | o‘zini oqlamoq | Hard work will pay off. | All that practice started to pay off. | I hope it will pay off.
+s: The skill I'd like to talk about is … | The skill I'd like to talk about is swimming.
+s: I'd always wanted to … | I'd always wanted to play the guitar.
+s: What pushed me to start was … | What pushed me to start was a bet with my cousin.
+s: At first, I could hardly … | At first, I could hardly float.
+s: It took me … to … | It took me three months to learn the basics.
+s: I kept …ing | I kept making the same mistake.
+s: Just as I was about to …, … | Just as I was about to quit, something changed.
+s: Little by little, … | Little by little, I got better.
+s: The trick is to … | The trick is to relax your shoulders.
+s: By the end of …, I was able to … | By the end of the summer, I was able to swim a kilometre.
+s: If someone had told me …, I wouldn't have … | If someone had told me that a year ago, I wouldn't have believed them.
+s: It might not sound like much, but … | It might not sound like much, but it meant a lot to me.
+s: What I'm proud of is not …, but … | What I'm proud of is not the result, but the effort.
+s: It taught me that … | It taught me that progress is slow.
+s: I'd encourage anyone to … | I'd encourage anyone to try it.
+m: The skill I'd like to talk about is swimming, which I only learned when I was nineteen. Most people learn as children, but I grew up far from any pool, and to be honest, I was scared of deep water. What pushed me to start was a trip to the lake with my friends. Everybody jumped in, and I sat on the shore looking after the bags. I was so embarrassed that I signed up for lessons the following week. At first, I could hardly float. I was the oldest beginner in the group, and there were eight-year-olds swimming past me, which was pretty frustrating. My teacher had endless patience, though. She taught me everything step by step, starting with breathing. Just as I was about to give up, I had a small breakthrough: I stopped fighting the water and simply relaxed. After that, it was just a matter of practice. By the end of the summer, I was able to swim a kilometre without stopping. It might not sound like much, but it gave me a huge sense of achievement. I'm proud of it because I did something that really frightened me. And last year I went back to the same lake with the same friends, and this time somebody else had to look after the bags.
+m: I'm going to talk about cooking, and more specifically about making plov, our national dish. I learned it about two years ago, when I moved to the capital to study. I was living on instant noodles, and one day I just got tired of them. My father makes the best plov in our family, so I called him and asked for the recipe. The problem is that he doesn't use one. He said things like, "Add enough water," which wasn't very helpful for a complete beginner. So I learned mostly by trial and error. The first time, I burned the onions, and the second time the rice turned into porridge. My flatmates ate it anyway, because they're very polite. I kept calling my dad, and little by little I got the hang of it. The trick is to leave the rice alone and not stir it. What I'm most proud of is the day I cooked for my whole family. My father tasted it, said nothing for a while, and then asked for a second plate. From him, that's the highest praise you can get. So it's a useful skill, of course, and it comes in handy when guests turn up. But for me it's also a way of staying close to home when I'm far away.
+t3: Which skills are most important for young people today?
+t3: Is it better to learn from a teacher or on your own?
+t3: Why do some people stop learning when they become adults?
+t3: Will traditional skills disappear in the future?
+## historic-building | Describe a historic building you have visited | Places
+uz: Tarixiy bino
+p: where it is
+p: what it looks like
+p: what you did there
+p: and explain why you found it interesting
+w: date back to | … davriga borib taqalmoq | Some walls date back to the 1400s. | These coins date back to Roman times. | The customs date back to ancient times.
+w: architecture | me’morchilik | I love Islamic architecture. | The architecture is unique. | He studies architecture.
+w: landmark | mashhur bino, belgi | It's the city's best-known landmark. | We visited three landmarks. | The tower is a famous landmark.
+w: well preserved | yaxshi saqlangan | The building is well preserved. | It's a well preserved palace. | The tiles are surprisingly well preserved.
+w: tile | koshin | Every tile is different. | The walls are covered in blue tiles. | I touched one of the tiles.
+w: dome | gumbaz | The dome shines in the sun. | You can see the dome from far away. | It has two huge domes.
+w: courtyard | hovli | We sat in the courtyard. | The courtyard was full of trees. | There's a quiet courtyard inside.
+w: craftsman | usta, hunarmand | A local craftsman showed us his work. | The craftsman worked in silence. | He's a skilled craftsman.
+w: restore | qayta tiklamoq | They restored the roof. | It took years to restore. | Experts are restoring the paintings.
+w: impressive | ta’sirli | It's even more impressive at night. | The size is impressive. | What an impressive place!
+w: guided tour | gid bilan sayohat | We took a guided tour. | The guided tour lasted an hour. | Guided tours are free on Mondays.
+w: in ruins | vayrona holda | Part of it is still in ruins. | The city was left in ruins. | It was in ruins for centuries.
+w: heritage | meros | It's part of our heritage. | We must protect our heritage. | It's a World Heritage site.
+w: symmetrical | simmetrik | The design is perfectly symmetrical. | I like symmetrical buildings. | The garden is symmetrical too.
+w: entrance | kirish joyi | The entrance is enormous. | We met at the entrance. | There are two entrances.
+w: stunning | hayratlanarli | The view was stunning. | It looks stunning at sunset. | She took some stunning photos.
+w: crowded | gavjum | It gets crowded at noon. | It wasn't too crowded. | I avoid crowded places.
+w: legend | afsona | There's a legend about the tower. | According to legend, a queen built it. | Our guide told us two legends.
+w: century | asr | It was built in the fifteenth century. | It has stood for six centuries. | Life was hard in that century.
+w: atmosphere | muhit | The atmosphere was magical. | I love the peaceful atmosphere. | It has a special atmosphere.
+s: The building that comes to mind is … | The building that comes to mind is the Registan.
+s: It's located in … | It's located in the heart of Samarkand.
+s: It's said that … | It's said that the work took many years.
+s: It was built … by … | It was built in the fifteenth century by a famous ruler.
+s: The first thing you notice is … | The first thing you notice is the colour.
+s: It's one of the most … I've ever … | It's one of the most beautiful places I've ever seen.
+s: I'd seen photos of it, but … | I'd seen photos of it, but they don't do it justice.
+s: As we walked in, … | As we walked in, everyone went quiet.
+s: I couldn't help …ing | I couldn't help touching the wall.
+s: What fascinated me was … | What fascinated me was how exact everything was.
+s: It must have taken … to … | It must have taken years to finish it.
+s: It made me feel … | It made me feel very small.
+s: Had I known …, I would have … | Had I known it was so big, I would have worn better shoes.
+s: It's well worth …ing | It's well worth visiting early in the morning.
+s: If I get the chance, I'll … | If I get the chance, I'll go back in spring.
+m: The building that comes to mind is the Registan in Samarkand, or to be precise, one of its three old schools, the Ulugh Beg Madrasah. It dates back to the fifteenth century, and it's probably the best-known landmark in Uzbekistan. I'd seen photos of it all my life, on money, in school books, everywhere, so I didn't expect to be surprised. But photos don't do it justice. The first thing you notice is the colour. The walls are covered in blue tiles, and they seem to change as the sun moves. I went there with my cousin last April. We took a guided tour, and our guide told us that students used to live in the tiny rooms around the courtyard and study mathematics and astronomy. I couldn't help thinking about my own student room, which is about the same size but not nearly as beautiful. After the tour, we just sat in the shade for an hour and watched people. What fascinated me was how exact everything is. There were no computers, no machines, and yet the patterns are almost perfectly symmetrical. It must have taken an incredible amount of patience. I found it interesting because it made history feel real. It wasn't a date in a book any more; it was a place where people my age had once worried about their exams.
+m: I'd like to tell you about an old house in my grandmother's town that's now a small museum. It isn't famous at all, and you won't find it in most guidebooks. It belonged to a merchant, and it was built at the end of the nineteenth century. From the street it looks quite plain, just a long wall and a wooden door. But as you walk in, there's a lovely courtyard with a mulberry tree in the middle, and the rooms around it have painted ceilings. I went there two summers ago, mainly to escape the heat, if I'm honest. There was nobody else there, so the woman who looks after it showed me round herself. She told me that the house had been in ruins for years, and that local craftsmen had restored it by hand. One of them was actually her father. She pointed to one flower on the ceiling that's a slightly different blue, and said that was the one he'd let her paint when she was nine. That's what made it so interesting for me. Big monuments are impressive, of course, but they can feel a bit cold. This place had a really warm atmosphere, because you could see that somebody cared about it. It's well worth visiting, and if I get the chance, I'll take my friends there.
+t3: Why is it important to protect old buildings?
+t3: Should tourists have to pay to visit historic places?
+t3: Do young people care about history nowadays?
+t3: Should old buildings be replaced if a city needs more housing?
+## helped-someone | Describe a time when you helped someone | Experiences & Events
+uz: Birovga yordam bergan payting
+p: who you helped
+p: what the problem was
+p: how you helped them
+p: and explain how you felt afterwards
+w: in need | muhtoj | We should help people in need. | He's always there for a friend in need. | The charity supports families in need.
+w: lend a hand | qo‘l uchini bermoq | Could you lend a hand? | Neighbours always lend a hand. | I offered to lend a hand.
+w: stranger | notanish odam | I helped a complete stranger. | Strangers can be very kind. | A stranger asked me the way.
+w: grateful | minnatdor | She was so grateful. | I'm grateful for your help. | He gave me a grateful smile.
+w: struggle | qiynalmoq | I saw her struggling with a bag. | Many students struggle with maths. | He struggled to open the door.
+w: volunteer | ko‘ngilli bo‘lib ishlamoq | I volunteer at a library. | She volunteered to stay late. | They're volunteering this weekend.
+w: rewarding | mamnunlik beruvchi | Teaching is very rewarding. | It was a rewarding experience. | Helping people can be rewarding.
+w: panic | vahimaga tushmoq | Try not to panic. | I started to panic. | There's no need to panic.
+w: calm down | tinchlanmoq | I told her to calm down. | It took him a while to calm down. | Let's all calm down.
+w: favour | iltimos, yaxshilik | Can I ask you a favour? | He did me a big favour. | It was only a small favour.
+w: give directions | yo‘l ko‘rsatmoq | I had to give directions in English. | I'm terrible when I give directions. | She stopped to give directions.
+w: kindness | mehribonlik | Kindness costs nothing. | I'll never forget her kindness. | It was a small act of kindness.
+w: in return | evaziga | He wanted nothing in return. | She gave me an apple in return. | I didn't expect anything in return.
+w: emergency | favqulodda holat | It wasn't an emergency. | Call this number in an emergency. | He's good in emergencies.
+w: lost | adashgan | They looked completely lost. | We got lost in the old town. | A lost child was crying.
+w: instinct | ichki sezgi | My first instinct was to run. | Trust your instincts. | It was pure instinct.
+w: worried | xavotirda | Her parents were worried. | I was worried about being late. | He looked worried.
+w: relieved | yengil tortgan | I was so relieved. | She looked relieved to see us. | Everyone felt relieved.
+w: go out of your way | atay ovora bo‘lmoq | You didn't have to go out of your way. | It means a lot when you go out of your way to help. | Please don't go out of your way for me.
+w: thoughtful | e’tiborli, mehribon | That was very thoughtful of you. | He's a thoughtful person. | What a thoughtful gift!
+s: I'd like to tell you about the time when … | I'd like to tell you about the time when I helped a lost tourist.
+s: I was on my way to … when … | I was on my way to class when I saw her.
+s: She looked as if … | She looked as if she was about to cry.
+s: My first thought was … | My first thought was to call the police.
+s: I went up to … and asked … | I went up to him and asked if he was all right.
+s: It turned out that … | It turned out that she had taken the wrong bus.
+s: I offered to … | I offered to walk with her.
+s: The least I could do was … | The least I could do was carry her bag.
+s: Luckily, … | Luckily, my phone was charged.
+s: … kept thanking me | The old man kept thanking me.
+s: It only took …, but … | It only took ten minutes, but it changed my day.
+s: If I hadn't …, she would have … | If I hadn't stopped, she would have missed her train.
+s: I felt … for the rest of the day | I felt good for the rest of the day.
+s: It reminded me that … | It reminded me that small things matter.
+s: I hope someone would do the same for … | I hope someone would do the same for my grandmother.
+m: I'd like to tell you about the time when I helped a lost tourist. It happened last spring in Tashkent. I was on my way to class when I saw an elderly woman standing outside the metro with a paper map, turning it round and round. She looked as if she was about to cry. Normally I'm quite shy, especially in English, but there was nobody else around, so I went up to her and asked if she was all right. It turned out that she was from Italy, she'd lost her group, and her phone had died. She was starting to panic, so I told her to calm down and we sat on a bench. She couldn't remember the name of her hotel, but she had a key card with a small logo on it. I searched for it on my phone, and luckily we found it straight away. I tried to give directions, but it was a complicated route, so in the end I offered to go with her. It took about half an hour, and I missed my first lesson. When we arrived, her friends were all standing outside, and they were so relieved that one of them hugged me. I felt fantastic for the rest of the day, partly because I'd done something useful, but also because I'd spoken English for thirty minutes without even noticing.
+m: I'm going to talk about helping my younger brother with something that was a very big deal for him. He's twelve, and last year he had to give a short talk at school. He's a bright kid, but he hates speaking in front of people. The night before, I heard him struggling in the next room. He'd written out two full pages and was trying to learn every word by heart, and every time he forgot one, he went back to the beginning. So I knocked on the door and offered to lend a hand. The first thing I did was take the paper away, which he wasn't very happy about. Then I asked him to just tell me about his topic, which was volcanoes, as if I knew nothing. And he was brilliant! He used his hands, he made jokes, he even drew me a picture. We wrote down five key words on a card, and that was his whole plan. We practised three times and went to bed. The next day he came home and said, trying to sound cool, "It was okay." But his teacher had written "excellent" on the card, and it's still on our fridge. It only took an hour of my time. But I felt prouder than if I'd given the talk myself, and it reminded me how much a little support can mean.
+t3: Are people less willing to help each other than in the past?
+t3: Should schools teach children to help others?
+t3: Why do some people do volunteer work?
+t3: Is it always a good idea to help a stranger?
+## advice-received | Describe a piece of advice that helped you | Abstract & Situations
+uz: Foyda bergan maslahat
+p: what the advice was
+p: who gave it to you
+p: when you received it
+p: and explain how it helped you
+w: wise | dono | It was wise advice. | My grandfather is a wise man. | That was a wise choice.
+w: take on board | inobatga olmoq | I took a while to take on board what she said. | You should take on board their comments. | He never seems to take on board my ideas.
+w: hesitate | ikkilanmoq | I hesitated for a week. | Don't hesitate to ask. | She never hesitates.
+w: perspective | nuqtayi nazar | It gave me a new perspective. | Try to see it from her perspective. | We have different perspectives.
+w: overthink | haddan ortiq o‘ylamoq | I tend to overthink things. | Don't overthink it. | I was overthinking the problem.
+w: priority | ustuvor ish | Health is my priority. | Sleep became a priority. | We have different priorities.
+w: turning point | burilish nuqtasi | It was a turning point for me. | That talk was a turning point. | Every story has a turning point.
+w: put off | keyinga surmoq | I always put off difficult tasks. | Don't put off the call. | It's easy to put off exercise.
+w: at a crossroads | tanlov oldida | I was at a crossroads in my life. | The company is at a crossroads. | When you're at a crossroads, ask for help.
+w: honest | rostgo‘y | She was honest with me. | To be honest, I was hurt. | I value honest opinions.
+w: regret | afsuslanmoq | I don't regret it. | You'll regret it later. | I regret my words.
+w: criticism | tanqid | I found the criticism hard to hear. | Good criticism helps you grow. | He can't take criticism.
+w: stick to | amal qilmoq, qat’iy turmoq | I try to stick to my plan. | Stick to one goal. | It's hard to stick to a diet.
+w: approach | yondashuv | I changed my approach. | It's a simple approach. | We tried two approaches.
+w: common sense | sog‘lom aql | It's just common sense. | Use your common sense. | It sounds like common sense.
+w: trust | ishonmoq | I trust her judgement. | I didn't trust myself. | You can trust him.
+w: benefit | foyda | I can see the benefits now. | The main benefit was time. | Everyone felt the benefit.
+w: pressure | bosim | I was under a lot of pressure. | The pressure was too much. | She works well under pressure.
+w: deal with | uddalamoq, hal qilmoq | It's a good way to deal with stress. | I had to deal with it alone. | How do you deal with failure?
+w: apply | qo‘llamoq | I applied the advice at once. | You can apply it to any job. | I'm still applying what she taught me.
+s: The best advice I've ever been given is … | The best advice I've ever been given is to start small.
+s: It came from … | It came from my older sister.
+s: At the time, I was …ing | At the time, I was preparing for an exam.
+s: What she told me was … | What she told me was to do the hardest thing first.
+s: It sounds obvious, but … | It sounds obvious, but I had never tried it.
+s: To begin with, I didn't … | To begin with, I didn't take it seriously.
+s: It wasn't until … that I … | It wasn't until later that I understood it.
+s: Instead of …ing, I … | Instead of worrying, I made a list.
+s: Since then, I've … | Since then, I've slept much better.
+s: Ever since …, … | Ever since that talk, I've planned my mornings.
+s: Without that advice, I would have … | Without that advice, I would have given up.
+s: Whenever I …, I remember … | Whenever I feel stuck, I remember her words.
+s: It works because … | It works because you see a result quickly.
+s: I've passed it on to … | I've passed it on to my brother.
+s: Not every … , but … | Not every tip works, but this one did.
+m: The best advice I've ever been given is just five words long: "Do the hardest thing first." It came from my older sister, about three years ago. At the time, I was preparing for my university entrance exams, and I was under a lot of pressure. I had a beautiful study plan with different colours for every subject, but there was one problem. I kept putting off maths. I'd start with English because I enjoyed it, then history, then I'd make tea, and by the evening I was too tired to look at a single equation. One night my sister found me sitting over my books, close to tears. She didn't give me a long lecture. She looked at my plan, crossed out the first line, wrote "maths" there instead, and said, "Do the hardest thing first. Then the day is yours." It sounds obvious, and to begin with, I didn't take it seriously. But I tried it for a week, and it was a real turning point. Once maths was done, everything else felt easy, and I stopped feeling guilty all day long. It works because your energy is highest in the morning, and because you're not carrying the worry around with you. I passed the exam, and I've stuck to that approach ever since. I've even passed it on to my friends.
+m: I'd like to talk about some advice from my first English teacher, a really wise woman called Dilnoza. I was about sixteen, and I'd been learning English for years, but I practically never spoke. I knew the rules, I got good marks, and I still went red every time somebody asked me a question. One day she kept me after the lesson, and I was worried that I'd done something wrong. She said, "You're waiting until your English is perfect. But nobody is listening for your mistakes; they're listening for your ideas." To be honest, I was a bit hurt at first, because I thought it was criticism. It wasn't until I got home that I realised she was right. I'd been overthinking every sentence so much that the conversation had moved on before I opened my mouth. So I made a deal with myself: I had to say one thing in every lesson, right or wrong. The first few times were awful. But nobody laughed, and nobody even noticed the mistakes I was so afraid of. That gave me a completely different perspective, and not only on English. Since then, I've joined a debate club and spoken in front of a hundred people. Whenever I hesitate, I remember her words. Without that advice, I'd probably still be sitting quietly at the back.
+t3: Who do young people usually ask for advice?
+t3: Is it better to follow advice or to learn from your own mistakes?
+t3: Why do some people find it hard to accept advice?
+t3: Can you trust advice that you find on the internet?

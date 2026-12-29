@@ -1,4 +1,4 @@
-import { h, api, btn, link, card, muted, head, field, select, bar, toast, state, icon, content, uz, pair, curTrack } from '../core.js';
+import { h, api, btn, link, card, muted, head, field, select, bar, toast, state, icon, content, uz, pair, curTrack, forTrack } from '../core.js';
 import { wave } from '../speech.js';
 
 const WEEK = { video: 'video dars', topic: 'mavzu', shadowing: 'shadowing' };
@@ -13,14 +13,14 @@ async function todayTopic(p) {
 export async function home() {
   const [p, msgs, vids] = await Promise.all([api('/progress'), api('/messages'), content('videos')]), [topic, href] = await todayTopic(p);
   const note = msgs.find(m => m.from_mentor), done = p.week.reduce((s, w) => s + w.done, 0), goal = p.week.reduce((s, w) => s + w.goal, 0);
-  const today = new Date().toDateString(), watched = Object.values(p.latest.video || {}).some(v => new Date(v.ts * 1000).toDateString() === today), next = vids.find(v => !p.latest.video?.[v.id]);
+  const today = new Date().toDateString(), watched = Object.values(p.latest.video || {}).some(v => new Date(v.ts * 1000).toDateString() === today), next = forTrack(vids).find(v => !p.latest.video?.[v.id]);
   return [head(`Salom, ${state.user.name.split(' ')[0]}`, 'Bugungi reja: ozroq o‘rganamiz, ko‘proq gapiramiz.'),
     h('div', { class: 'split', style: 'align-items:stretch' },
       h('section', { class: 'card dark big stack' }, h('div', { class: 'stack tight' }, muted('Bugungi mavzu'), h('div', { class: 'display' }, topic)),
         h('div', { class: 'ratio' }, h('div', {}, h('i', {}), h('strong', {}, '20% o‘rganish'), h('p', { class: 'small muted' }, 'Dars, 5 daqiqa')), h('div', {}, h('i', {}), h('strong', {}, '80% mashq'), h('p', { class: 'small muted' }, 'Savol-javob va shadowing, 20 daqiqa'))),
         h('div', {}, link(watched ? 'Mavzuni boshlash' : 'Bugungi rejani boshlash', watched || !next ? href : '#/videos/' + next.id, 'go'))),
       card(h('h2', {}, 'Mentorim'), h('p', {}, note ? `${note.author}: “${note.text}”` : 'Mentoring hali yozmagan. Savoling bo‘lsa, o‘zing birinchi yoz.'), h('div', { class: 'stack mid', style: 'border-top:1px solid var(--line);padding-top:14px' }, h('div', { class: 'row between' }, 'Bu haftaki reja', h('strong', {}, `${done} / ${goal}`)), bar(done / goal * 100)))),
-    h('div', { class: 'cols', style: 'grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))' }, TILES.map(([p2, ic, t, d]) => h('a', { class: 'card tile', href: '#/' + p2 }, h('span', {}, icon(ic)), h('div', {}, h('strong', {}, t), h('p', { class: 'small muted' }, d)))))];
+    h('div', { class: 'cols tiles' }, TILES.map(([p2, ic, t, d]) => h('a', { class: 'card tile', href: '#/' + p2 }, h('span', {}, icon(ic)), h('div', {}, h('strong', {}, t), h('p', { class: 'small muted' }, d)))))];
 }
 
 const LINKS = [['', 'Havolasiz'], ['#/videos', 'Video darslar'], ['#/topics/part1', 'Part 1'], ['#/topics/part2', 'Part 2'], ['#/topics/part3', 'Part 3'], ['#/topics/mock', 'To‘liq imtihon'], ['#/talk', 'AI bilan suhbat'], ['#/structures', 'Structures va Chunks'], ['#/grammar', 'Grammar'], ['#/shadowing', 'Shadowing'], ['#/vocab', 'Vocabulary']];

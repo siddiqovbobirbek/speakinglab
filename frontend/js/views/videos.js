@@ -1,9 +1,9 @@
-import { h, api, btn, link, card, muted, head, field, content, track, store, state, toast, icon } from '../core.js';
+import { h, api, btn, link, card, muted, head, field, content, track, store, state, toast, icon, forTrack } from '../core.js';
 import { listen } from '../speech.js';
 
 export async function videos([id]) {
-  const [list, p] = await Promise.all([content('videos'), api('/progress')]), seen = p.latest.video || {}, today = list.find(x => !seen[x.id]);
-  const v = list.find(x => x.id === id) || today || list[0], get = k => v[k]?.[0][0] || '', key = `notes:${state.user.id}:${v.id}`;
+  const [all, p] = await Promise.all([content('videos'), api('/progress')]), list = forTrack(all), seen = p.latest.video || {}, today = list.find(x => !seen[x.id]);
+  const v = all.find(x => x.id === id) || today || list[0], get = k => v[k]?.[0][0] || '', key = `notes:${state.user.id}:${v.id}`;
   const notes = h('textarea', { 'aria-label': 'Eslatma', placeholder: 'Asosiy fikrni o‘z so‘zing bilan yoz' });
   notes.value = store.get(key, '');
   notes.addEventListener('input', () => store.set(key, notes.value));

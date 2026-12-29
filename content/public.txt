@@ -28,3 +28,40 @@ step: Slow start | Birinchi ikki gapni atayin sekin ayt.
 step: Three pauses | Asosiy fikrdan oldin 2 soniya jim tur.
 step: Strong end | Oxirgi gapni pasaytirma, aniq yakunla.
 q: Explain one idea you care about. Use at least three deliberate pauses.
+## introduce-yourself | Introduce yourself
+uz: O‘zingni tanishtir
+sec: 45
+step: Name and role | Isming va nima bilan shug‘ullanishing. Bitta gap.
+step: One detail | Odamlar eslab qoladigan bitta qiziq detal ayt.
+step: Link | Bugun nega shu yerdasan?
+q: Introduce yourself to a room of people you have never met.
+## explain-simply | Explain it simply
+uz: Oddiy qilib tushuntir
+sec: 90
+step: What it is | Atamasiz, bitta sodda gap bilan ayt.
+step: Comparison | "It's like …" deb kundalik narsaga o‘xshat.
+step: Why it matters | Bu tinglovchi hayotida nimani o‘zgartiradi?
+q: Explain something you know well to a ten-year-old child.
+## two-sides | Show both sides
+uz: Ikki tomonni ko‘rsat
+sec: 120
+step: Question | Bahsli savolni xolis ayt.
+step: Side one | Eng kuchli bitta dalil va misol.
+step: Side two | Qarshi tomonning eng kuchli dalili.
+step: Your view | O‘z fikring va bitta sabab.
+q: Should students be allowed to use artificial intelligence for homework?
+## handle-question | Answer a difficult question
+uz: Qiyin savolga javob
+sec: 60
+step: Pause | Darrov javob berma. Bir nafas ol.
+step: Repeat | Savolni o‘z so‘zlaring bilan qaytar: "So you're asking …"
+step: Answer | Bitta aniq fikr va bitta dalil.
+step: Honest limit | Bilmasang, ochiq ayt: "I don't know, but I can find out."
+q: Someone in the audience says: "Your idea will never work in real life." Answer them.
+## short-toast | A short toast
+uz: Qisqa tabrik so‘zi
+sec: 60
+step: Occasion | Kim yoki nima uchun yig‘ildik?
+step: Memory | O‘sha odam haqida bitta iliq voqea.
+step: Wish | Bitta samimiy tilak bilan tugat.
+q: Give a short speech at your best friend's birthday party.

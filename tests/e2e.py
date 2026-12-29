@@ -110,6 +110,23 @@ async def sweep(browser, base, name, size):
             await p.screenshot(path=SHOTS / f"{name}-{path.replace('/', '_')}.png")
 
 
+async def filter_flow(browser, base):
+    """The track switch at the top changes every list it is meant to change, also from inside an open lesson or tab."""
+    p = await person(browser, base, "Filter")
+    lessons = await p.evaluate("async () => (await (await fetch('/api/content/videos')).json()).map(v => ({ id: v.id, tracks: v.for ? v.for[0][0].split(' ') : null }))")
+    for label, track in (("General", "general"), ("Public Speaking", "public"), ("Multilevel", "multilevel"), ("IELTS", "ielts")):
+        await visit(p, "videos/" + lessons[-1]["id"])
+        await p.click(f".track button:has-text('{label}')")
+        want = ["#/videos/" + v["id"] for v in lessons if not v["tracks"] or track in v["tracks"]]
+        await expect(p.locator(".page .list a[href^='#/videos/']")).to_have_count(len(want))
+        assert await p.locator(".page .list a[href^='#/videos/']").evaluate_all("a => a.map(x => x.getAttribute('href'))") == want
+        for section, start in (("grammar", "grammar/general"), ("structures", "structures/public"), ("shadowing", "shadowing/all")):
+            await visit(p, start)
+            await p.click(f".track button:has-text('{label}')")
+            shown = "IELTS" if track == "multilevel" and section != "structures" else label
+            await expect(p.locator(".pills [aria-current]")).to_have_text(shown)
+
+
 async def answer(p, text, begin=True):
     """Give one spoken answer in the first microphone panel on the page."""
     await p.evaluate("t => { window.__say = t }", text)
@@ -391,7 +408,7 @@ async def main():
             br = await pw.chromium.launch(channel="chrome", args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--autoplay-policy=no-user-gesture-required"])
             jobs = {"desktop": sweep(br, base, "Desktop", {"width": 1360, "height": 850}), "phone": sweep(br, base, "Phone", {"width": 390, "height": 844}),
                     "exam": exam_flow(br, base), "drills": drill_flow(br, base), "shadowing": shadow_flow(br, base), "talk": talk_flow(br, base), "mentor": mentor_flow(br, base), "admin": admin_flow(br, base),
-                    "call": call_flow(br, base), "ai": ai_flow(br, smart), "fallback": fallback_flow(br, base)}
+                    "call": call_flow(br, base), "ai": ai_flow(br, smart), "fallback": fallback_flow(br, base), "filter": filter_flow(br, base)}
             res = await asyncio.gather(*jobs.values(), return_exceptions=True)
             await br.close()
     finally:

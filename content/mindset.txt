@@ -38,3 +38,24 @@ step: 180 | Ovoz | Bitta tanish matnni ovoz chiqarib o‘qi. Shoshilma.
 step: 180 | Birinchi gap | Kirish gapingni besh marta ayt. Qolganini yodlama.
 step: 120 | Reja | O‘ylab qolsang aytadigan jumlani tanla: "Let me think for a second."
 repeat: 1
+## examiner-reframe | Imtihonchiga boshqacha qara | confidence
+intro: Imtihonchi dushman emas: uning ishi gapirishingga imkon berish. Shu fikrni mashq qilib ol.
+step: 30 | Tasavvur qil | Qarshingda seni xotirjam tinglayotgan odam o‘tiribdi.
+step: 45 | Salomlash | Jilmayib ayt: "Good morning. Nice to meet you."
+step: 60 | Gapir | Bugungi kuningni unga tanishingga aytgandek gapirib ber.
+step: 30 | Belgila | Qaysi gapni eng erkin aytding?
+repeat: 1
+## morning-start | Ertalabki besh daqiqa | energy
+intro: Kun boshida tilni "uyg‘otish" uchun qisqa mashq. Telefonni ochishdan oldin bajar.
+step: 60 | Suv va harakat | Suv ich, yelkangni aylantir.
+step: 90 | Ovoz chiqar | Atrofingdagi beshta narsani inglizcha tasvirla.
+step: 90 | Kun rejasi | Bugun qiladigan uchta ishingni inglizcha ayt.
+step: 60 | Bitta so‘z | Bugun ishlatadigan bitta so‘zni tanla va u bilan gap tuz.
+repeat: 1
+## stage-ground | Sahnada turish | stage
+intro: Tana barqaror tursa, ovoz ham barqarorroq chiqadi. Bu mashqni tik turib bajar.
+step: 30 | Oyoqlar | Oyoqni yelka kengligida qo‘y, og‘irlikni teng taqsimla.
+step: 30 | Qo‘llar | Qo‘lni yon tomonga bo‘sh tushir. Cho‘ntakka solma.
+step: 40 | Nigoh | Xonada uchta nuqta tanla va navbat bilan qara.
+step: 60 | Birinchi gap | Bir nuqtaga qarab birinchi gapni ayt, keyin pauza qil.
+repeat: 2

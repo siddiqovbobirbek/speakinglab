@@ -15,7 +15,7 @@ function personaPicker() {
   const check = () => { warn.textContent = hasVoice(s.value) ? '' : 'Qurilmangda bu aksent yo‘q, boshqa inglizcha ovoz o‘qiydi. Edge brauzerida uchalasi ham bor.'; };
   s.addEventListener('change', () => { store.set('persona', s.value); check(); });
   setTimeout(check, 400);
-  return card(field('Examiner aksenti', s), warn);
+  return card(h('div', { class: 'accent' }, field('Examiner aksenti', s), warn));
 }
 
 // ---------- lists ----------
@@ -34,7 +34,7 @@ export async function topics([tab = 'part1']) {
   if (tab === 'mock') return [head('Mavzular', 'Uch qism birga, imtihondagidek 11–14 daqiqa.'), nav, h('div', { class: 'split' }, card(h('h3', {}, 'To‘liq imtihon'), h('ul', {}, ['Part 1: ikki mavzu, 8 ta savol', 'Part 2: 1 daqiqa tayyorgarlik, 2 daqiqa nutq', 'Part 3: shu mavzuda munozara'].map(t => h('li', {}, t))), muted(state.user.ai ? 'Examiner aytganingga qarab qo‘shimcha savol beradi. Ekranda taymer ko‘rinmaydi.' : 'Hozir tayyor savollar bilan ishlaydi: javobingga qarab savol berish uchun AI ulanishi kerak.'), h('div', {}, link('Imtihonni boshlash', '#/start/mock/full', 'go'))), personaPicker())];
   const list = await content(tab === 'part1' ? 'part1' : 'part2');
   return [head('Mavzular', `${list.length} ta mavzu. Start: javob berib, ball olasan. Prepare: avval o‘rganasan, ballsiz mashq.`), nav,
-    card(h('ul', { class: 'list' }, list.map(t => topicRow(uz(t), tab === 'part3' ? `${t.meta[0]} · ${t.t3.length} ta savol` : t.title, status(`${tab}:${t.id}`), `#/prepare/${tab}/${t.id}`, `#/start/${tab}/${t.id}`)))), h('div', { style: 'max-width:360px' }, personaPicker())];
+    card(h('ul', { class: 'list' }, list.map(t => topicRow(uz(t), tab === 'part3' ? `${t.meta[0]} · ${t.t3.length} ta savol` : t.title, status(`${tab}:${t.id}`), `#/prepare/${tab}/${t.id}`, `#/start/${tab}/${t.id}`)))), personaPicker()];
 }
 
 // ---------- what each part asks and teaches ----------

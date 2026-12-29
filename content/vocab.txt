@@ -79,3 +79,83 @@ w: nightlife | tungi hayot | The nightlife is exciting.
 w: diverse | rang-barang | The city is very diverse.
 q: What are the best and worst things about living in a city?
 q: How would you improve your city?
+## environment | Environment
+uz: Atrof-muhit
+w: pollution | ifloslanish | Air pollution is worse in winter.
+w: recycle | qayta ishlamoq | We recycle paper at school.
+w: climate change | iqlim o‘zgarishi | Climate change affects farmers first.
+w: renewable energy | qayta tiklanadigan energiya | Renewable energy is getting cheaper.
+w: waste | chiqindi, isrof | We produce too much waste.
+w: endangered | yo‘qolib ketish xavfidagi | The snow leopard is an endangered animal.
+w: drought | qurg‘oqchilik | The drought ruined the crops.
+w: sustainable | barqaror, tabiatga zararsiz | We need more sustainable cities.
+w: run out of | tugab qolmoq | We may run out of clean water.
+w: protect | himoya qilmoq | Laws can protect wild animals.
+w: habitat | yashash muhiti | Birds are losing their habitat.
+w: plastic bag | plastik paket | I never take a plastic bag.
+q: What environmental problem worries you most?
+q: What small changes could everyone make at home?
+## money | Money and shopping
+uz: Pul va xarid
+w: budget | byudjet | I plan my budget every month.
+w: afford | qurbi yetmoq | I can't afford a new laptop.
+w: save up | pul yig‘moq | I want to save up for a trip.
+w: debt | qarz | He finally paid off his debt.
+w: bargain | arzon va foydali xarid | These shoes were a real bargain.
+w: income | daromad | Her income depends on sales.
+w: expense | xarajat | Rent is my biggest expense.
+w: waste money | pulni behuda sarflamoq | Don't waste money on things you won't use.
+w: lend | qarz bermoq | Could you lend me some cash?
+w: borrow | qarz olmoq | I had to borrow money from my brother.
+w: value for money | puliga arziydigan | That café is great value for money.
+w: financial | moliyaviy | They gave me financial support.
+q: Are you better at saving or spending money?
+q: Should children learn about money at school?
+## travel | Travel
+uz: Sayohat
+w: destination | boriladigan joy | Samarkand is a popular destination.
+w: itinerary | sayohat rejasi | Our itinerary was too full.
+w: sightseeing | diqqatga sazovor joylarni tomosha qilish | We went sightseeing on the first day.
+w: accommodation | turar joy | The accommodation was basic but clean.
+w: off the beaten track | odam kam boradigan joyda | We found a village off the beaten track.
+w: jet lag | soat farqidan charchash | I had jet lag for three days.
+w: local cuisine | mahalliy taomlar | I always try the local cuisine.
+w: book in advance | oldindan band qilmoq | You should book in advance in summer.
+w: souvenir | esdalik sovg‘a | I bought a souvenir for my mum.
+w: set off | yo‘lga chiqmoq | We set off before sunrise.
+w: breathtaking | hayratlanarli | The view was breathtaking.
+w: broaden your horizons | dunyoqarashni kengaytirmoq | Travelling can broaden your horizons.
+q: What was the best trip you have ever taken?
+q: Do you prefer to plan everything or to be spontaneous?
+## relationships | People and relationships
+uz: Odamlar va munosabatlar
+w: get along with | til topishmoq | I get along with my neighbours.
+w: trust | ishonmoq | I trust her completely.
+w: supportive | qo‘llab-quvvatlaydigan | My parents are very supportive.
+w: argue | tortishmoq | We argue about silly things.
+w: apologise | uzr so‘ramoq | It's hard to apologise first.
+w: have a lot in common | umumiy jihatlari ko‘p bo‘lmoq | We have a lot in common.
+w: reliable | ishonchli | He's my most reliable friend.
+w: lose touch | aloqa uzilmoq | We didn't want to lose touch.
+w: make up | yarashmoq | We always make up quickly.
+w: generous | saxiy | My uncle is a generous man.
+w: respect | hurmat qilmoq | I respect people who listen.
+w: sense of humour | hazil tuyg‘usi | She has a great sense of humour.
+q: What makes a friendship last?
+q: How do you usually solve an argument with someone close?
+## media-culture | Media and culture
+uz: Media va madaniyat
+w: documentary | hujjatli film | I watched a documentary about whales.
+w: audience | tomoshabinlar | The audience loved the show.
+w: plot | syujet | The plot was easy to follow.
+w: binge-watch | ketma-ket ko‘rib tashlamoq | I sometimes binge-watch a whole series.
+w: overrated | ortiqcha maqtalgan | I think that film is overrated.
+w: headline | sarlavha | The headline was misleading.
+w: heritage | meros | Our cultural heritage is priceless.
+w: exhibition | ko‘rgazma | There's a new exhibition in the museum.
+w: influence | ta’sir qilmoq | Adverts influence what we buy.
+w: up-and-coming | endi tanilayotgan | She's an up-and-coming singer.
+w: entertaining | qiziqarli | The podcast is really entertaining.
+w: tradition | an’ana | It's a tradition in my family.
+q: What have you watched recently that you would recommend?
+q: How can young people be encouraged to visit museums?

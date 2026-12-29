@@ -119,3 +119,67 @@ ex: Hook | What if I told you ten minutes a day is enough?
 ex: Transition | What if I told you there's another way?
 say: *What*‿if‿I *told* you | that *fear* can *help* you?
 match: \bwhat if i told you\b [a-z']+ [a-z']+
+## no-matter | No matter how/what …, … | ielts
+meaning: Qanchalik / nima bo‘lishidan qat’i nazar …
+task: Har qanday holatda ham qiladigan bitta odatingni ayt.
+ex: Part 1 | No matter how tired I am, I read before bed.
+ex: Part 2 | No matter what happened, she stayed calm.
+ex: Part 3 | No matter how good the technology is, we still need teachers.
+say: No *matter* how *tired*‿I‿am, | I *read* before *bed*.
+match: \bno matter (how|what|where|who|when)\b [a-z']+
+## high-time | It's high time … + past | ielts
+meaning: … qilish vaqti allaqachon keldi
+task: Shahringda o‘zgarishi kerak bo‘lgan narsani ayt.
+ex: Part 3 | It's high time we invested in public transport.
+ex: Part 3 | It's high time schools taught practical skills.
+ex: Part 1 | It's high time I learned to cook.
+say: It's *high* *time* we‿in*vested*‿in *public* *transport*.
+match: \bit's (high |about )?time (that )?[a-z]+ [a-z']+
+## tend-to | … tend to … | multilevel
+meaning: Odatda … ga moyil
+task: Yoshlar va kattalarning farqini shu struktura bilan ayt.
+ex: Part 1.2 | Young people tend to spend more time online.
+ex: Part 2 | I tend to worry too much before exams.
+ex: Part 3 | Big cities tend to offer better jobs.
+say: *Young* people *tend*‿to *spend* more *time*‿on*line*.
+match: \b(tend|tends|tended) (not )?to [a-z]+
+## even-though | Even though …, … | multilevel
+meaning: … bo‘lsa ham, …
+task: Qiyin bo‘lsa ham qilgan ishingni ayt.
+ex: Part 2 | Even though I was nervous, I raised my hand.
+ex: Part 1.2 | Even though it's crowded, people look happy.
+ex: Part 3 | Even though cars are convenient, they pollute the air.
+say: *Even* though‿I was *nervous*, | I *raised* my *hand*.
+match: \beven though\b [a-z']+ [a-z']+
+## be-supposed-to | be supposed to + verb | general
+meaning: … qilishi kerak edi / kerak
+task: Rejada bor edi, lekin bo‘lmay qolgan ishni ayt.
+ex: Daily talk | I was supposed to call her yesterday.
+ex: Daily talk | It's supposed to rain later.
+ex: Story | We were supposed to meet at six, but he forgot.
+say: I was sup*posed*‿to *call* her *yesterday*.
+match: \b(am|is|are|was|were|i'm|it's|he's|she's|we're|they're|you're) (not )?supposed to [a-z]+
+## might-as-well | might as well + verb | general
+meaning: … qilsak ham bo‘laveradi
+task: Yaxshiroq variant bo‘lmaganda nima taklif qilasan?
+ex: Daily talk | It's raining, so we might as well stay in.
+ex: Daily talk | You might as well ask him.
+ex: Story | We'd missed the bus, so we thought we might as well walk.
+say: We *might*‿as *well* *stay*‿*in*.
+match: \b(might|may) as well [a-z]+
+## not-because | We do this not because …, but because … | public
+meaning: … uchun emas, balki … uchun
+task: Nega o‘zing qilayotgan ishni qilishingni ayt.
+ex: Key message | We speak not because it's easy, but because it matters.
+ex: Key message | I teach not because I have to, but because I love it.
+ex: Closing | We act not because we are fearless, but because we care.
+say: We *speak* | *not* because‿it's *easy*, | but because‿it *matters*.
+match: \bnot because\b .*\bbut because\b [a-z']+
+## there-comes-a-time | There comes a moment when … | public
+meaning: Shunday bir payt keladiki, …
+task: Hayotingdagi burilish nuqtasini shu gap bilan boshla.
+ex: Story | There comes a moment when you have to choose.
+ex: Opening | There comes a time when silence is no longer an option.
+ex: Closing | There comes a day when practice turns into courage.
+say: There *comes*‿a *moment* | when you *have*‿to *choose*.
+match: \bthere (comes|came) a (moment|time|day|point) when\b [a-z']+ [a-z']+

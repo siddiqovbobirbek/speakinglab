@@ -56,6 +56,8 @@ function auth() {
 
 // Time on learning pages and practice pages feeds the 20/80 split on "O‘sishim". Hidden tabs do not count.
 let clock = null;
+// Choosing a track opens the section's own list again, so an open lesson or a picked tab cannot hide the change.
+const FILTERED = new Set(['topics', 'videos', 'structures', 'grammar', 'shadowing']);
 const LEARN = new Set(['videos', 'prepare']), PRACTICE = new Set(['start', 'general', 'public', 'talk', 'partner', 'structures', 'grammar', 'shadowing', 'vocab']);
 function closeClock() {
   if (!clock) return;
@@ -79,7 +81,7 @@ export async function route() {
   const page = h('main', { class: 'page stack' }, h('p', { class: 'muted' }, 'Yuklanmoqda…')), days = h('span', { class: 'streak' });
   const showStreak = () => { days.textContent = streak ? `${streak} kun ketma-ket` : ''; };
   showStreak();
-  const pick = id => { store.set('track', id); section === 'topics' && location.hash !== '#/topics' ? location.hash = '#/topics' : route(); };
+  const pick = id => { store.set('track', id); FILTERED.has(section) && location.hash !== '#/' + section ? location.hash = '#/' + section : route(); };
   document.body.classList.remove('nav-open');
   app.replaceChildren(h('div', { class: 'shell' },
     h('aside', { class: 'side' }, h('a', { class: 'logo', href: '#/home' }, 'Fluent Mind'), [...NAV, ...(state.user.role === 'admin' ? [ADMIN] : [])].map(([group, items]) => [group && h('div', { class: 'group' }, group), items.map(([p, label, ic]) => h('a', { class: 'nav', href: '#/' + p, 'aria-current': section === p && 'page' }, icon(ic), label))])),

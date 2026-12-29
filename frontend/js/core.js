@@ -74,6 +74,7 @@ export const content = name => cache[name] ??= api('/content/' + name).catch(e =
 export const forget = name => { delete cache[name]; };
 export const TRACKS = [['ielts', 'IELTS'], ['general', 'General'], ['multilevel', 'Multilevel'], ['public', 'Public Speaking']];
 export const curTrack = () => { const t = store.get('track', 'ielts'); return TRACKS.some(x => x[0] === t) ? t : 'ielts'; };
+export const forTrack = list => list.filter(x => !x.for || x.for[0][0].split(' ').includes(curTrack()));
 export const track = (kind, ref, data = {}) => api('/events', { kind, ref, data }).catch(e => toast(e.message));
 
 // Clean-up callbacks run when the learner leaves a page: stop the microphone, voices, timers and calls.

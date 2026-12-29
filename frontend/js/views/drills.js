@@ -95,8 +95,9 @@ const STEP3 = ['Oldin', 'Gapma-gap, 4 marta', 'Keyin va solishtirish'];
 const KINDS = [['all', 'Hammasi'], ['ielts', 'IELTS'], ['general', 'General'], ['public', 'Public Speaking'], ['British', 'British'], ['American', 'American']];
 export async function shadowing([id]) {
   const all = await content('shadowing'), t = all.find(x => x.id === id);
-  if (!t) return [head('Shadowing', `${all.length} ta matn. Eshitasan, takrorlaysan, farqini o‘zing eshitasan.`), pills(KINDS.map(([k, l]) => [k, l, '#/shadowing/' + k]), id || 'all'),
-    h('div', { class: 'cols' }, all.filter(x => !id || id === 'all' || x.meta.includes(id)).map(x => h('a', { class: 'card stack tight', href: '#/shadowing/' + x.id }, h('h3', {}, uz(x)), h('p', { class: 'small muted' }, `${x.title} · ${x.meta[1]} · ${x.l.length} ta gap`))))];
+  const want = id || (curTrack() === 'multilevel' ? 'ielts' : curTrack());
+  if (!t) return [head('Shadowing', `${all.length} ta matn. Eshitasan, takrorlaysan, farqini o‘zing eshitasan.`), pills(KINDS.map(([k, l]) => [k, l, '#/shadowing/' + k]), want),
+    h('div', { class: 'cols' }, all.filter(x => want === 'all' || x.meta.includes(want)).map(x => h('a', { class: 'card stack tight', href: '#/shadowing/' + x.id }, h('h3', {}, uz(x)), h('p', { class: 'small muted' }, `${x.title} · ${x.meta[1]} · ${x.l.length} ta gap`))))];
   const accent = t.meta[1], lines = t.l.map(x => x[0]), full = lines.map(plain).join(' '), host = h('div', { class: 'stack' });
   const audio = t.meta[2] && h('audio', { controls: true, src: t.meta[2] });
   let before, stopLoop = () => {};

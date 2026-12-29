@@ -265,3 +265,193 @@ s: When I'm bored, I tend to … | When I'm bored, I tend to eat.
 s: It might actually help you … | It might actually help you be creative.
 i: Zerikish ijodga yordam beradimi?
 i: Navbatda turish, uzun yig‘ilish kabi misollar.
+## shopping | Shopping
+uz: Xarid qilish
+q: Do you enjoy shopping?
+q: Do you prefer shopping online or in shops?
+q: What was the last thing you bought?
+q: Do you usually compare prices before you buy something?
+q: Have your shopping habits changed in recent years?
+v: bargain | arzon va foydali xarid
+v: browse | shoshilmay ko‘zdan kechirmoq
+v: impulse buy | o‘ylamay qilingan xarid
+v: try on | kiyib ko‘rmoq
+v: worth the money | puliga arziydigan
+v: window shopping | sotib olmay do‘kon aylanish
+s: I only … when I … | I only go shopping when I need something.
+s: The last thing I bought was … | The last thing I bought was a pair of trainers.
+s: I'd sooner … than … | I'd sooner order online than stand in a queue.
+m: Not really. I only go shopping when I need something. The last thing I bought was a pair of trainers, and I tried on about six pairs first, so it took me the whole afternoon.
+i: Oxirgi xaridingni ayt: nima, qayerdan, nega.
+i: Onlayn va oddiy do‘kon: vaqt, narx, ishonch.
+## sport-exercise | Sport and exercise
+uz: Sport va mashqlar
+q: Do you do any sport?
+q: What sports are popular in your country?
+q: Did you enjoy sports lessons at school?
+q: Do you prefer exercising alone or with other people?
+q: Is there a sport you would like to try?
+v: keep fit | formani saqlamoq
+v: work up a sweat | terlaguncha mashq qilmoq
+v: team player | jamoada yaxshi ishlaydigan odam
+v: out of breath | nafasi qisgan
+v: competitive | raqobatni yaxshi ko‘radigan
+v: take up | (mashg‘ulotni) boshlamoq
+s: I used to …, but these days … | I used to play football, but these days I mostly run.
+s: I'm not much of a …, but … | I'm not much of a runner, but I love swimming.
+s: I've always wanted to try … | I've always wanted to try rock climbing.
+m: I do, but not as much as I'd like. I used to play football every day after school, but these days I just go running twice a week. I'm always out of breath at first, but I feel great afterwards.
+i: Maktabdagi va hozirgi sport odatingni solishtir.
+i: Mashqdan keyin o‘zingni qanday his qilishingni ayt.
+## sleep | Sleep
+uz: Uyqu
+q: How many hours do you usually sleep?
+q: Do you find it easy to fall asleep?
+q: Do you ever take a nap during the day?
+q: What do you do when you can't sleep?
+q: Did you go to bed early when you were a child?
+v: fall asleep | uxlab qolmoq
+v: light sleeper | uyqusi yengil odam
+v: take a nap | kunduzi mizg‘ib olmoq
+v: toss and turn | uxlolmay ag‘darilmoq
+v: night owl | kech yotadigan odam
+v: a good night's sleep | to‘yib uxlash
+s: I need at least … or else I … | I need at least seven hours, or else I can't concentrate.
+s: As soon as I …, I … | As soon as I put my phone away, I fall asleep.
+s: It takes me … to … | It takes me ten minutes to fall asleep.
+m: About seven hours, I'd say. I'm a bit of a night owl, so I rarely go to bed before midnight. If I get any less than that, I'm no use to anyone the next morning.
+i: Yaxshi va yomon uyqudan keyingi kuningni solishtir.
+i: Uxlashdan oldingi bitta odatingni ayt.
+## public-transport | Public transport
+uz: Jamoat transporti
+q: How do you usually travel around your city?
+q: Is public transport good where you live?
+q: What do you do while you are travelling?
+q: Do you prefer buses or the metro?
+q: How could transport in your city be improved?
+v: rush hour | tig‘iz vaqt
+v: packed | tiqilinch
+v: get stuck in traffic | tirbandlikda qolib ketmoq
+v: reliable | ishonchli, o‘z vaqtida yuradigan
+v: fare | yo‘lkira
+v: get off | (transportdan) tushmoq
+s: It's the quickest way to … | It's the quickest way to get to the centre.
+s: During rush hour, … | During rush hour, the buses are packed.
+s: What we really need is … | What we really need is more buses in the evening.
+m: I mostly take the metro because it's the quickest way to get to the centre. It gets packed during rush hour, but at least you never get stuck in traffic. I normally listen to a podcast on the way.
+i: Har kungi yo‘lingni uch bosqichda tasvirla.
+i: Bitta muammo va bitta yechim ayt.
+## childhood | Childhood
+uz: Bolalik
+q: Where did you grow up?
+q: What games did you play as a child?
+q: Were you a quiet or a noisy child?
+q: Are you still in touch with your childhood friends?
+q: What do you miss most about being a child?
+v: grow up | ulg‘aymoq
+v: carefree | beg‘am
+v: get into trouble | baloga qolmoq
+v: hide and seek | bekinmachoq
+v: fond memories | iliq xotiralar
+v: neighbourhood | mahalla
+s: I grew up in … | I grew up in a small town near Fergana.
+s: When I was little, I would … | When I was little, I would play outside until dark.
+s: What I miss most is … | What I miss most is the long summer holidays.
+m: I grew up in a small town where everybody knew each other. When I was little, I'd play hide and seek with the neighbours until it got dark. What I miss most is not having to look at the clock.
+i: Bitta o‘yin va u o‘ynalgan joyni tasvirla.
+i: Bolalikdagi va hozirgi o‘zingni solishtir.
+## photos | Taking photos
+uz: Suratga olish
+q: Do you like taking photos?
+q: What do you usually take photos of?
+q: Do you like being in photos?
+q: Do you ever print your photos?
+q: Is there a photo that is special to you?
+v: capture the moment | lahzani muhrlamoq
+v: camera-shy | suratga tushishdan uyaladigan
+v: pose | suratga tushish uchun turmoq
+v: scroll through | (telefonda) varaqlamoq
+v: blurry | xira
+v: bring back memories | xotiralarni jonlantirmoq
+s: Most of my photos are of … | Most of my photos are of my little brother.
+s: I'm not keen on …ing | I'm not keen on being in photos.
+s: Every time I look at it, I … | Every time I look at it, I smile.
+m: I love it, although most of my photos are of my cat. I'm pretty camera-shy myself. There's one blurry picture of my whole family laughing at a picnic, and every time I look at it, I smile.
+i: Telefoningdagi oxirgi suratni tasvirla.
+i: Qog‘oz surat va telefondagi suratni solishtir.
+## social-media | Social media
+uz: Ijtimoiy tarmoqlar
+q: Which social media apps do you use most?
+q: How much time do you spend on social media?
+q: Do you often post things yourself?
+q: Have you ever taken a break from social media?
+q: What kind of content do you enjoy most?
+v: scroll | lentani varaqlamoq
+v: keep in touch | aloqada bo‘lib turmoq
+v: waste of time | vaqtni behuda sarflash
+v: follow | kuzatib bormoq
+v: post | joylamoq
+v: addictive | o‘ziga bog‘lab qo‘yadigan
+s: I spend far too much time …ing | I spend far too much time scrolling.
+s: I mainly use it to … | I mainly use it to keep in touch with friends.
+s: I tried to …, but I ended up …ing | I tried to delete it, but I ended up installing it again.
+m: Telegram, without a doubt. I mainly use it to keep in touch with friends and follow a few news channels. I hardly ever post anything, but I must admit I spend far too much time scrolling.
+i: Foyda va zararni bittadan ayt.
+i: Tarmoqsiz o‘tgan bir kuningni eslab ko‘r.
+## celebrations | Birthdays and celebrations
+uz: Bayramlar va tug‘ilgan kun
+q: How do you usually celebrate your birthday?
+q: What is the most important holiday in your country?
+q: Do you like big parties?
+q: What kind of presents do you like to get?
+q: How did you celebrate the last holiday?
+v: get together | yig‘ilmoq
+v: tradition | an’ana
+v: host | mehmon kutmoq
+v: festive | bayramona
+v: treat myself | o‘zimni siylamoq
+v: make a fuss | katta shov-shuv qilmoq
+s: We always … on that day | We always cook sumalak on that day.
+s: I'm happy as long as … | I'm happy as long as there's cake.
+s: It's a chance to … | It's a chance to see all my cousins.
+m: I don't make a big fuss about it. We usually get together at home, my mum cooks plov, and that's it. Navruz is much bigger for us, because it's a chance to see all the relatives at once.
+i: Navruzni chet ellik do‘stingga tushuntir.
+i: Eng esda qolgan sovg‘angni ayt.
+## languages | Learning languages
+uz: Til o‘rganish
+q: How many languages do you speak?
+q: Why are you learning English?
+q: What do you find hardest about learning a language?
+q: How do you practise speaking?
+q: Which other language would you like to learn?
+v: fluent | ravon gapiradigan
+v: mother tongue | ona tili
+v: pick up | (tilni) eshitib o‘rganib olmoq
+v: accent | talaffuz, aksent
+v: rusty | (bilimi) esdan chiqqan
+v: get by | bir amallab gaplasha olmoq
+s: The hardest part is …ing | The hardest part is understanding fast speech.
+s: I picked it up by …ing | I picked it up by watching films.
+s: If I had more time, I'd … | If I had more time, I'd learn Korean.
+m: Three, more or less. Uzbek is my mother tongue, I picked up Russian from my neighbours, and I'm learning English for university. The hardest part is speaking without translating in my head.
+i: O‘zingga yordam bergan bitta usulni ayt.
+i: Tilni bilmay qiynalgan holatingni eslab ko‘r.
+## parks-nature | Parks and nature
+uz: Bog‘lar va tabiat
+q: Is there a park near your home?
+q: How often do you spend time in nature?
+q: What do you like to do in a park?
+q: Did you spend much time outdoors as a child?
+q: Do you prefer the mountains or the seaside?
+v: fresh air | toza havo
+v: stroll | sayr qilmoq
+v: shade | soya
+v: scenery | manzara
+v: get away from it all | hamma narsadan uzoqlashmoq
+v: within walking distance | piyoda borsa bo‘ladigan
+s: There's a … within walking distance of … | There's a park within walking distance of my flat.
+s: Whenever I …, I … | Whenever I feel stressed, I go for a stroll.
+s: Given the choice, I'd … | Given the choice, I'd go to the mountains.
+m: Yes, there's a small one within walking distance of my flat. Whenever I feel stressed, I go for a stroll there. It's nothing special, but there's plenty of shade, which you really need in July.
+i: Bog‘da eshitiladigan va ko‘rinadigan narsalarni ayt.
+i: Tog‘ va dengizni solishtir.
