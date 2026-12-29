@@ -20,4 +20,7 @@ OPENAI_BASE_URL = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1")
 # Optional TURN relay, needed by partners behind strict mobile networks.
 TURN_URL, TURN_USER, TURN_PASS = (os.environ.get(k, "") for k in ("TURN_URL", "TURN_USER", "TURN_PASS"))
 AI_DAILY_LIMIT = int(os.environ.get("AI_DAILY_LIMIT", "150"))  # requests per learner per day
+TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")  # from @BotFather; empty keeps the bot off
+TELEGRAM_API = os.environ.get("TELEGRAM_API", "https://api.telegram.org").rstrip("/")
+SITE_URL = os.environ.get("SITE_URL", "https://speakinglab.uz").rstrip("/")  # used in links the bot sends
 COOKIE_SECURE = os.environ.get("COOKIE_SECURE", "0") == "1"    # set to 1 behind HTTPS

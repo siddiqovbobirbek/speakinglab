@@ -47,6 +47,18 @@ O‘quvchi parolini unutsa, mentor o‘sha sahifada vaqtinchalik parol beradi. M
 Admin mentorning hamma ishini qila oladi va “Boshqaruv” sahifasida hisoblarni bloklaydi, o‘chiradi, mentor tayinlaydi, video havolalarini kiritadi.
 Adminlarning o‘zini saytdan o‘zgartirib bo‘lmaydi. Saytda kiritilgan video havolasi `content/videos.txt` dagidan ustun turadi.
 
+## Sinf va liga
+
+Har kim sinf ochib, havolasini yuborishi mumkin. Sinf egasi a’zolarning XP, ketma-ket kunlari, gapirgan vaqti va oxirgi kirgan kunini ko‘radi; ovoz va emailni ko‘rmaydi. Mentor huquqi bunga bog‘liq emas.
+Liga har dushanba yangilanadi. Bir kunda ko‘pi bilan 200 XP hisoblanadi.
+
+## Telegram bot
+
+1. Telegram’da @BotFather ga `/newbot` yozing va token oling.
+2. `.env` ga `TELEGRAM_TOKEN=...` qatorini qo‘shing va saytni qayta ishga tushiring.
+
+Bot har kuni 18:00 dan keyin (Toshkent vaqti) kunlik savolni yuboradi. Shu kuni saytda javob berganlarga yubormaydi.
+
 ## Serverga qo‘yish
 
 Frontend va backend bitta jarayonda ishlaydi, alohida frontend hosting shart emas.

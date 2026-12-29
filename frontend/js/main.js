@@ -9,18 +9,19 @@ import { vocab } from './views/vocab.js';
 import { talk, partner } from './views/partner.js';
 import { mind } from './views/mind.js';
 import { admin } from './views/admin.js';
+import { classes, join } from './views/classes.js';
 import { daily, trial, guest } from './views/daily.js';
 
 export const NAV = [
   [null, [['home', 'Bosh sahifa', 'home'], ['daily', 'Kunlik savol', 'star']]],
   ['20% o‘rganish', [['videos', 'Video darslar', 'video']]],
   ['80% mashq', [['topics', 'Mavzular', 'grid'], ['talk', 'AI bilan suhbat', 'chat'], ['structures', 'Structures va Chunks', 'copy'], ['grammar', 'Grammar', 'lines'], ['shadowing', 'Shadowing', 'wave'], ['vocab', 'Vocabulary', 'book']]],
-  ['Holat va natija', [['mind', 'Ishonch', 'heart'], ['growth', 'O‘sishim va mentor', 'chart']]],
+  ['Holat va natija', [['classes', 'Sinf va liga', 'users'], ['mind', 'Ishonch', 'heart'], ['growth', 'O‘sishim va mentor', 'chart']]],
 ];
 const ADMIN = ['Sayt', [['admin', 'Boshqaruv', 'shield']]];
-const VIEWS = { admin, daily, try: daily, home: home.home, growth: home.growth, account: home.account, videos, topics: topics.topics, start: topics.start, prepare: topics.prepare, general: general.general, public: general.publicTask,
+const VIEWS = { admin, classes, join, daily, try: daily, home: home.home, growth: home.growth, account: home.account, videos, topics: topics.topics, start: topics.start, prepare: topics.prepare, general: general.general, public: general.publicTask,
   talk, partner, structures: drills.structures, grammar: drills.grammar, shadowing: drills.shadowing, vocab, mind };
-const SECTION = { start: 'topics', prepare: 'topics', general: 'topics', public: 'topics', partner: 'talk', try: 'daily' };
+const SECTION = { start: 'topics', prepare: 'topics', general: 'topics', public: 'topics', partner: 'talk', try: 'daily', join: 'classes' };
 // Addresses from the first version of the site, still used by tasks mentors have already assigned.
 const OLD = { 'exam/part1': 'topics/part1', 'exam/part2': 'topics/part2', 'exam/simulation': 'topics/mock', 'exam/multilevel': 'topics', progress: 'growth', support: 'growth' };
 
@@ -29,7 +30,7 @@ let turn = 0, streak = null, game = null;
 
 function auth(mode = 'login') {
   const name = h('input', { autocomplete: 'name', maxlength: 60 }), email = h('input', { type: 'email', required: true, autocomplete: 'email' }), pw = h('input', { type: 'password', required: true, minlength: 8 });
-  const nameF = field('Isming', name), err = h('p', { class: 'note bad', hidden: true, role: 'alert' }), title = h('h3', {}), send = h('button', { class: 'btn go' }), swap = btn('', () => { mode = mode === 'login' ? 'register' : 'login'; paint(); }, 'white');
+  const nameF = field('Isming', name), err = h('p', { class: 'note bad', hidden: true, role: 'alert' }), title = h('h3', {}), invited = h('p', { class: 'note', hidden: true }), send = h('button', { class: 'btn go' }), swap = btn('', () => { mode = mode === 'login' ? 'register' : 'login'; paint(); }, 'white');
   const paint = () => {
     const reg = mode === 'register';
     nameF.hidden = !reg; name.required = reg; err.hidden = true;
@@ -40,6 +41,8 @@ function auth(mode = 'login') {
   };
   const forgot = h('p', { class: 'small muted' }, 'Parolingni unutdingmi? Mentoringdan vaqtinchalik parol so‘ra.');
   paint();
+  const code = location.hash.match(/^#\/join\/([\w-]{4,20})$/)?.[1];
+  if (code) api('/classes/code/' + code).then(c => { invited.textContent = `${c.teacher} seni “${c.name}” sinfiga taklif qildi. Avval hisob och yoki kir.`; invited.hidden = false; }).catch(() => {});
   app.replaceChildren(h('main', { class: 'auth' },
     h('section', { class: 'pitch' }, h('div', { class: 'logo' }, 'Fluent Mind'), h('div', {}, h('h1', {}, 'Ozroq o‘rgan, ko‘proq gapir'), h('p', {}, 'IELTS, Multilevel, kundalik suhbat va sahna nutqi uchun ovozli mashq.'), h('div', { class: 'row', style: 'margin-top:24px' }, link('Ro‘yxatdan o‘tmasdan sinab ko‘r', '#/try', 'go'))),
       h('div', { class: 'ratio' }, h('div', {}, h('i', {}), h('strong', {}, '20% o‘rganish')), h('div', {}, h('i', {}), h('strong', {}, '80% mashq')))),
@@ -55,7 +58,7 @@ function auth(mode = 'login') {
         route();
       } catch (x) { err.textContent = x.message; err.hidden = false; }
       send.disabled = false;
-    } }, title, nameF, field('Email', email), field('Parol (kamida 8 belgi)', pw), err, send, swap, forgot)));
+    } }, invited, title, nameF, field('Email', email), field('Parol (kamida 8 belgi)', pw), err, send, swap, forgot)));
 }
 
 // Time on learning pages and practice pages feeds the 20/80 split on "O‘sishim". Hidden tabs do not count.
@@ -76,7 +79,7 @@ let refresh = () => {};
 export async function route() {
   const mine = ++turn;
   leave(); hush(); closeClock();
-  if (!state.user) return location.hash === '#/try' ? trial(app, mode => { leave(); auth(mode); }) : auth();
+  if (!state.user) return location.hash === '#/try' ? trial(app, mode => { leave(); auth(mode); }) : auth(location.hash.startsWith('#/join/') ? 'register' : 'login');
   let path = 'home';
   try { path = decodeURIComponent(location.hash.slice(2)) || path; } catch { /* a broken link opens the home page */ }
   const old = Object.keys(OLD).find(k => path === k || path.startsWith(k + '/'));

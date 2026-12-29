@@ -30,8 +30,8 @@ speechSynthesis.speak = u => setTimeout(() => u.onend?.(), 60);
 """
 PAGES = ["home", "daily", "videos", "videos/speaking-anxiety", "topics", "topics/part2", "topics/part3", "topics/mock", "start/part1/weekends", "start/part2/useful-object", "start/part3/useful-object", "start/multilevel/set-1", "start/mock/full",
          "prepare/part1/weekends", "prepare/part2/useful-object", "prepare/part3/useful-object", "general/friends-family", *[f"general/friends-family/{i}" for i in range(1, 9)], "public/hook", "talk", "talk/own", "partner", "partner/room/none",
-         "structures", "structures/public", "structures/due", "grammar", "grammar/general", "grammar/comparatives", "shadowing", "shadowing/British", "shadowing/silence", "vocab", "mind", "mind/confidence", "mind/box-breathing", "growth", "exam/part1/teachers"]
-SHOW = {"home", "daily", "videos", "topics", "start/part1/weekends", "prepare/part1/weekends", "general/friends-family", "talk", "structures", "grammar", "shadowing/silence", "vocab", "mind", "growth", "partner", "topics/mock"}
+         "structures", "structures/public", "structures/due", "grammar", "grammar/general", "grammar/comparatives", "shadowing", "shadowing/British", "shadowing/silence", "vocab", "mind", "mind/confidence", "mind/box-breathing", "growth", "classes", "exam/part1/teachers"]
+SHOW = {"home", "daily", "classes", "videos", "topics", "start/part1/weekends", "prepare/part1/weekends", "general/friends-family", "talk", "structures", "grammar", "shadowing/silence", "vocab", "mind", "growth", "partner", "topics/mock"}
 
 
 errors = []
@@ -138,6 +138,44 @@ async def guest_flow(browser, base):
     await expect(p.locator(".page")).to_contain_text("Natijang")
     await visit(p, "growth")
     await expect(p.locator(".badge.on")).to_have_count(1)
+
+
+async def class_flow(browser, base):
+    """A teacher opens a class; a new learner follows the invitation, signs up, joins, practises and shows up in the table."""
+    t = await person(browser, base, "Dilnoza")
+    await visit(t, "classes")
+    await t.get_by_label("Sinf nomi").fill("9-A sinf")
+    await t.click("form button:has-text('Sinf ochish')")
+    code = await t.locator(".code").inner_text()
+    c = await browser.new_context(base_url=base, permissions=["microphone"], viewport={"width": 390, "height": 844})
+    await c.add_init_script(MOCK)
+    p = await c.new_page()
+    p.set_default_timeout(12000)
+    p.on("pageerror", lambda e: errors.append(f"class: {e}"))
+    await p.goto(f"/#/join/{code}")
+    await expect(p.locator("form .note").first).to_contain_text("Dilnoza seni “9-A sinf” sinfiga taklif qildi")
+    for field, value in (("Isming", "Lola"), ("Email", "lola@example.com"), ("Parol", "password1")):
+        await p.get_by_label(field).fill(value)
+    await p.locator("form button.go").click()
+    await p.click("text=Sinfga qo‘shilish")
+    await expect(p.locator(".rank")).to_contain_text("Lola (sen)")
+    await visit(p, "daily")
+    await answer(p, "I would fly to the moon because it is quiet")
+    await expect(p.locator(".page")).to_contain_text("Natijang")
+    await t.reload()
+    await expect(t.locator(".rank")).to_contain_text("30 XP")
+    await expect(t.locator(".rank")).to_contain_text("Bugungi savolga javob berdi")
+    if SHOTS:
+        await t.screenshot(path=SHOTS / "class.png")
+        await visit(p, "classes")
+        await p.locator(".page a:has-text('Ochish')").click()
+        await p.wait_for_selector(".rank")
+        await p.screenshot(path=SHOTS / "class-phone.png")
+    await t.click("text=Sinflar ligasida ko‘rsatish")
+    await expect(t.locator("#toast")).to_contain_text("ligaga qo‘shildi")
+    await t.click("text=Chiqarish")
+    await t.click("text=Rostdanmi?")
+    await expect(t.locator(".page")).to_contain_text("Hali hech kim qo‘shilmagan")
 
 
 async def filter_flow(browser, base):
@@ -438,7 +476,7 @@ async def main():
             br = await pw.chromium.launch(channel="chrome", args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--autoplay-policy=no-user-gesture-required"])
             jobs = {"desktop": sweep(br, base, "Desktop", {"width": 1360, "height": 850}), "phone": sweep(br, base, "Phone", {"width": 390, "height": 844}),
                     "exam": exam_flow(br, base), "drills": drill_flow(br, base), "shadowing": shadow_flow(br, base), "talk": talk_flow(br, base), "mentor": mentor_flow(br, base), "admin": admin_flow(br, base),
-                    "call": call_flow(br, base), "ai": ai_flow(br, smart), "fallback": fallback_flow(br, base), "filter": filter_flow(br, base), "guest": guest_flow(br, base)}
+                    "call": call_flow(br, base), "ai": ai_flow(br, smart), "fallback": fallback_flow(br, base), "filter": filter_flow(br, base), "guest": guest_flow(br, base), "class": class_flow(br, base)}
             res = await asyncio.gather(*jobs.values(), return_exceptions=True)
             await br.close()
     finally:

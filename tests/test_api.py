@@ -1,3 +1,4 @@
+import asyncio
 import json
 import os
 import tempfile
@@ -5,13 +6,14 @@ import time
 
 os.environ["DATA_DIR"] = tempfile.mkdtemp()
 os.environ["OPENAI_API_KEY"] = ""
+os.environ["TELEGRAM_TOKEN"] = ""
 os.environ["COOKIE_SECURE"] = "0"  # the test client speaks plain HTTP, whatever .env says
 
 import pytest
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
-from backend import ai, config, content, db, main
+from backend import ai, config, content, db, main, telegram
 from backend.main import app, said_word
 
 db.init()
@@ -292,6 +294,111 @@ def test_streak_badge_keeps_the_best_run():
             con.execute("INSERT INTO events(user_id,kind,ref,data,ts) VALUES(?,'speaking','talk','{}',?)", (c.uid, now - ago * db.DAY))
     b = {x["id"]: x for x in c.get("/api/progress").json()["game"]["badges"]}
     assert b["streak3"]["have"] and (b["streak7"]["now"], b["streak7"]["have"]) == (3, False)
+
+
+def test_classes():
+    teacher, a, b, outsider = user(), user(), user(), user()
+    cid = teacher.post("/api/classes", json={"name": "9-A"}).json()["id"]
+    page = teacher.get(f"/api/classes/{cid}").json()
+    code = page["code"]
+    assert page["mine"] and page["board"] == [] and not page["public"]
+    assert TestClient(app).get(f"/api/classes/code/{code.lower()}").json()["name"] == "9-A"
+    assert TestClient(app).get("/api/classes/code/NOSUCH11").status_code == 404
+    assert a.post("/api/classes/join", json={"code": "NOSUCH11"}).status_code == 404
+    for c in (a, a, b):
+        assert c.post("/api/classes/join", json={"code": code}).json() == {"id": cid}
+    a.post("/api/events", json={"kind": "speaking", "ref": "part1:music", "data": {"seconds": 120}})
+    seen = a.get(f"/api/classes/{cid}").json()
+    assert [(r["id"], r["xp"]) for r in seen["board"]] == [(a.uid, 20), (b.uid, 0)]
+    assert set(seen["board"][0]) == {"id", "name", "xp", "me"} and "code" not in seen  # classmates see names and XP only
+    full = teacher.get(f"/api/classes/{cid}").json()["board"][0]
+    assert (full["minutes"], full["streak"], full["daily"]) == (2, 1, False) and "email" not in full
+    # strangers and ordinary members cannot manage the class
+    assert outsider.get(f"/api/classes/{cid}").status_code == 404
+    for who in (outsider, a):
+        for path, body in (("", {"name": "Hacked"}), ("/remove", {"user": b.uid}), ("/delete", {})):
+            assert who.post(f"/api/classes/{cid}{path}", json=body).status_code == 404
+    assert teacher.get(f"/api/mentor/recordings/{a.uid}/first").status_code == 403  # owning a class does not make a mentor
+    assert a.post(f"/api/classes/{cid}/remove", json={"user": a.uid}).status_code == 200 and a.get("/api/classes").json() == []
+    assert teacher.post(f"/api/classes/{cid}/remove", json={"user": b.uid}).status_code == 200
+    assert user("admin").post(f"/api/classes/{cid}/delete", json={}).status_code == 200 and teacher.get("/api/classes").json() == []
+
+
+def test_league():
+    teacher, team = user(), [user() for _ in range(3)]
+    cid = teacher.post("/api/classes", json={"name": "Liga"}).json()["id"]
+    code = teacher.get(f"/api/classes/{cid}").json()["code"]
+    listed = lambda: [r for r in teacher.get("/api/league").json() if r["id"] == cid]
+    teacher.post(f"/api/classes/{cid}", json={"public": True})
+    for i, c in enumerate(team):
+        assert listed() == []  # too small
+        c.post("/api/classes/join", json={"code": code})
+    for i in range(15):
+        team[0].post("/api/events", json={"kind": "speaking", "ref": f"part1:x{i}"})
+    row = listed()[0]
+    assert row["xp"] == round(main.DAY_CAP / 3) and row["me"] and set(row) == {"id", "name", "size", "xp", "place", "me"}
+    with db.connect() as con:  # last week does not count
+        con.execute("UPDATE events SET ts=ts-7*86400 WHERE user_id=?", (team[0].uid,))
+    assert listed()[0]["xp"] == 0
+    teacher.post(f"/api/classes/{cid}", json={"public": False})
+    assert listed() == []
+
+
+def test_telegram_bot(monkeypatch):
+    c, sent, blocked = user(), [], set()
+    assert c.get("/api/telegram").json() == {"on": False, "linked": False} and c.post("/api/telegram/link", json={}).status_code == 503
+
+    async def call(method, **p):
+        if p.get("chat_id") in blocked:
+            raise telegram.Refused(403)
+        sent.append((p["chat_id"], p["text"]))
+    monkeypatch.setattr(telegram, "call", call)
+    monkeypatch.setitem(telegram.state, "name", "test_bot")
+    say = lambda chat, t, kind="private": asyncio.run(telegram.handle({"message": {"chat": {"id": chat, "type": kind}, "text": t}}, main.daily_item, main.day_of))
+    code = c.post("/api/telegram/link", json={}).json()["url"].split("start=")[1]
+    say(1, f"/start {code}"), say(2, f"/start {code}"), say(3, "/start", "group")  # a code works once; groups are ignored
+    with db.connect() as con:
+        assert [tuple(r) for r in con.execute("SELECT chat,user_id FROM telegram ORDER BY chat")] == [(1, c.uid), (2, None)]
+    assert c.get("/api/telegram").json() == {"on": True, "linked": True}
+    evening = (main.day_of(time.time()) + 1) * db.DAY + 14 * 3600  # 19:00 in Tashkent tomorrow
+    run = lambda now: asyncio.run(telegram.remind(main.daily_item, main.day_of, now))
+    assert run(evening - 10 * 3600) == 0 and run(evening) == 2 and run(evening) == 0  # evenings only, once a day
+    with db.connect() as con:
+        con.execute("INSERT INTO events(user_id,kind,ref,data,ts) VALUES(?,'daily','x','{}',?)", (c.uid, evening + db.DAY - 3600))
+    blocked.add(2)
+    assert run(evening + db.DAY) == 0  # one has answered already, the other blocked the bot
+    with db.connect() as con:
+        assert [r["chat"] for r in con.execute("SELECT chat FROM telegram")] == [1]
+    say(1, "/stop")
+    assert c.get("/api/telegram").json()["linked"] is False
+
+
+def test_telegram_loop_starts_and_survives_errors(monkeypatch):
+    monkeypatch.setattr(config, "TELEGRAM_TOKEN", "t")
+    seen, real = [], asyncio.sleep
+
+    async def call(method, **p):
+        seen.append(method)
+        if method == "getMe":
+            return {"username": "loop_bot"}
+        if method == "getUpdates":
+            if seen.count("getUpdates") == 1:
+                raise RuntimeError("network")
+            if p["offset"] == 0:
+                return [{"update_id": 7, "message": {"chat": {"id": 9, "type": "private"}, "text": "/savol"}}]
+            assert p["offset"] == 8
+            await real(30)
+    monkeypatch.setattr(telegram, "call", call)
+    monkeypatch.setattr(telegram.asyncio, "sleep", lambda s: real(0))
+    monkeypatch.setattr(telegram, "reminders", lambda *a: real(30))
+
+    async def go():
+        t = asyncio.create_task(telegram.run(main.daily_item, main.day_of))
+        for _ in range(50):
+            await real(0.01)
+        assert telegram.state["name"] == "loop_bot" and "sendMessage" in seen
+        t.cancel()
+    asyncio.run(go())
 
 
 def test_every_track_has_lessons():

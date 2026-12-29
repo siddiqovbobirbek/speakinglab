@@ -35,6 +35,15 @@ CREATE TABLE IF NOT EXISTS recordings(
 CREATE TABLE IF NOT EXISTS reports(id INTEGER PRIMARY KEY, reporter INTEGER NOT NULL, reported INTEGER NOT NULL, invite TEXT NOT NULL, reason TEXT NOT NULL, ts REAL NOT NULL);
 -- What the admin typed in for a lesson; content/videos.txt stays the default.
 CREATE TABLE IF NOT EXISTS videos(id TEXT PRIMARY KEY, url TEXT NOT NULL, professor TEXT NOT NULL, length TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS classes(
+  id INTEGER PRIMARY KEY, name TEXT NOT NULL, code TEXT UNIQUE NOT NULL, owner INTEGER NOT NULL REFERENCES users ON DELETE CASCADE,
+  public INTEGER NOT NULL DEFAULT 0, created REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS members(
+  class_id INTEGER NOT NULL REFERENCES classes ON DELETE CASCADE, user_id INTEGER NOT NULL REFERENCES users ON DELETE CASCADE,
+  joined REAL NOT NULL, PRIMARY KEY(class_id, user_id));
+CREATE INDEX IF NOT EXISTS members_user ON members(user_id);
+-- Chats that get the daily question; user_id is empty for people who started the bot without an account.
+CREATE TABLE IF NOT EXISTS telegram(chat INTEGER PRIMARY KEY, user_id INTEGER REFERENCES users ON DELETE CASCADE, sent_day INTEGER NOT NULL DEFAULT 0);
 """
 
 DAY = 86400

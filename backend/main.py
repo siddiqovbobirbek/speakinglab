@@ -17,7 +17,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, StringConstraints
 
-from . import ai, config, content, db
+from . import ai, config, content, db, telegram
 
 log = logging.getLogger("speakinglab")
 SESSION_DAYS = 30
@@ -27,7 +27,9 @@ ONLINE_SECONDS = 90
 @asynccontextmanager
 async def lifespan(_):
     db.init()
+    bot = asyncio.create_task(telegram.run(daily_item, day_of))
     yield
+    bot.cancel()
 
 
 app = FastAPI(title="Fluent Mind", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
@@ -168,6 +170,27 @@ def me(u=Depends(current)):
     return {**public(u), "ai": ai.enabled()}
 
 
+@app.get("/api/telegram")
+def telegram_state(u=Depends(current)):
+    with db.connect() as con:
+        linked = con.execute("SELECT 1 FROM telegram WHERE user_id=?", (u["id"],)).fetchone()
+    return {"on": bool(telegram.state["name"]), "linked": bool(linked)}
+
+
+@app.post("/api/telegram/link")
+def telegram_link(u=Depends(current)):
+    if not telegram.state["name"]:
+        raise HTTPException(503, "Telegram bot hozir ishlamayapti.")
+    return {"url": telegram.link_for(u["id"])}
+
+
+@app.post("/api/telegram/unlink")
+def telegram_unlink(u=Depends(current)):
+    with db.connect() as con:
+        con.execute("DELETE FROM telegram WHERE user_id=?", (u["id"],))
+    return {"ok": True}
+
+
 # ---------- content and progress ----------
 @app.get("/api/content/{name}")
 def get_content(name: str, u=Depends(current)):
@@ -269,6 +292,153 @@ def game_of(con, uid):
     return {"xp": xp, "level": level, "title": LEVELS[min(level, len(LEVELS)) - 1], "from": 50 * level * (level - 1), "next": 50 * level * (level + 1),
             "daily_done": any(r["day"] == day_of(time.time()) for r in kinds("daily")),
             "badges": [{"id": i, "title": t, "how": how, "now": min(n, goal), "goal": goal, "have": n >= goal} for i, t, how, n, goal in badges]}
+
+
+# ---------- classes and the weekly league ----------
+DAY_CAP = 200  # XP one day can add to the league, so a single long evening does not decide the week
+CLASS_SIZE, CLASSES_EACH, LEAGUE_MIN = 60, 10, 3
+
+
+def week_xp(con, ids):
+    """XP since Monday for each learner."""
+    today, total = day_of(time.time()), {i: 0 for i in ids}
+    monday, days = today - (today + 3) % 7, defaultdict(int)
+    for r in con.execute(f"""SELECT DISTINCT user_id, kind, CASE kind WHEN 'daily' THEN '' ELSE ref END AS ref, CAST((ts + {5 * 3600}) / {db.DAY} AS INTEGER) AS day
+                             FROM events WHERE user_id IN ({",".join("?" * len(ids))}) AND ts>=?""", (*ids, monday * db.DAY - 5 * 3600)):
+        days[r["user_id"], r["day"]] += XP.get(r["kind"], 0)
+    for (uid, _), xp in days.items():
+        total[uid] += min(xp, DAY_CAP)
+    return total
+
+
+def class_members(con, cid):
+    return con.execute("SELECT u.id, u.name, u.last_seen FROM members m JOIN users u ON u.id=m.user_id WHERE m.class_id=? AND u.blocked=0", (cid,)).fetchall()
+
+
+def my_class(con, cid, u, owner=False):
+    c = con.execute("SELECT * FROM classes WHERE id=?", (cid,)).fetchone()
+    allowed = c and (c["owner"] == u["id"] or not owner and con.execute("SELECT 1 FROM members WHERE class_id=? AND user_id=?", (cid, u["id"])).fetchone())
+    if not allowed:
+        raise HTTPException(404, "Sinf topilmadi.")
+    return c
+
+
+class ClassName(BaseModel):
+    name: text(40, 2)
+
+
+class ClassChange(BaseModel):
+    name: text(40, 2) | None = None
+    public: bool | None = None
+
+
+class JoinCode(BaseModel):
+    code: text(20)
+
+
+class Member(BaseModel):
+    user: int
+
+
+@app.get("/api/classes")
+def classes(u=Depends(current)):
+    with db.connect() as con:
+        rows = con.execute("""SELECT c.id, c.name, c.owner, (SELECT COUNT(*) FROM members m JOIN users x ON x.id=m.user_id AND x.blocked=0 WHERE m.class_id=c.id) AS size FROM classes c
+                              WHERE c.owner=?1 OR c.id IN (SELECT class_id FROM members WHERE user_id=?1) ORDER BY c.created DESC""", (u["id"],)).fetchall()
+    return [{"id": r["id"], "name": r["name"], "mine": r["owner"] == u["id"], "size": r["size"]} for r in rows]
+
+
+@app.post("/api/classes")
+def class_create(b: ClassName, u=Depends(current)):
+    with db.connect() as con:
+        if con.execute("SELECT COUNT(*) FROM classes WHERE owner=?", (u["id"],)).fetchone()[0] >= CLASSES_EACH:
+            raise HTTPException(409, f"Bitta hisobda {CLASSES_EACH} tagacha sinf ochish mumkin.")
+        code = "".join(secrets.choice("ABCDEFGHJKMNPQRSTUVWXYZ23456789") for _ in range(8))  # no look-alikes: it is read out in class
+        cur = con.execute("INSERT INTO classes(name,code,owner,created) VALUES(?,?,?,?)", (b.name, code, u["id"], time.time()))
+        return {"id": cur.lastrowid}
+
+
+def by_code(con, code):
+    c = con.execute("SELECT * FROM classes WHERE code=?", (code.strip().upper(),)).fetchone()
+    if not c:
+        raise HTTPException(404, "Bunday kodli sinf topilmadi. Kodni tekshir.")
+    return c
+
+
+@app.get("/api/classes/code/{code}")
+def class_preview(code: str, request: Request):
+    """What an invitation shows before signing up: the class and teacher names, nothing about its learners."""
+    throttle(f"class:{request.client.host}", 60)
+    with db.connect() as con:
+        c = by_code(con, code)
+        return {"id": c["id"], "name": c["name"], "teacher": con.execute("SELECT name FROM users WHERE id=?", (c["owner"],)).fetchone()["name"]}
+
+
+@app.post("/api/classes/join")
+def class_join(b: JoinCode, u=Depends(current)):
+    throttle(f"join:{u['id']}", 20)
+    with db.connect() as con:
+        c = by_code(con, b.code)
+        if len(class_members(con, c["id"])) >= CLASS_SIZE:
+            raise HTTPException(409, "Bu sinf to‘lgan.")
+        con.execute("INSERT OR IGNORE INTO members VALUES(?,?,?)", (c["id"], u["id"], time.time()))
+        return {"id": c["id"]}
+
+
+@app.get("/api/classes/{cid}")
+def class_page(cid: int, u=Depends(current)):
+    with db.connect() as con:
+        c = my_class(con, cid, u)
+        people, mine = class_members(con, cid), c["owner"] == u["id"]
+        xp, board = week_xp(con, [p["id"] for p in people]), []
+        for p in people:
+            row = {"id": p["id"], "name": p["name"], "xp": xp[p["id"]], "me": p["id"] == u["id"]}
+            if mine:  # only the teacher sees how regularly each learner practises
+                full = progress_of(con, p["id"])
+                row |= {"streak": full["streak"], "daily": full["game"]["daily_done"], "minutes": full["speaking_seconds"] // 60, "seen": p["last_seen"]}
+            board.append(row)
+        board.sort(key=lambda r: (-r["xp"], r["name"].lower()))
+        return {"id": cid, "name": c["name"], "mine": mine, "joined": any(r["me"] for r in board), "board": board, **({"code": c["code"], "public": bool(c["public"])} if mine else {})}
+
+
+@app.post("/api/classes/{cid}")
+def class_change(cid: int, b: ClassChange, u=Depends(current)):
+    with db.connect() as con:
+        c = my_class(con, cid, u, owner=True)
+        con.execute("UPDATE classes SET name=?, public=? WHERE id=?", (b.name or c["name"], int(c["public"] if b.public is None else b.public), cid))
+    return {"ok": True}
+
+
+@app.post("/api/classes/{cid}/remove")
+def class_remove(cid: int, b: Member, u=Depends(current)):
+    """A learner leaves, or the teacher removes somebody."""
+    with db.connect() as con:
+        my_class(con, cid, u, owner=b.user != u["id"])
+        con.execute("DELETE FROM members WHERE class_id=? AND user_id=?", (cid, b.user))
+    return {"ok": True}
+
+
+@app.post("/api/classes/{cid}/delete")
+def class_delete(cid: int, u=Depends(current)):
+    with db.connect() as con:
+        if u["role"] != "admin":  # the admin may take down any class, for example for its name
+            my_class(con, cid, u, owner=True)
+        con.execute("DELETE FROM classes WHERE id=?", (cid,))
+    return {"ok": True}
+
+
+@app.get("/api/league")
+def league(u=Depends(current)):
+    """Classes whose teachers agreed to be listed, by average XP this week. No learner is named."""
+    with db.connect() as con:
+        rows = []
+        for c in con.execute("SELECT c.id, c.name FROM classes c JOIN users o ON o.id=c.owner AND o.blocked=0 WHERE c.public=1").fetchall():
+            ids = [p["id"] for p in class_members(con, c["id"])]
+            if len(ids) >= LEAGUE_MIN:
+                rows.append({"id": c["id"], "name": c["name"], "size": len(ids), "xp": round(sum(week_xp(con, ids).values()) / len(ids))})
+        mine = {r[0] for r in con.execute("SELECT class_id FROM members WHERE user_id=?1 UNION SELECT id FROM classes WHERE owner=?1", (u["id"],))}
+    rows.sort(key=lambda r: (-r["xp"], r["name"].lower()))
+    return [{**r, "place": i + 1, "me": r["id"] in mine} for i, r in enumerate(rows) if i < 20 or r["id"] in mine]
 
 
 def band_of(data):

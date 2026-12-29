@@ -23,10 +23,19 @@ function ask(d, done) {
     h('div', { class: 'words' }, d.w.map(([a, b]) => h('div', { class: 'word' }, h('strong', {}, a), h('span', { class: 'small muted' }, b)))), h('p', { class: 'note' }, 'Shunday boshla: ', h('strong', {}, d.s[0][0])), box), out];
 }
 
+function telegramCard(linked) {
+  const box = card(h('h2', {}, 'Telegram eslatmasi'));
+  const draw = on => box.replaceChildren(h('h2', {}, 'Telegram eslatmasi'), muted(on ? 'Ulangan. Bugungi savolga javob bermagan kuning kechqurun eslataman.' : 'Kechqurun bugungi savolni Telegram’da yuboramiz.'), h('div', {}, on
+    ? btn('O‘chirish', async () => { try { await api('/telegram/unlink', {}); draw(false); } catch (e) { toast(e.message); } })
+    : btn('Telegram’ga ulash', async () => { const w = open('', '_blank'); try { const { url } = await api('/telegram/link', {}); w ? w.location = url : location.href = url; } catch (e) { w?.close(); toast(e.message); } }, 'ink')));
+  draw(linked);
+  return box;
+}
+
 export async function daily() {
-  const d = await api('/daily');
+  const [d, tg] = await Promise.all([api('/daily'), api('/telegram')]);
   return [head('Kunlik savol', d.answered > 2 ? `Bugun ${d.answered} kishi javob berdi. Navbat senga.` : 'Har kuni bitta savol, bir daqiqa gapirish.', btn('Do‘stga yuborish', () => share(d.title), 'white')),
-    ...ask(d, r => { track('daily', d.id, r.metrics); saveVoice([r]); return h('div', { class: 'row' }, link('Bosh sahifa', '#/home', 'go'), link('Yana mashq qilish', '#/topics', 'white')); })];
+    ...ask(d, r => { track('daily', d.id, r.metrics); saveVoice([r]); return h('div', { class: 'row' }, link('Bosh sahifa', '#/home', 'go'), link('Yana mashq qilish', '#/topics', 'white')); }), tg.on && telegramCard(tg.linked)];
 }
 
 export async function trial(host, join) {
