@@ -59,7 +59,7 @@ Ro‘yxatdan o‘tishda yosh so‘raladi. Uni foydalanuvchining o‘zi yozadi, s
 | AI, Telegram, mentor bilan yozishma | yo‘q | bor | bor |
 
 Yoshi ko‘rsatilmagan eski hisobda “Tirik sherik” yosh belgilanmaguncha yopiq. Bola hisobining parolini faqat admin tiklaydi.
-O‘yinlar kontenti: `content/kids.txt`. Yangi emoji qo‘shsangiz, `python tools/emoji.py` uning rasmini `frontend/img/e/` ga yuklaydi (Microsoft Fluent Emoji, MIT). Ota-onalar sahifasi: `/#/parents`. Unda yozilgan va’dalar koddagi cheklovlarga mos turishi kerak: birini o‘zgartirsangiz, ikkinchisini ham o‘zgartiring.
+O‘yinlar kontenti: `content/kids.txt`. Yangi emoji qo‘shsangiz, `python tools/emoji.py` uning rasmini `frontend/img/e/` ga yuklaydi (Microsoft Fluent Emoji, MIT). Bolalar bo‘limidagi so‘zlar esa erkin litsenziyali haqiqiy fotosuratlar; manbalari `frontend/img/p/SOURCES.txt` da. Ota-onalar sahifasi: `/#/parents`. Unda yozilgan va’dalar koddagi cheklovlarga mos turishi kerak: birini o‘zgartirsangiz, ikkinchisini ham o‘zgartiring.
 
 ## Rollar, tez aytish, imtihon rejasi
 

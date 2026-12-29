@@ -5,10 +5,14 @@ import { Recorder, speak, hush } from '../speech.js';
 
 const GAMES = [['find', '👂', 'Eshit va top'], ['say', '🎤', 'Eshit va ayt'], ['story', '📖', 'Ertak']];
 const CHEERS = ['Zo‘r!', 'Barakalla!', 'Ajoyib!', 'Qoyil!', 'Ofarin!'];
+// What a word or a story line shows is a photograph (img/p, sources listed there); feelings, gestures, buttons and prizes stay drawn,
+// and so do the people: a stranger's face should not be called somebody's mother.
+const DRAWN = '😿 👋 🏃 💛 🙏 😋 👀 💜 🎵 ❤️ 😮 😂 😴 👏 🕺 🎶 🙈 😊 🦷 👩‍🏫 👩 👨 👧 👦 👵 👴 👶 🧔'.split(' ');
+const photo = (e, cls) => DRAWN.includes(e) ? pic(e, cls) : pic(e, cls + ' photo', 'p');
 const cheer = () => CHEERS[Math.floor(Math.random() * CHEERS.length)];
 const tag = (e, label) => [pic(e, 'in'), label];
 const HEAR = '🔊', SPEAK = '🎤';
-const fox = (...text) => h('div', { class: 'fox' }, pic('🦊'), h('p', { role: 'status' }, text));
+const fox = (...text) => h('div', { class: 'fox' }, photo('🦊', ''), h('p', { role: 'status' }, text));
 const dots = (n, at) => h('div', { class: 'kdots', role: 'img', 'aria-label': `${at} / ${n}` }, Array.from({ length: n }, (_, i) => h('i', { class: i < at ? 'on' : '' })));
 const wait = ms => new Promise(r => { const t = setTimeout(r, ms); onLeave(() => clearTimeout(t)); });
 
@@ -20,11 +24,11 @@ export async function kids([id, game]) {
     h('div', { class: 'cols steps games' }, GAMES.map(([g, e, t]) => h('a', { class: 'card kid', href: `#/kids/${w.id}/${g}` }, pic(e), h('strong', {}, t), h('span', { role: 'img', 'aria-label': done[`${w.id}:${g}`] ? 'O‘ynalgan' : 'Hali o‘ynalmagan' }, pic('⭐', 'kstar' + (done[`${w.id}:${g}`] ? ' on' : ''))))))];
   const full = worlds.filter(x => stars(x) === 3).length;
   return [head(`Salom, ${state.user.name.split(' ')[0]}!`), fox(full ? `Sen ${full} ta dunyoni to‘liq ochding! Bugun qayerga boramiz?` : 'Men Tilla tulkiman. Dunyoni tanla, birga o‘ynaymiz!'),
-    h('div', { class: 'cols steps worlds' }, worlds.map(x => h('a', { class: 'card kid' + (stars(x) === 3 ? ' full' : ''), href: '#/kids/' + x.id }, pic(x.meta[0]), h('strong', {}, x.uz[0][0]), h('span', { class: 'small muted' }, x.title),
+    h('div', { class: 'cols steps worlds' }, worlds.map(x => h('a', { class: 'card kid' + (stars(x) === 3 ? ' full' : ''), href: '#/kids/' + x.id }, photo(x.meta[0], ''), h('strong', {}, x.uz[0][0]), h('span', { class: 'small muted' }, x.title),
       h('span', { class: 'row', role: 'img', 'aria-label': `${stars(x)} / 3 yulduz` }, GAMES.map((_, i) => pic('⭐', 'kstar' + (i < stars(x) ? ' on' : ''))))))),
     h('p', { class: 'small muted' }, 'Ota-onalarga: bu bo‘limda bolaning ovozi yozib saqlanmaydi va hech qayerga yuborilmaydi. ', h('a', { href: '#/parents' }, 'Batafsil'))];
 }
-const top = (w, back) => h('header', { class: 'row between' }, h('div', { class: 'row' }, pic(w.meta[0], 'mid'), h('h1', {}, w.uz[0][0])), link('Ortga', back, 'white'));
+const top = (w, back) => h('header', { class: 'row between' }, h('div', { class: 'row' }, photo(w.meta[0], 'mid'), h('h1', {}, w.uz[0][0])), link('Ortga', back, 'white'));
 
 function play(w, game) {
   const stage = h('section', { class: 'card big kstage' }), items = game === 'story' ? w.line : shuffle(w.w);
@@ -53,7 +57,7 @@ function play(w, game) {
       await Promise.all([speak(item[0]), wait(1200)]);
       if (!gone) run(i + 1);
     };
-    show(i, btn(tag(HEAR, 'Eshitish'), () => speak(item[0]), 'go'), msg, h('div', { class: 'four' }, four.map(x => h('button', { type: 'button', class: 'choice', 'aria-label': x[2], onclick: pick(x) }, pic(x[1])))));
+    show(i, btn(tag(HEAR, 'Eshitish'), () => speak(item[0]), 'go'), msg, h('div', { class: 'four' + (w.id === 'colours' ? ' plain' : '') }, four.map(x => h('button', { type: 'button', class: 'choice', 'aria-label': x[2], onclick: pick(x) }, photo(x[1], '')))));
     speak(item[0]);
   }
 
@@ -99,7 +103,7 @@ function play(w, game) {
       passed();
     }
     onLeave(() => { clearTimeout(limit); rec?.cancel(); });
-    show(i, pic(emoji, 'huge'), h('p', { class: 'kword' }, en), h('p', { class: 'muted' }, uz), msg, acts);
+    show(i, photo(emoji, 'huge'), h('p', { class: 'kword' }, en), h('p', { class: 'muted' }, uz), msg, acts);
     again(tag(SPEAK, 'Aytaman'));
     speak(en, 'British', 0.8);
   }

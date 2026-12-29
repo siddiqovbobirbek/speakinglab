@@ -1,6 +1,7 @@
 import asyncio
 import json
 import os
+import re
 import tempfile
 import time
 
@@ -691,3 +692,12 @@ def test_every_emoji_has_a_picture():
     used = {x[1] for w in content.DATA["kids"] for x in w["w"] + w["line"]} | {x["meta"][0] for n in ("kids", "roles") for x in content.DATA[n]} | set("🦊🏆⭐💬🔊🎤✋👂📖")
     missing = [e for e in used if not (config.ROOT / "frontend/img/e" / ("-".join(f"{ord(c):x}" for c in e if c != "\ufe0f") + ".webp")).exists()]
     assert not missing, "run: python tools/emoji.py"
+
+
+def test_every_word_has_a_photo_with_its_source():
+    drawn = re.search(r"DRAWN = '(.+?)'", (config.ROOT / "frontend/js/views/kids.js").read_text(encoding="utf-8"))[1].split()
+    folder = config.ROOT / "frontend/img/p"
+    used = {x[1] for w in content.DATA["kids"] for x in w["w"] + w["line"]} | {w["meta"][0] for w in content.DATA["kids"]} | {"🦊"}
+    names = {"-".join(f"{ord(c):x}" for c in e if c != "\ufe0f") + ".webp" for e in used if e not in drawn}
+    listed = {line.split()[0] for line in (folder / "SOURCES.txt").read_text(encoding="utf-8").splitlines() if ".webp " in line}
+    assert names == listed == {f.name for f in folder.glob("*.webp")}

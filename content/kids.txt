@@ -49,7 +49,7 @@ line: Look at the sky! | 👀 | Osmonga qara!
 line: I see red, yellow and green. | 🌈 | Men qizil, sariq va yashilni ko‘ryapman.
 line: I see blue and purple too. | 💜 | Ko‘k va binafshani ham ko‘ryapman.
 line: What a beautiful rainbow! | 🌈 | Qanday chiroyli kamalak!
-## family | Family | 👵
+## family | Family | 🫂
 uz: Oila
 w: mother | 👩 | ona
 w: father | 👨 | ota

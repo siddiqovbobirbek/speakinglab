@@ -80,7 +80,7 @@ a.card.role{display:flex;gap:10px;align-items:center;min-height:168px;background
 .roles .role:nth-child(8n+1){--tint:#e2ddff}.roles .role:nth-child(8n+2){--tint:#ffdcdc}.roles .role:nth-child(8n+3){--tint:#ffe9c7}.roles .role:nth-child(8n+4){--tint:#d2e9fb}.roles .role:nth-child(8n+5){--tint:#d3efdc}.roles .role:nth-child(8n+6){--tint:#ffe3d3}.roles .role:nth-child(8n+7){--tint:#d2f0ef}.roles .role:nth-child(8n+8){--tint:#f6dcf3}
 .share canvas{width:min(100%,340px);height:auto;border-radius:18px;display:block}.done{color:var(--ok)}
 /* children */
-.pic{font:400 40px/1.15 "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}img.pic{width:1.15em;height:1.15em;object-fit:contain;display:block;flex:none;user-select:none}.pic.in{font-size:26px;margin:-4px 0}.pic.mid{font-size:46px}.pic.huge{font-size:clamp(110px,20vw,170px)}
+.pic{font:400 40px/1.15 "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}img.pic{max-width:100%;width:1.15em;height:1.15em;object-fit:contain;display:block;flex:none;user-select:none}.pic.in{font-size:26px;margin:-6px 0 -6px -10px;box-sizing:content-box;padding:6px;border-radius:50%;background:#fff}.pic.mid{font-size:46px}.pic.huge{font-size:clamp(110px,20vw,170px)}
 .fox{display:flex;gap:14px;align-items:center}.fox .pic{font-size:62px}.fox p{position:relative;background:var(--card);border-radius:22px;padding:15px 20px;font-size:19px;font-weight:600}
 .kid{display:grid!important;justify-items:center;text-align:center!important;gap:6px;padding:22px 12px}.kid .pic{font-size:88px}.kid strong{font-size:21px}
 .kid{background:var(--tint,var(--card));transition:transform .18s}.kid:hover{transform:translateY(-4px)}.kid:hover .pic:not(.kstar){animation:wiggle .5s}.kid.full{box-shadow:inset 0 0 0 3px #f5b93a}
@@ -88,12 +88,16 @@ a.card.role{display:flex;gap:10px;align-items:center;min-height:168px;background
 .games .kid:nth-child(1){--tint:#ffe9c7}.games .kid:nth-child(2){--tint:#d2e9fb}.games .kid:nth-child(3){--tint:#e2ddff}
 .kid .row{gap:4px}
 .kid .kstar,.kstar{font-size:26px;filter:grayscale(1);opacity:.35}.kstar.on{filter:none;opacity:1}
-.kstage{display:grid;justify-items:center;text-align:center;gap:16px;min-height:480px;align-content:center;font-size:19px}.kstage .row{justify-content:center}.kstage .btn{min-height:60px;font-size:20px;padding:12px 28px;border-radius:20px}.kstage.live{box-shadow:inset 0 0 0 5px var(--go)}
+.kstage{display:grid;justify-items:center;text-align:center;gap:16px;min-height:480px;align-content:center;font-size:19px;background:linear-gradient(#fff,#fff6e6)}.kstage .row{justify-content:center}.kstage .btn{min-height:60px;font-size:20px;padding:12px 28px;border-radius:20px}.kstage.live{box-shadow:inset 0 0 0 5px var(--go)}
 .kword{font:800 46px/1.1 var(--head);letter-spacing:-.02em;text-wrap:balance}
-.kdots{display:flex;gap:8px}.kdots i{width:16px;height:16px;border-radius:50%;background:var(--soft)}.kdots i.on{background:var(--go)}
-.four{display:grid;grid-template-columns:repeat(2,minmax(0,180px));gap:14px;justify-content:center;width:100%}.choice{border:4px solid var(--line);border-radius:28px;background:var(--card);padding:18px 8px;cursor:pointer;transition:transform .15s}.choice .pic{font-size:clamp(76px,20vw,112px);margin:0 auto}.choice:hover{border-color:var(--go)}.choice.off{opacity:.3}.choice.yes{border-color:var(--ok);background:var(--ok-l);transform:scale(1.06)}
+.kdots{display:flex;gap:8px}.kdots i{width:18px;height:18px;border-radius:50%;background:#d3dfe0}.kdots i.on{background:var(--go)}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,240px));gap:16px;justify-content:center;width:100%}.choice{border:0;border-radius:32px;background:var(--tint);padding:0;aspect-ratio:1;display:grid;place-items:center;cursor:pointer;box-shadow:inset 0 -7px 0 #0e29301a;transition:transform .15s,box-shadow .15s}.choice .pic{width:70%;height:70%;font-size:clamp(76px,20vw,130px)}
+.choice:nth-child(1){--tint:#ffe3b3}.choice:nth-child(2){--tint:#ffd2d2}.choice:nth-child(3){--tint:#d8d1ff}.choice:nth-child(4){--tint:#c3e2fa}
+.plain .choice{--tint:#e6eded}
+img.photo{border-radius:20%}.kid .photo{font-size:118px}.choice .photo{width:86%;height:86%;border-radius:24px}.photo.huge{font-size:clamp(170px,24vw,240px)}
+.choice:hover{transform:translateY(-6px)}.choice:hover .pic{animation:wiggle .5s}.choice:active{transform:translateY(2px);box-shadow:none}.choice.off{opacity:.3}.choice.yes{box-shadow:0 0 0 6px var(--ok);transform:scale(1.05)}
 @media(min-width:1200px){.cols.steps.worlds{grid-template-columns:repeat(5,minmax(0,1fr))}.cols.steps.games{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:900px){.four{grid-template-columns:repeat(4,minmax(0,180px))}}
+@media(min-width:900px){.four{grid-template-columns:repeat(4,minmax(0,240px))}}
 @media(max-width:860px){.cols.steps:has(.kid){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kword{font-size:36px}.kstage{min-height:420px}}
 @media(prefers-reduced-motion:no-preference){.pop{animation:pop .5s}@keyframes wiggle{25%{rotate:-7deg}75%{rotate:7deg}}@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.15)}}}
 /* wide screens: full rows of cards, and long lists in two columns so a row stays easy to follow */
