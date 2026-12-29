@@ -1,0 +1,130 @@
+// Rolli o‘yinlar: ## id | English title | emoji | daraja
+// uz: nomi ; scene: vaziyat ; goal: vazifa ; w: so‘z | ma’nosi (6 ta) ; ask: suhbatdosh gapi | tarjima (5 ta) ; end: yakun gapi | tarjima
+## detective | The missing painting | 🕵️ | B1
+uz: Detektiv
+scene: Muzeydan rasm yo‘qoldi. Sen detektivsan, qorovul esa seni eshikda kutib turibdi.
+goal: Qorovulga savol ber va o‘g‘ri kimligini taxmin qil.
+w: suspect | gumonlanuvchi
+w: clue | iz, dalil
+w: witness | guvoh
+w: steal | o‘g‘irlamoq
+w: alibi | alibi
+w: footprint | oyoq izi
+ask: Detective, thank you for coming! The painting is gone. What do you want to see first? | Detektiv, kelganingiz uchun rahmat! Rasm yo‘q. Avval nimani ko‘rmoqchisiz?
+ask: I was here all night, but I heard a strange noise. What would you like to ask me? | Men tuni bilan shu yerda edim, lekin g‘alati ovoz eshitdim. Mendan nimani so‘ramoqchisiz?
+ask: Look, there is mud on the floor near the window. What do you think happened? | Qarang, deraza yonida loy bor. Sizningcha, nima bo‘lgan?
+ask: Only three people have a key: the director, the cleaner and me. Who do you suspect, and why? | Kalit faqat uch kishida bor: direktor, farrosh va menda. Kimdan gumon qilyapsiz va nega?
+ask: The police are on their way. Can you tell them the whole story? | Politsiya yo‘lda. Ularga butun voqeani aytib bera olasizmi?
+end: Brilliant work, detective. Case closed! | Ajoyib ish, detektiv. Ish yopildi!
+## blogger | Going live | 🤳 | B1
+uz: Bloger
+scene: Sen mashhur blogersan. Hozir jonli efirga chiqding, minglab odam ko‘ryapti.
+goal: Tomoshabinni zeriktirma va oxirida obuna bo‘lishga chaqir.
+w: subscribe | obuna bo‘lmoq
+w: content | kontent
+w: followers | obunachilar
+w: honest | halol, rostgo‘y
+w: recommend | tavsiya qilmoq
+w: comment | izoh
+ask: You are live! Say hello and tell everyone what today’s video is about. | Efirdasan! Salomlash va bugungi video nima haqida ekanini ayt.
+ask: A viewer asks: what do you do on a normal day? | Tomoshabin so‘rayapti: oddiy kuning qanday o‘tadi?
+ask: Someone wrote that your videos are boring. How do you answer? | Kimdir videolaring zerikarli deb yozdi. Nima deb javob berasan?
+ask: Show us one thing you love and tell us why we should try it. | Yaxshi ko‘rgan bitta narsangni ko‘rsat. Nega uni sinab ko‘rishimiz kerak?
+ask: One minute left! How will you finish so that people come back? | Bir daqiqa qoldi! Odamlar qaytib kelishi uchun qanday yakunlaysan?
+end: That was fun! You got a thousand new likes. | Zo‘r bo‘ldi! Mingta yangi layk olding.
+## job-interview | Job interview | 💼 | B2
+uz: Ish suhbati
+scene: Orzuingdagi kompaniyada suhbatdasan. Menejer rezyumengni o‘qib chiqqan.
+goal: Kuchli tomoningni bitta aniq misol bilan isbotla.
+w: experience | tajriba
+w: responsible | mas’ul
+w: deadline | oxirgi muddat
+w: achieve | erishmoq
+w: strength | kuchli tomon
+w: improve | yaxshilamoq
+ask: Welcome! Please tell me a little about yourself. | Xush kelibsiz! O‘zingiz haqingizda qisqacha aytib bering.
+ask: Why do you want to work with us? | Nega aynan biz bilan ishlamoqchisiz?
+ask: Tell me about a difficult situation and how you solved it. | Qiyin vaziyat va uni qanday hal qilganingiz haqida gapiring.
+ask: What is one thing you are trying to improve? | O‘zingizda nimani yaxshilashga harakat qilyapsiz?
+ask: Do you have any questions for me? | Menga savolingiz bormi?
+end: Thank you. We will call you very soon! | Rahmat. Tez orada sizga qo‘ng‘iroq qilamiz!
+## airport | Trouble at the airport | ✈️ | B1
+uz: Aeroport
+scene: Reysing kechikdi, chamadoning ham kelmadi. Xodim oldida turibsan.
+goal: Xushmuomala bo‘l, lekin muammoyingni hal qildir.
+w: delayed | kechikkan
+w: luggage | yuk, bagaj
+w: boarding pass | chiqish taloni
+w: gate | chiqish eshigi
+w: connecting flight | ulanuvchi reys
+w: receipt | chek
+ask: Good evening. How can I help you? | Xayrli kech. Qanday yordam bera olaman?
+ask: I see. Can you describe your bag, please? | Tushunarli. Sumkangizni tasvirlab bera olasizmi?
+ask: Your next flight has already left. What would you like to do? | Keyingi reysingiz uchib ketdi. Nima qilmoqchisiz?
+ask: We can offer a hotel or a refund. Which one do you prefer, and why? | Mehmonxona yoki pulni qaytarishni taklif qilamiz. Qaysi biri ma’qul va nega?
+ask: Is there anything important in your bag that you need tonight? | Sumkangizda bugun kechqurun kerak bo‘ladigan muhim narsa bormi?
+end: Everything is arranged. Have a safe trip! | Hammasi hal bo‘ldi. Oq yo‘l!
+## restaurant | A strange restaurant | 🍽️ | A2
+uz: Restoran
+scene: Do‘sting bilan restoranga kelding. Ofitsiant juda gapdon.
+goal: Ovqat buyur, muammoni ayt va hisobni so‘ra.
+w: order | buyurtma qilmoq
+w: menu | menyu
+w: spicy | achchiq
+w: bill | hisob
+w: delicious | mazali
+w: without | -siz (masalan, piyozsiz)
+ask: Good evening! Do you have a table booked? | Xayrli kech! Stol band qilganmisiz?
+ask: Here is the menu. What would you like to eat and drink? | Mana menyu. Nima yeysiz va ichasiz?
+ask: Is there any food you cannot eat? | Yeya olmaydigan ovqatingiz bormi?
+ask: Here is your soup. Oh, is something wrong? | Mana sho‘rvangiz. Voy, biror narsa noto‘g‘rimi?
+ask: I am so sorry! Can I bring you something else? | Juda uzr! Boshqa narsa olib kelaymi?
+end: Dessert is free tonight. See you again! | Bugun desert bepul. Yana keling!
+## time-traveller | A visitor from 1900 | ⏳ | B2
+uz: Vaqt sayyohi
+scene: 1900-yildan kelgan odam ko‘changda turibdi. U hech narsani tushunmayapti.
+goal: Bugungi hayotni unga oddiy so‘zlar bilan tushuntir.
+w: invention | ixtiro
+w: device | qurilma
+w: electricity | elektr
+w: nowadays | hozirgi kunda
+w: used to | ilgari … edi
+w: century | asr
+ask: Excuse me, what is that shiny thing in your hand? | Kechirasiz, qo‘lingizdagi yaltiroq narsa nima?
+ask: Where are all the horses? How do people travel now? | Otlar qayerda? Odamlar endi qanday sayohat qiladi?
+ask: In my time, we wrote letters. How do you talk to people far away? | Mening davrimda xat yozardik. Uzoqdagi odamlar bilan qanday gaplashasiz?
+ask: Is life better now than it was in 1900? | Hayot 1900-yildagidan yaxshiroqmi?
+ask: I must go back soon. What one thing should I take with me? | Tez orada qaytishim kerak. O‘zim bilan bitta nimani olay?
+end: Nobody will believe me at home. Goodbye, my friend! | Uyda menga hech kim ishonmaydi. Xayr, do‘stim!
+## doctor | At the doctor | 🩺 | A2
+uz: Shifokor qabulida
+scene: Uch kundan beri o‘zingni yomon his qilyapsan. Shifokor seni qabul qildi.
+goal: Belgilarni aniq ayt va maslahatini so‘ra.
+w: headache | bosh og‘rig‘i
+w: fever | isitma
+w: cough | yo‘tal
+w: medicine | dori
+w: rest | dam olmoq
+w: since | -dan beri
+ask: Hello, please sit down. What seems to be the problem? | Salom, o‘tiring. Nima bezovta qilyapti?
+ask: When did it start? | Qachon boshlandi?
+ask: How have you been sleeping and eating? | Uyqu va ishtahangiz qanday?
+ask: Have you taken anything for it? | Biror narsa ichdingizmi?
+ask: You need some rest. Do you have any questions? | Sizga dam olish kerak. Savolingiz bormi?
+end: Take care of yourself. You will feel better soon. | O‘zingizni ehtiyot qiling. Tez orada yaxshi bo‘lasiz.
+## startup | Three minutes with an investor | 🚀 | B2
+uz: Startap taqdimoti
+scene: Liftda taniqli investorni uchratding. Unda atigi uch daqiqa vaqt bor.
+goal: G‘oyangni tushuntir va uni uchrashuvga ko‘ndir.
+w: customer | mijoz
+w: solve | hal qilmoq
+w: profit | foyda
+w: competitor | raqobatchi
+w: invest | sarmoya kiritmoq
+w: unique | betakror
+ask: You have three minutes. What is your idea? | Uch daqiqang bor. G‘oyang nima?
+ask: Interesting. Whose problem does it solve? | Qiziq. U kimning muammosini hal qiladi?
+ask: There are many similar companies. Why is yours different? | O‘xshash kompaniyalar ko‘p. Seniki nimasi bilan farq qiladi?
+ask: How will you make money? | Qanday pul topasan?
+ask: Why should I trust you and your team? | Nega senga va jamoangga ishonishim kerak?
+end: I like it. Call my office on Monday! | Menga yoqdi. Dushanba kuni ofisimga qo‘ng‘iroq qil!

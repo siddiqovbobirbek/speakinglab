@@ -61,6 +61,12 @@ Ro‘yxatdan o‘tishda yosh so‘raladi. Uni foydalanuvchining o‘zi yozadi, s
 Yoshi ko‘rsatilmagan eski hisobda “Tirik sherik” yosh belgilanmaguncha yopiq. Bola hisobining parolini faqat admin tiklaydi.
 O‘yinlar kontenti: `content/kids.txt`. Ota-onalar sahifasi: `/#/parents`. Unda yozilgan va’dalar koddagi cheklovlarga mos turishi kerak: birini o‘zgartirsangiz, ikkinchisini ham o‘zgartiring.
 
+## Rollar, tez aytish, imtihon rejasi
+
+- Rolli o‘yinlar: `content/roles.txt`. Tez aytish: `content/twisters.txt`. Ikkalasi AI kalitisiz ishlaydi.
+- Bellashuv havolasi 14 kun ochiq turadi, ko‘pi bilan 30 kishi qatnashadi. Natijani brauzer hisoblaydi, shuning uchun u sovrinli musobaqaga yaramaydi.
+- Imtihon rejasidagi kunlik vazifalar `frontend/js/views/plan.js` faylida.
+
 ## Sinf va liga
 
 Har kim sinf ochib, havolasini yuborishi mumkin. Sinf egasi a’zolarning XP, ketma-ket kunlari, gapirgan vaqti va oxirgi kirgan kunini ko‘radi; ovoz va emailni ko‘rmaydi. Mentor huquqi bunga bog‘liq emas.

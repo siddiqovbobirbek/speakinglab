@@ -11,20 +11,22 @@ import { mind } from './views/mind.js';
 import { admin } from './views/admin.js';
 import { classes, join } from './views/classes.js';
 import { daily, trial, guest } from './views/daily.js';
+import { play, twister, duel, role } from './views/play.js';
+import { plan } from './views/plan.js';
 import { kids, parents, ageFields } from './views/kids.js';
 
 export const NAV = [
   [null, [['home', 'Bosh sahifa', 'home'], ['daily', 'Kunlik savol', 'star'], ['kids', 'Bolalar', 'smile']]],
   ['20% o‘rganish', [['videos', 'Video darslar', 'video']]],
-  ['80% mashq', [['topics', 'Mavzular', 'grid'], ['talk', 'AI bilan suhbat', 'chat'], ['structures', 'Structures va Chunks', 'copy'], ['grammar', 'Grammar', 'lines'], ['shadowing', 'Shadowing', 'wave'], ['vocab', 'Vocabulary', 'book']]],
-  ['Holat va natija', [['classes', 'Sinf va liga', 'users'], ['mind', 'Ishonch', 'heart'], ['growth', 'O‘sishim va mentor', 'chart']]],
+  ['80% mashq', [['topics', 'Mavzular', 'grid'], ['talk', 'AI bilan suhbat', 'chat'], ['play', 'Rol va tez aytish', 'bolt'], ['structures', 'Structures va Chunks', 'copy'], ['grammar', 'Grammar', 'lines'], ['shadowing', 'Shadowing', 'wave'], ['vocab', 'Vocabulary', 'book']]],
+  ['Holat va natija', [['plan', 'Imtihon rejasi', 'flag'], ['classes', 'Sinf va liga', 'users'], ['mind', 'Ishonch', 'heart'], ['growth', 'O‘sishim va mentor', 'chart']]],
 ];
 // A child's account has its own short menu, and every other address opens the games.
 const KID_NAV = [[null, [['kids', 'O‘yinlar', 'smile'], ['classes', 'Sinf va liga', 'users'], ['account', 'Hisobim', 'user']]]], KID_VIEWS = new Set(['kids', 'classes', 'join', 'account', 'parents']);
 const ADMIN = ['Sayt', [['admin', 'Boshqaruv', 'shield']]];
-const VIEWS = { admin, kids, parents, classes, join, daily, try: daily, home: home.home, growth: home.growth, account: home.account, videos, topics: topics.topics, start: topics.start, prepare: topics.prepare, general: general.general, public: general.publicTask,
+const VIEWS = { play, twister, duel, role, plan, admin, kids, parents, classes, join, daily, try: daily, home: home.home, growth: home.growth, account: home.account, videos, topics: topics.topics, start: topics.start, prepare: topics.prepare, general: general.general, public: general.publicTask,
   talk, partner, structures: drills.structures, grammar: drills.grammar, shadowing: drills.shadowing, vocab, mind };
-const SECTION = { start: 'topics', prepare: 'topics', general: 'topics', public: 'topics', partner: 'talk', try: 'daily', join: 'classes' };
+const SECTION = { start: 'topics', prepare: 'topics', general: 'topics', public: 'topics', partner: 'talk', try: 'daily', join: 'classes', twister: 'play', duel: 'play', role: 'play' };
 // Addresses from the first version of the site, still used by tasks mentors have already assigned.
 const OLD = { 'exam/part1': 'topics/part1', 'exam/part2': 'topics/part2', 'exam/simulation': 'topics/mock', 'exam/multilevel': 'topics', progress: 'growth', support: 'growth' };
 
@@ -46,6 +48,8 @@ function auth(mode = 'login') {
   paint();
   const code = location.hash.match(/^#\/join\/([\w-]{4,20})$/)?.[1];
   if (code) api('/classes/code/' + code).then(c => { invited.textContent = `${c.teacher} seni “${c.name}” sinfiga taklif qildi. Avval hisob och yoki kir.`; invited.hidden = false; }).catch(() => {});
+  const fight = location.hash.match(/^#\/duel\/([\w-]{6,20})$/)?.[1];
+  if (fight) api(`/duels/${fight}/preview`).then(d => { invited.textContent = `${d.by} seni tez aytish bellashuviga chaqirdi. Natijasi: ${d.score}%. Avval hisob och yoki kir.`; invited.hidden = false; }).catch(() => {});
   app.replaceChildren(h('main', { class: 'auth' },
     h('section', { class: 'pitch' }, h('div', { class: 'logo' }, 'Fluent Mind'), h('div', {}, h('h1', {}, 'Ozroq o‘rgan, ko‘proq gapir'), h('p', {}, 'IELTS, Multilevel, kundalik suhbat va sahna nutqi uchun ovozli mashq.'), h('div', { class: 'row', style: 'margin-top:24px' }, link('Ro‘yxatdan o‘tmasdan sinab ko‘r', '#/try', 'go'))),
       h('div', { class: 'ratio' }, h('div', {}, h('i', {}), h('strong', {}, '20% o‘rganish')), h('div', {}, h('i', {}), h('strong', {}, '80% mashq')))),
@@ -68,7 +72,7 @@ function auth(mode = 'login') {
 let clock = null;
 // Choosing a track opens the section's own list again, so an open lesson or a picked tab cannot hide the change.
 const FILTERED = new Set(['topics', 'videos', 'structures', 'grammar', 'shadowing']);
-const LEARN = new Set(['videos', 'prepare']), PRACTICE = new Set(['start', 'general', 'public', 'talk', 'partner', 'structures', 'grammar', 'shadowing', 'vocab', 'daily', 'try', 'kids']);
+const LEARN = new Set(['videos', 'prepare']), PRACTICE = new Set(['start', 'general', 'public', 'talk', 'partner', 'structures', 'grammar', 'shadowing', 'vocab', 'daily', 'try', 'kids', 'twister', 'duel', 'role']);
 function closeClock() {
   if (!clock) return;
   const seconds = Math.round((clock.sum + (document.hidden ? 0 : Date.now() - clock.from)) / 1000), kind = clock.kind;
@@ -83,7 +87,7 @@ export async function route() {
   const mine = ++turn;
   leave(); hush(); closeClock();
   if (!state.user && location.hash === '#/parents') return void app.replaceChildren(h('div', {}, h('header', { class: 'top' }, h('a', { class: 'logo', href: '#/' }, 'Fluent Mind')), h('main', { class: 'page stack' }, parents())));
-  if (!state.user) return location.hash === '#/try' ? trial(app, mode => { leave(); auth(mode); }) : auth(location.hash.startsWith('#/join/') ? 'register' : 'login');
+  if (!state.user) return location.hash === '#/try' ? trial(app, mode => { leave(); auth(mode); }) : auth(/^#\/(join|duel)\//.test(location.hash) ? 'register' : 'login');
   let path = 'home';
   try { path = decodeURIComponent(location.hash.slice(2)) || path; } catch { /* a broken link opens the home page */ }
   const old = Object.keys(OLD).find(k => path === k || path.startsWith(k + '/'));

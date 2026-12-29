@@ -30,8 +30,8 @@ speechSynthesis.speak = u => setTimeout(() => u.onend?.(), 60);
 """
 PAGES = ["home", "daily", "videos", "videos/speaking-anxiety", "topics", "topics/part2", "topics/part3", "topics/mock", "start/part1/weekends", "start/part2/useful-object", "start/part3/useful-object", "start/multilevel/set-1", "start/mock/full",
          "prepare/part1/weekends", "prepare/part2/useful-object", "prepare/part3/useful-object", "general/friends-family", *[f"general/friends-family/{i}" for i in range(1, 9)], "public/hook", "talk", "talk/own", "partner", "partner/room/none",
-         "structures", "structures/public", "structures/due", "grammar", "grammar/general", "grammar/comparatives", "shadowing", "shadowing/British", "shadowing/silence", "vocab", "mind", "mind/confidence", "mind/box-breathing", "growth", "classes", "kids", "kids/animals", "kids/family/story", "parents", "account", "exam/part1/teachers"]
-SHOW = {"kids", "kids/animals", "parents", "account", "home", "daily", "classes", "videos", "topics", "start/part1/weekends", "prepare/part1/weekends", "general/friends-family", "talk", "structures", "grammar", "shadowing/silence", "vocab", "mind", "growth", "partner", "topics/mock"}
+         "structures", "structures/public", "structures/due", "grammar", "grammar/general", "grammar/comparatives", "shadowing", "shadowing/British", "shadowing/silence", "vocab", "mind", "mind/confidence", "mind/box-breathing", "growth", "classes", "play", "role/detective", "twister/toy-boat", "plan", "kids", "kids/animals", "kids/family/story", "parents", "account", "exam/part1/teachers"]
+SHOW = {"play", "role/detective", "twister/toy-boat", "plan", "kids", "kids/animals", "parents", "account", "home", "daily", "classes", "videos", "topics", "start/part1/weekends", "prepare/part1/weekends", "general/friends-family", "talk", "structures", "grammar", "shadowing/silence", "vocab", "mind", "growth", "partner", "topics/mock"}
 
 
 errors = []
@@ -283,6 +283,81 @@ async def teen_flow(browser, base):
     assert not await p.locator(".voice").count() and not any("recordings" in u for u in sent)
 
 
+async def play_flow(browser, base):
+    """A role-play from start to end, then a twister challenge that a friend accepts by signing up."""
+    p = await person(browser, base, "Botir")
+    await visit(p, "role/detective")
+    await p.click("text=Boshlash")
+    for i in range(5):
+        await expect(p.locator(".page")).to_contain_text(f"{i + 1} / 5")
+        await answer(p, "The witness found a clue and the suspect stole it" if i == 0 else "I think he ran away")
+    await expect(p.locator(".note.ok")).to_contain_text("Vazifa bajarildi: 3 ta")
+    if SHOTS:
+        await p.screenshot(path=SHOTS / "role-done.png", full_page=True)
+    await visit(p, "twister/toy-boat")
+    await answer(p, "toy boat toy boat")
+    await expect(p.locator(".page")).to_contain_text("67%")
+    await answer(p, "toy boat toy boat toy boat")
+    await expect(p.locator(".page")).to_contain_text("Eng yaxshi natijang: 100%")
+    await p.click("text=Bellashuv ochish")
+    await expect(p.locator(".rank")).to_have_count(1)
+    c = await browser.new_context(base_url=base, permissions=["microphone"], viewport={"width": 390, "height": 844})
+    await c.add_init_script(MOCK)
+    f = await c.new_page()
+    f.set_default_timeout(12000)
+    f.on("pageerror", lambda e: errors.append(f"friend: {e}"))
+    await f.goto(p.url)
+    await expect(f.locator("form .note").first).to_contain_text("Botir seni tez aytish bellashuviga chaqirdi. Natijasi: 100%")
+    for field, value in (("Isming", "Nodir Aliyev"), ("Email", "nodir@example.com"), ("Parol", "password1")):
+        await f.get_by_label(field).fill(value)
+    await f.get_by_label("Yoshing").select_option("teen")
+    await f.locator("form button.go").click()
+    await expect(f.locator(".page h1")).to_contain_text("Botir seni")
+    await answer(f, "toy boat toy")
+    await expect(f.locator(".rank")).to_have_count(2)
+    await expect(f.locator(".rank").nth(1)).to_contain_text("Nodir (sen)50%")
+    if SHOTS:
+        await f.screenshot(path=SHOTS / "duel-phone.png", full_page=True)
+    await p.reload()
+    await expect(p.locator(".page")).to_contain_text("Nodir")
+    await expect(p.locator(".page")).not_to_contain_text("Aliyev")
+    await visit(p, "growth")
+    await p.click("text=Kartani yasash")
+    await p.wait_for_selector(".share canvas")
+    async with p.expect_download() as d:
+        await p.click("text=Ulashish yoki yuklab olish")
+    got = await d.value
+    assert got.suggested_filename == "fluent-mind.png"
+    if SHOTS:
+        await got.save_as(SHOTS / "share.png")
+
+
+async def plan_flow(browser, base):
+    p = await person(browser, base, "Reja", viewport={"width": 390, "height": 844})
+    day = lambda n: p.evaluate("n => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }", n)
+    await visit(p, "plan")
+    await p.get_by_label("Sana").fill(await day(40))
+    await p.click("text=Reja tuzish")
+    await expect(p.locator(".display")).to_have_text("40 kun qoldi")
+    await expect(p.locator(".page")).to_contain_text("Poydevor")
+    if SHOTS:
+        await p.screenshot(path=SHOTS / "plan-phone.png", full_page=True)
+    await visit(p, "daily")
+    await answer(p, "I would fly to the moon because it is quiet")
+    await expect(p.locator(".page")).to_contain_text("Natijang")
+    await visit(p, "home")
+    await expect(p.locator("li:has-text('Kunlik savol') .done")).to_have_text("Bajarildi")
+    for n, name in ((14, "Kuchaytirish"), (3, "Yakuniy hafta"), (0, "Imtihon kuni")):
+        await visit(p, "plan")
+        await p.get_by_label("Sana").fill(await day(n))
+        await p.click("text=Saqlash")
+        await expect(p.locator(".page .dark")).to_contain_text(name)
+        await visit(p, "home")
+    await visit(p, "plan")
+    await p.click("text=Rejani o‘chirish")
+    await expect(p.locator(".page")).to_contain_text("Imtihoning qachon?")
+
+
 async def filter_flow(browser, base):
     """The track switch at the top changes every list it is meant to change, also from inside an open lesson or tab."""
     p = await person(browser, base, "Filter")
@@ -354,6 +429,7 @@ async def drill_flow(browser, base):
     p = await person(browser, base, "Drill")
     await visit(p, "structures/ielts")
     for text, sign in (("I like tea", ".note.warn"), ("I'd rather stay at home than go out", ".flip.done")):
+        await p.evaluate("t => { window.__say = t }", text)  # before the click: recording starts at once
         await p.click("text=Ovozda gap tuzish")
         await answer(p, text, begin=False)
         await p.wait_for_selector(sign)
@@ -581,7 +657,7 @@ async def main():
             br = await pw.chromium.launch(channel="chrome", args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--autoplay-policy=no-user-gesture-required"])
             jobs = {"desktop": sweep(br, base, "Desktop", {"width": 1360, "height": 850}), "phone": sweep(br, base, "Phone", {"width": 390, "height": 844}),
                     "exam": exam_flow(br, base), "drills": drill_flow(br, base), "shadowing": shadow_flow(br, base), "talk": talk_flow(br, base), "mentor": mentor_flow(br, base), "admin": admin_flow(br, base),
-                    "call": call_flow(br, base), "ai": ai_flow(br, smart), "fallback": fallback_flow(br, base), "filter": filter_flow(br, base), "guest": guest_flow(br, base), "class": class_flow(br, base), "kids": kids_flow(br, base), "teen": teen_flow(br, base)}
+                    "call": call_flow(br, base), "ai": ai_flow(br, smart), "fallback": fallback_flow(br, base), "filter": filter_flow(br, base), "guest": guest_flow(br, base), "class": class_flow(br, base), "kids": kids_flow(br, base), "teen": teen_flow(br, base), "play": play_flow(br, base), "plan": plan_flow(br, base)}
             res = await asyncio.gather(*jobs.values(), return_exceptions=True)
             await br.close()
     finally:

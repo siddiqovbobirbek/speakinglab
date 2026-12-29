@@ -1,9 +1,11 @@
 import { h, api, btn, link, card, muted, head, field, select, bar, toast, state, icon, content, uz, pair, curTrack, forTrack } from '../core.js';
 import { wave } from '../speech.js';
+import { planCard } from './plan.js';
+import { shareCard } from './share.js';
 import { askAge, AGES } from './kids.js';
 
 const WEEK = { video: 'video dars', topic: 'mavzu', shadowing: 'shadowing' };
-const TILES = [['topics', 'grid', 'Mavzular', 'Savolga javob ber, o‘rgan, qayta javob ber'], ['talk', 'chat', 'AI bilan suhbat', 'Istalgan mavzuda erkin gap'], ['structures', 'copy', 'Structures va Chunks', 'Tabiiy gap qoliplari'], ['grammar', 'lines', 'Grammar', 'Gapirish uchun grammatika'], ['shadowing', 'wave', 'Shadowing', 'Native ortidan takrorla'], ['vocab', 'book', 'Vocabulary', 'So‘zni gapda ishlat'], ['mind', 'heart', 'Ishonch', 'Hayajon, energiya, diqqat'], ['growth', 'chart', 'O‘sishim va mentor', 'O‘zingdagi farqni eshit'], ['videos', 'video', 'Video darslar', 'Professorlardan qisqa darslar']];
+const TILES = [['topics', 'grid', 'Mavzular', 'Savolga javob ber, o‘rgan, qayta javob ber'], ['talk', 'chat', 'AI bilan suhbat', 'Istalgan mavzuda erkin gap'], ['play', 'bolt', 'Rol va tez aytish', 'Detektiv bo‘l, do‘stingni bellashuvga chaqir'], ['structures', 'copy', 'Structures va Chunks', 'Tabiiy gap qoliplari'], ['grammar', 'lines', 'Grammar', 'Gapirish uchun grammatika'], ['shadowing', 'wave', 'Shadowing', 'Native ortidan takrorla'], ['vocab', 'book', 'Vocabulary', 'So‘zni gapda ishlat'], ['plan', 'flag', 'Imtihon rejasi', 'Sanagacha har kunga uch vazifa'], ['classes', 'users', 'Sinf va liga', 'Do‘stlar bilan birga mashq'], ['mind', 'heart', 'Ishonch', 'Hayajon, energiya, diqqat'], ['growth', 'chart', 'O‘sishim va mentor', 'O‘zingdagi farqni eshit'], ['videos', 'video', 'Video darslar', 'Professorlardan qisqa darslar']];
 
 async function todayTopic(p) {
   const kind = curTrack(), list = await content({ ielts: 'part1', general: 'general', multilevel: 'multilevel', public: 'public' }[kind]);
@@ -12,7 +14,7 @@ async function todayTopic(p) {
   return [uz(t), { ielts: '#/start/part1/', general: '#/general/', multilevel: '#/start/multilevel/', public: '#/public/' }[kind] + t.id];
 }
 export async function home() {
-  const [p, msgs, vids, q] = await Promise.all([api('/progress'), api('/messages'), content('videos'), api('/daily')]), g = p.game, [topic, href] = await todayTopic(p);
+  const [p, msgs, vids, q, exam] = await Promise.all([api('/progress'), api('/messages'), content('videos'), api('/daily'), api('/plan')]), g = p.game, [topic, href] = await todayTopic(p);
   const note = msgs.find(m => m.from_mentor), done = p.week.reduce((s, w) => s + w.done, 0), goal = p.week.reduce((s, w) => s + w.goal, 0);
   const today = new Date().toDateString(), watched = Object.values(p.latest.video || {}).some(v => new Date(v.ts * 1000).toDateString() === today), next = forTrack(vids).find(v => !p.latest.video?.[v.id]);
   return [!state.user.age && askAge(() => dispatchEvent(new Event('hashchange'))), head(`Salom, ${state.user.name.split(' ')[0]}`, 'Bugungi reja: ozroq o‘rganamiz, ko‘proq gapiramiz.'),
@@ -21,6 +23,7 @@ export async function home() {
         h('div', { class: 'ratio' }, h('div', {}, h('i', {}), h('strong', {}, '20% o‘rganish'), h('p', { class: 'small muted' }, 'Dars, 5 daqiqa')), h('div', {}, h('i', {}), h('strong', {}, '80% mashq'), h('p', { class: 'small muted' }, 'Savol-javob va shadowing, 20 daqiqa'))),
         h('div', {}, link(watched ? 'Mavzuni boshlash' : 'Bugungi rejani boshlash', watched || !next ? href : '#/videos/' + next.id, 'go'))),
       card(h('h2', {}, 'Mentorim'), h('p', {}, note ? `${note.author}: “${note.text}”` : 'Mentoring hali yozmagan. Savoling bo‘lsa, o‘zing birinchi yoz.'), h('div', { class: 'stack mid', style: 'border-top:1px solid var(--line);padding-top:14px' }, h('div', { class: 'row between' }, 'Bu haftaki reja', h('strong', {}, `${done} / ${goal}`)), bar(done / goal * 100)), h('div', { class: 'stack mid' }, h('div', { class: 'row between' }, `${g.level}-daraja: ${g.title}`, h('strong', {}, `${g.xp} / ${g.next} XP`)), bar((g.xp - g.from) / (g.next - g.from) * 100)))),
+    planCard(exam, p),
     h('a', { class: 'card daily', href: '#/daily' }, h('span', { class: 'star' }, icon('star')), h('div', { class: 'grow' }, h('p', { class: 'small' }, g.daily_done ? 'Kunlik savol · bugun javob berding' : 'Kunlik savol · 30 XP'), h('h3', {}, q.title), h('p', { class: 'small' }, uz(q))), h('span', { class: 'btn ' + (g.daily_done ? 'white' : 'ink') }, g.daily_done ? 'Yana javob berish' : 'Javob berish')),
     h('div', { class: 'cols tiles' }, TILES.map(([p2, ic, t, d]) => h('a', { class: 'card tile', href: '#/' + p2 }, h('span', {}, icon(ic)), h('div', {}, h('strong', {}, t), h('p', { class: 'small muted' }, d)))))];
 }
@@ -59,6 +62,7 @@ export async function growth() {
       card(h('h2', {}, 'Natijalar'), h('ul', { class: 'list' }, pair('Taxminiy ball', change(p.band, a => a, (a, b) => `${a} dan ${b} ga`)), pair('Uzun pauzalar', change(p.pauses, a => `${a} ta`, (a, b) => `${a} tadan ${b} taga`)), pair('O‘ziga ishonch', change(p.confidence, a => `${a} / 5`, (a, b) => `${a} dan ${b} ga`)), pair('O‘rganish va mashq', total ? `${learn}% va ${100 - learn}%` : '–'), pair('Gapirgan vaqting', `${Math.round(p.speaking_seconds / 60)} daqiqa`)),
         !state.user.ai && h('p', { class: 'small muted' }, 'Ball AI ulangandan keyin chiqadi.')),
       card(h('div', { class: 'row between' }, h('h2', {}, 'Nishonlar'), h('strong', {}, `${have} / ${badges.length}`)), h('div', { class: 'badges' }, badges.map(b => h('div', { class: 'badge' + (b.have ? ' on' : '') }, h('span', { class: 'star' }, icon('star')), h('div', { class: 'grow' }, h('strong', {}, b.title), h('p', { class: 'small muted' }, b.how), b.have ? h('p', { class: 'small', style: 'font-weight:600' }, 'Olindi') : [h('p', { class: 'small muted' }, `${b.now} / ${b.goal}`), bar(b.now / b.goal * 100)]))))),
+      shareCard(p, young ? {} : rec),
       h('div', { class: 'row small muted' }, h('span', { class: 'grow' }, young ? '18 yoshgacha bo‘lganlarning ovozi serverda saqlanmaydi.' : 'Faqat birinchi va oxirgi javobing saqlanadi. Ularni sen va mentoring eshita olasiz.'), rec.first && wipe)),
     h('div', { class: 'stack' }, card(h('h2', {}, note ? `Mentorim: ${note.author}` : 'Mentorim'), h('p', {}, note ? `“${note.text}”` : 'Mentoring hali yozmagan.'), box, h('div', {}, btn('Savol yozish', e => { e.target.remove(); draw(msgs); box.querySelector('textarea').focus(); }, 'ink'))),
       card(h('h2', {}, 'Bu haftaki vazifalar'), h('ul', { class: 'list' }, p.week.map(w => pair(`${w.goal} ta ${WEEK[w.kind]}`, w.done >= w.goal ? 'Bajarildi' : `${w.done} / ${w.goal}`)))),

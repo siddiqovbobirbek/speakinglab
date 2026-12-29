@@ -586,3 +586,46 @@ def test_account_deletion_by_its_owner():
     with db.connect() as con:
         assert not con.execute("SELECT 1 FROM users WHERE id=?", (c.uid,)).fetchone()
     assert boss.post("/api/auth/delete", json={"password": "password1"}).status_code == 403
+
+
+def test_roles_and_twisters():
+    assert len(content.DATA["twisters"]) >= 12 and all(t["uz"] and t["tip"] and t["meta"][0] in "123" for t in content.DATA["twisters"])
+    for r in content.DATA["roles"]:
+        assert len(r["w"]) == 6 and len(r["ask"]) == 5 and all(len(x) == 2 for x in r["w"] + r["ask"] + r["end"]) and r["scene"] and r["goal"] and len(r["meta"]) == 2, r["id"]
+    c = user()
+    send = lambda kind, ref: c.post("/api/events", json={"kind": kind, "ref": ref, "data": {"score": 90, "seconds": 5}})
+    assert send("role", "detective").json()["xp"] == 20 and send("twister", "toy-boat").json()["xp"] == 10 and send("twister", "toy-boat").json()["xp"] == 0
+    assert send("role", "nope").status_code == 404 and send("twister", "nope").status_code == 404
+    assert c.get("/api/progress").json()["latest"]["twister"]["toy-boat"]["score"] == 90
+
+
+def test_exam_plan():
+    c, today = user(), main.date(1970, 1, 1) + main.timedelta(days=main.day_of(time.time()))
+    put = lambda d, **k: c.post("/api/plan", json={"track": "ielts", "day": (today + main.timedelta(days=d)).isoformat(), "target": "7.0", **k}).status_code
+    assert c.get("/api/plan").json() is None
+    assert put(-1) == 422 and put(800) == 422 and put(30, track="general") == 422
+    assert put(0) == 200 and put(30) == 200
+    assert c.get("/api/plan").json() == {"track": "ielts", "day": (today + main.timedelta(days=30)).isoformat(), "target": "7.0"}
+    assert user().get("/api/plan").json() is None
+    assert c.post("/api/plan/delete", json={}).status_code == 200 and c.get("/api/plan").json() is None
+
+
+def test_duels():
+    a, b, kid = user(), user(), user(age="kid")
+    did = a.post("/api/duels", json={"twister": "toy-boat", "score": 80, "seconds": 4}).json()["id"]
+    assert a.post("/api/duels", json={"twister": "nope", "score": 80, "seconds": 4}).status_code == 404
+    assert a.post("/api/duels", json={"twister": "toy-boat", "score": 101, "seconds": 4}).status_code == 422
+    assert TestClient(app).get(f"/api/duels/{did}/preview").json() == {"by": a.get("/api/me").json()["name"].split()[0], "score": 80}
+    assert TestClient(app).get(f"/api/duels/{did}").status_code == 401
+    play = lambda c, s, t: c.post(f"/api/duels/{did}", json={"score": s, "seconds": t}).status_code
+    board = lambda: [(r["score"], r["seconds"], r["me"]) for r in b.get(f"/api/duels/{did}").json()["board"]]
+    assert play(b, 80, 3) == 200 and board() == [(80, 3, True), (80, 4, False)]
+    assert play(b, 70, 1) == 200 and board()[0] == (80, 3, True)  # a worse try changes nothing
+    assert play(a, 95, 9) == 200 and board()[0] == (95, 9, False)
+    page = b.get(f"/api/duels/{did}").json()
+    assert all(" " not in r["name"] and set(r) == {"name", "score", "seconds", "me"} for r in page["board"]) and not page["mine"]
+    assert b.get("/api/duels").json()[0]["place"] == 2
+    assert play(kid, 90, 2) == 403 and kid.get(f"/api/duels/{did}").status_code == 403 and kid.get("/api/duels").status_code == 403
+    with db.connect() as con:
+        con.execute("UPDATE duels SET created=? WHERE id=?", (time.time() - 15 * db.DAY, did))
+    assert b.get(f"/api/duels/{did}").status_code == 404 and play(b, 99, 1) == 404 and b.get("/api/duels").json() == []

@@ -1,0 +1,37 @@
+// Tez aytish: ## id | inglizcha matn | daraja (1 oson, 3 qiyin) ; uz: qaysi tovush mashq bo‘ladi ; tip: maslahat
+## red-lorry | Red lorry, yellow lorry | 1
+uz: r va l
+tip: “r” da til tanglayga tegmaydi, “l” da tegadi.
+## fresh-fish | Fresh fried fish, fish fresh fried | 1
+uz: f va sh
+tip: “f” uchun pastki labingni yuqori tishingga tekkiz.
+## toy-boat | Toy boat, toy boat, toy boat | 1
+uz: oy va oa
+tip: Avval sekin ayt: “toy” bilan “boat” unlisi har xil.
+## big-bug | A big black bug bit a big black bear | 1
+uz: b va qisqa unlilar
+tip: “big” va “bug” farqini aniq ayt.
+## good-cook | How many cookies could a good cook cook | 1
+uz: k va qisqa u
+tip: “good” va “cook” unlisi qisqa.
+## she-sells | She sells seashells by the seashore | 2
+uz: s va sh
+tip: “sh” da labing oldinga cho‘ziladi, “s” da jilmaygandek turadi.
+## peter-piper | Peter Piper picked a peck of pickled peppers | 2
+uz: p
+tip: So‘z boshidagi “p” ni havo bilan, portlatib ayt.
+## wood-chuck | How much wood would a woodchuck chuck if a woodchuck could chuck wood | 2
+uz: w va ch
+tip: “w” ni lablaringni yumaloqlab boshla, “v” emas.
+## betty-botter | Betty Botter bought some butter but she said the butter is bitter | 2
+uz: b, t va unlilar
+tip: butter, bitter, better: faqat unlisi o‘zgaradi.
+## three-thieves | Three free thieves threw three things | 3
+uz: th va f
+tip: “th” da til uchi tishlar orasida turadi.
+## weather | Whether the weather is warm or whether the weather is cold | 3
+uz: w va jarangli th
+tip: “weather” dagi “th” jarangli: til titraydi.
+## sixth-sheep | The sixth sick sheep is sick | 3
+uz: s, sh va th
+tip: “sixth” oxirini shoshmasdan ayt: siks-th.

@@ -42,6 +42,13 @@ CREATE TABLE IF NOT EXISTS members(
   class_id INTEGER NOT NULL REFERENCES classes ON DELETE CASCADE, user_id INTEGER NOT NULL REFERENCES users ON DELETE CASCADE,
   joined REAL NOT NULL, PRIMARY KEY(class_id, user_id));
 CREATE INDEX IF NOT EXISTS members_user ON members(user_id);
+CREATE TABLE IF NOT EXISTS goals(user_id INTEGER PRIMARY KEY REFERENCES users ON DELETE CASCADE, track TEXT NOT NULL, day TEXT NOT NULL, target TEXT NOT NULL);
+-- A tongue twister challenge and everybody's best try at it, the challenger's included.
+CREATE TABLE IF NOT EXISTS duels(id TEXT PRIMARY KEY, owner INTEGER NOT NULL REFERENCES users ON DELETE CASCADE, twister TEXT NOT NULL, created REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS plays(
+  duel TEXT NOT NULL REFERENCES duels ON DELETE CASCADE, user_id INTEGER NOT NULL REFERENCES users ON DELETE CASCADE,
+  score INTEGER NOT NULL, seconds REAL NOT NULL, PRIMARY KEY(duel, user_id));
+CREATE INDEX IF NOT EXISTS plays_user ON plays(user_id);
 -- Chats that get the daily question; user_id is empty for people who started the bot without an account.
 CREATE TABLE IF NOT EXISTS telegram(chat INTEGER PRIMARY KEY, user_id INTEGER REFERENCES users ON DELETE CASCADE, sent_day INTEGER NOT NULL DEFAULT 0);
 """

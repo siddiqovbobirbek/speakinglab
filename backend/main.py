@@ -7,6 +7,7 @@ import re
 import secrets
 import sqlite3
 import time
+from datetime import date, timedelta
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 from typing import Annotated, Literal
@@ -277,7 +278,7 @@ def videos():
             for v in content.DATA["videos"]]
 
 
-EVENT_KINDS = Literal["video", "checkin", "speaking", "shadowing", "general", "mindset", "public", "daily", "kids", "learn", "practice"]
+EVENT_KINDS = Literal["video", "checkin", "speaking", "shadowing", "general", "mindset", "public", "daily", "kids", "twister", "role", "learn", "practice"]
 
 
 def numbers(data):
@@ -306,6 +307,8 @@ def add_event(b: Event, u=Depends(current)):
         world, _, game = b.ref.partition(":")
         if game not in KID_GAMES or not content.find("kids", world):
             raise HTTPException(404, "Bunday o‘yin yo‘q.")
+    if b.kind in ("twister", "role") and not content.find(b.kind + "s", b.ref):
+        raise HTTPException(404, "Bunday mashq yo‘q.")
     with db.connect() as con:
         before = game_of(con, u["id"])
         db.log(con, u["id"], b.kind, b.ref, b.data)
@@ -338,7 +341,7 @@ def daily():
     return {**daily_item(), "answered": n}
 
 
-XP = {"daily": 30, "speaking": 20, "public": 20, "shadowing": 15, "video": 15, "general": 10, "structure": 10, "grammar": 10, "vocab": 10, "kids": 10, "mindset": 5}
+XP = {"daily": 30, "speaking": 20, "public": 20, "shadowing": 15, "video": 15, "general": 10, "structure": 10, "grammar": 10, "vocab": 10, "kids": 10, "twister": 10, "role": 20, "mindset": 5}
 LEVELS = ["Yangi ovoz", "Dadil", "Suhbatdosh", "Hikoyachi", "Notiq", "Usta", "Afsona"]
 
 
@@ -367,6 +370,121 @@ def game_of(con, uid):
     return {"xp": xp, "level": level, "title": LEVELS[min(level, len(LEVELS)) - 1], "from": 50 * level * (level - 1), "next": 50 * level * (level + 1),
             "daily_done": any(r["day"] == day_of(time.time()) for r in kinds("daily")),
             "badges": [{"id": i, "title": t, "how": how, "now": min(n, goal), "goal": goal, "have": n >= goal} for i, t, how, n, goal in badges]}
+
+
+# ---------- exam plan ----------
+class Goal(BaseModel):
+    track: Literal["ielts", "multilevel"]
+    day: date
+    target: text(10, 0) = ""
+
+
+@app.get("/api/plan")
+def plan(u=Depends(current)):
+    with db.connect() as con:
+        r = con.execute("SELECT track, day, target FROM goals WHERE user_id=?", (u["id"],)).fetchone()
+    return dict(r) if r else None
+
+
+@app.post("/api/plan")
+def set_plan(b: Goal, u=Depends(current)):
+    today = date(1970, 1, 1) + timedelta(days=day_of(time.time()))
+    if not today <= b.day <= today + timedelta(days=730):
+        raise HTTPException(422, "Imtihon sanasi bugundan ikki yilgacha bo‘lsin.")
+    with db.connect() as con:
+        con.execute("INSERT OR REPLACE INTO goals VALUES(?,?,?,?)", (u["id"], b.track, b.day.isoformat(), b.target))
+    return {"ok": True}
+
+
+@app.post("/api/plan/delete")
+def drop_plan(u=Depends(current)):
+    with db.connect() as con:
+        con.execute("DELETE FROM goals WHERE user_id=?", (u["id"],))
+    return {"ok": True}
+
+
+# ---------- tongue twister challenges ----------
+DUEL_DAYS, DUEL_SIZE = 14, 30
+
+
+class Try(BaseModel):
+    score: int = Field(ge=0, le=100)
+    seconds: float = Field(gt=0, le=120)
+
+
+class NewDuel(Try):
+    twister: text(80)
+
+
+def player(u=Depends(current)):
+    if u["age"] == "kid":
+        raise HTTPException(403, "Bolalar hisobida bellashuv yo‘q.")
+    return u
+
+
+def live_duel(con, did):
+    d = con.execute("""SELECT d.*, u.name FROM duels d JOIN users u ON u.id=d.owner AND u.blocked=0 WHERE d.id=? AND d.created>?""", (did, time.time() - DUEL_DAYS * db.DAY)).fetchone()
+    if not d or not content.find("twisters", d["twister"]):
+        raise HTTPException(404, "Bu bellashuv topilmadi yoki muddati tugagan.")
+    return d
+
+
+def duel_board(con, did):
+    return con.execute("""SELECT p.*, u.name FROM plays p JOIN users u ON u.id=p.user_id AND u.blocked=0 WHERE p.duel=? ORDER BY p.score DESC, p.seconds""", (did,)).fetchall()
+
+
+@app.get("/api/duels")
+def my_duels(u=Depends(player)):
+    with db.connect() as con:
+        con.execute("DELETE FROM duels WHERE created<?", (time.time() - DUEL_DAYS * db.DAY,))
+        out = []
+        for d in con.execute("""SELECT d.id, d.twister, u.name FROM plays p JOIN duels d ON d.id=p.duel JOIN users u ON u.id=d.owner AND u.blocked=0
+                                WHERE p.user_id=? ORDER BY d.created DESC LIMIT 20""", (u["id"],)).fetchall():
+            ids = [r["user_id"] for r in duel_board(con, d["id"])]
+            out.append({"id": d["id"], "twister": d["twister"], "by": d["name"].split()[0], "place": ids.index(u["id"]) + 1, "size": len(ids)})
+    return out
+
+
+@app.post("/api/duels")
+def duel_create(b: NewDuel, u=Depends(player)):
+    throttle(f"duel:{u['id']}", 20)
+    if not content.find("twisters", b.twister):
+        raise HTTPException(404, "Bunday mashq yo‘q.")
+    did = secrets.token_urlsafe(9)
+    with db.connect() as con:
+        con.execute("INSERT INTO duels VALUES(?,?,?,?)", (did, u["id"], b.twister, time.time()))
+        con.execute("INSERT INTO plays VALUES(?,?,?,?)", (did, u["id"], b.score, b.seconds))
+    return {"id": did}
+
+
+@app.get("/api/duels/{did}/preview")
+def duel_preview(did: str, request: Request):
+    """What a friend sees before signing up: a first name and the score to beat."""
+    throttle(f"duel:{request.client.host}", 60)
+    with db.connect() as con:
+        d = live_duel(con, did)
+        p = con.execute("SELECT score FROM plays WHERE duel=? AND user_id=?", (did, d["owner"])).fetchone()
+    return {"by": d["name"].split()[0], "score": p["score"]}
+
+
+@app.get("/api/duels/{did}")
+def duel_page(did: str, u=Depends(player)):
+    with db.connect() as con:
+        d = live_duel(con, did)
+        return {"id": did, "twister": d["twister"], "by": d["name"].split()[0], "mine": d["owner"] == u["id"],
+                "board": [{"name": r["name"].split()[0], "score": r["score"], "seconds": r["seconds"], "me": r["user_id"] == u["id"]} for r in duel_board(con, did)]}
+
+
+@app.post("/api/duels/{did}")
+def duel_play(did: str, b: Try, u=Depends(player)):
+    with db.connect() as con:
+        live_duel(con, did)
+        old = con.execute("SELECT * FROM plays WHERE duel=? AND user_id=?", (did, u["id"])).fetchone()
+        if not old and con.execute("SELECT COUNT(*) FROM plays WHERE duel=?", (did,)).fetchone()[0] >= DUEL_SIZE:
+            raise HTTPException(409, "Bu bellashuvda joy qolmagan.")
+        if not old or (b.score, -b.seconds) > (old["score"], -old["seconds"]):  # the best try counts
+            con.execute("INSERT OR REPLACE INTO plays VALUES(?,?,?,?)", (did, u["id"], b.score, b.seconds))
+    return {"ok": True}
 
 
 # ---------- classes and the weekly league ----------
