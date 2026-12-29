@@ -1,12 +1,13 @@
 // The children's section: worlds of eight words and a short story, three games each. A child's voice is played back on the device and goes nowhere else:
 // no speech recognition, no upload. Nothing here ever says "wrong".
-import { h, btn, link, head, content, api, track, toast, state, onLeave, shuffle, field } from '../core.js';
+import { h, btn, pic, icon, link, head, content, api, track, toast, state, onLeave, shuffle, field } from '../core.js';
 import { Recorder, speak, hush } from '../speech.js';
 
 const GAMES = [['find', '👂', 'Eshit va top'], ['say', '🎤', 'Eshit va ayt'], ['story', '📖', 'Ertak']];
 const CHEERS = ['Zo‘r!', 'Barakalla!', 'Ajoyib!', 'Qoyil!', 'Ofarin!'];
 const cheer = () => CHEERS[Math.floor(Math.random() * CHEERS.length)];
-const pic = (e, cls = '') => h('span', { class: 'pic ' + cls, 'aria-hidden': 'true' }, e);
+const tag = (e, label) => [pic(e, 'in'), label];
+const HEAR = '🔊', SPEAK = '🎤';
 const fox = (...text) => h('div', { class: 'fox' }, pic('🦊'), h('p', { role: 'status' }, text));
 const dots = (n, at) => h('div', { class: 'kdots', role: 'img', 'aria-label': `${at} / ${n}` }, Array.from({ length: n }, (_, i) => h('i', { class: i < at ? 'on' : '' })));
 const wait = ms => new Promise(r => { const t = setTimeout(r, ms); onLeave(() => clearTimeout(t)); });
@@ -16,11 +17,11 @@ export async function kids([id, game]) {
   const stars = x => GAMES.filter(([g]) => done[`${x.id}:${g}`]).length;
   if (w && GAMES.some(([g]) => g === game)) return play(w, game);
   if (w) return [top(w, '#/kids'), fox(stars(w) === 3 ? 'Bu dunyoni to‘liq ochding! Yana o‘ynaymizmi?' : 'Qaysi o‘yindan boshlaymiz?'),
-    h('div', { class: 'cols steps games' }, GAMES.map(([g, e, t]) => h('a', { class: 'card kid', href: `#/kids/${w.id}/${g}` }, pic(e), h('strong', {}, t), h('span', { 'aria-label': done[`${w.id}:${g}`] ? 'O‘ynalgan' : 'Hali o‘ynalmagan', class: 'kstar' + (done[`${w.id}:${g}`] ? ' on' : '') }, '⭐'))))];
+    h('div', { class: 'cols steps games' }, GAMES.map(([g, e, t]) => h('a', { class: 'card kid', href: `#/kids/${w.id}/${g}` }, pic(e), h('strong', {}, t), h('span', { role: 'img', 'aria-label': done[`${w.id}:${g}`] ? 'O‘ynalgan' : 'Hali o‘ynalmagan' }, pic('⭐', 'kstar' + (done[`${w.id}:${g}`] ? ' on' : ''))))))];
   const full = worlds.filter(x => stars(x) === 3).length;
   return [head(`Salom, ${state.user.name.split(' ')[0]}!`), fox(full ? `Sen ${full} ta dunyoni to‘liq ochding! Bugun qayerga boramiz?` : 'Men Tilla tulkiman. Dunyoni tanla, birga o‘ynaymiz!'),
     h('div', { class: 'cols steps worlds' }, worlds.map(x => h('a', { class: 'card kid' + (stars(x) === 3 ? ' full' : ''), href: '#/kids/' + x.id }, pic(x.meta[0]), h('strong', {}, x.uz[0][0]), h('span', { class: 'small muted' }, x.title),
-      h('span', { class: 'row', role: 'img', 'aria-label': `${stars(x)} / 3 yulduz` }, GAMES.map((_, i) => h('span', { class: 'kstar' + (i < stars(x) ? ' on' : '') }, '⭐')))))),
+      h('span', { class: 'row', role: 'img', 'aria-label': `${stars(x)} / 3 yulduz` }, GAMES.map((_, i) => pic('⭐', 'kstar' + (i < stars(x) ? ' on' : ''))))))),
     h('p', { class: 'small muted' }, 'Ota-onalarga: bu bo‘limda bolaning ovozi yozib saqlanmaydi va hech qayerga yuborilmaydi. ', h('a', { href: '#/parents' }, 'Batafsil'))];
 }
 const top = (w, back) => h('header', { class: 'row between' }, h('div', { class: 'row' }, pic(w.meta[0], 'mid'), h('h1', {}, w.uz[0][0])), link('Ortga', back, 'white'));
@@ -33,7 +34,7 @@ function play(w, game) {
     track('kids', `${w.id}:${game}`);
     const i = GAMES.findIndex(([g]) => g === game), next = GAMES[(i + 1) % GAMES.length];
     stage.replaceChildren(pic('🏆', 'huge pop'), h('h2', { class: 'kword', tabindex: '-1' }, cheer()), h('p', {}, 'Dunyolar xaritasida yangi yulduzing yondi!'),
-      h('div', { class: 'row' }, link(`${next[1]} ${next[2]}`, `#/kids/${w.id}/${next[0]}`, 'go'), link('Boshqa dunyo', '#/kids')));
+      h('div', { class: 'row' }, link(tag(next[1], next[2]), `#/kids/${w.id}/${next[0]}`, 'go'), link('Boshqa dunyo', '#/kids')));
     stage.querySelector('h2').focus({ preventScroll: true });
     speak('Great job!');
   };
@@ -52,15 +53,15 @@ function play(w, game) {
       await Promise.all([speak(item[0]), wait(1200)]);
       if (!gone) run(i + 1);
     };
-    show(i, btn('🔊 Eshitish', () => speak(item[0]), 'go'), msg, h('div', { class: 'four' }, four.map(x => h('button', { type: 'button', class: 'choice', 'aria-label': x[2], onclick: pick(x) }, pic(x[1])))));
+    show(i, btn(tag(HEAR, 'Eshitish'), () => speak(item[0]), 'go'), msg, h('div', { class: 'four' }, four.map(x => h('button', { type: 'button', class: 'choice', 'aria-label': x[2], onclick: pick(x) }, pic(x[1])))));
     speak(item[0]);
   }
 
   function say(item, i) {
     const [en, emoji, uz] = item, msg = h('p', { role: 'status' }, 'Avval eshit, keyin o‘zing ayt'), acts = h('div', { class: 'row' }), next = () => run(i + 1);
     let rec, limit, busy = false;
-    const again = label => acts.replaceChildren(btn('🔊 Eshitish', () => speak(en, 'British', 0.8)), btn(label, record, 'go'));
-    const passed = () => acts.replaceChildren(btn('🎤 Yana aytaman', record), btn('Keyingisi ➡️', next, 'go'));
+    const again = label => acts.replaceChildren(btn(tag(HEAR, 'Eshitish'), () => speak(en, 'British', 0.8)), btn(label, record, 'go'));
+    const passed = () => acts.replaceChildren(btn(tag(SPEAK, 'Yana aytaman'), record), btn('Keyingisi →', next, 'go'));
     async function record() {
       if (busy) return;
       busy = true; hush();
@@ -71,12 +72,12 @@ function play(w, game) {
       try { await rec.start(); } catch {
         rec = null; busy = false;
         msg.textContent = 'Mikrofon yopiq. Ovoz chiqarib ayt va tugmani bos!';
-        return acts.replaceChildren(btn('🔊 Eshitish', () => speak(en, 'British', 0.8)), btn('Aytdim! ➡️', next, 'go'));
+        return acts.replaceChildren(btn(tag(HEAR, 'Eshitish'), () => speak(en, 'British', 0.8)), btn('Aytdim! →', next, 'go'));
       }
       if (gone) return rec.cancel();
       stage.classList.add('live');
       msg.textContent = 'Men eshityapman… Ayt!';
-      acts.replaceChildren(btn('✋ Aytdim', () => stop(), 'go'));
+      acts.replaceChildren(btn(tag('✋', 'Aytdim'), () => stop(), 'go'));
       limit = setTimeout(() => stop(), game === 'story' ? 9000 : 5000);
       await ended;
       clearTimeout(limit);
@@ -85,7 +86,7 @@ function play(w, game) {
       rec = null;
       stage.classList.remove('live');
       if (gone) return URL.revokeObjectURL(r.url);
-      if (!heard) { URL.revokeObjectURL(r.url); busy = false; msg.textContent = 'Ovozing juda sekin chiqdi. Balandroq ayt!'; again('🎤 Yana aytaman'); return acts.append(btn('Keyingisi ➡️', next)); }
+      if (!heard) { URL.revokeObjectURL(r.url); busy = false; msg.textContent = 'Ovozing juda sekin chiqdi. Balandroq ayt!'; again(tag(SPEAK, 'Yana aytaman')); return acts.append(btn('Keyingisi →', next)); }
       msg.textContent = 'Mana sening ovozing!';
       acts.replaceChildren();
       const a = new Audio(r.url), stopPlay = () => { a.pause(); URL.revokeObjectURL(r.url); };
@@ -99,10 +100,10 @@ function play(w, game) {
     }
     onLeave(() => { clearTimeout(limit); rec?.cancel(); });
     show(i, pic(emoji, 'huge'), h('p', { class: 'kword' }, en), h('p', { class: 'muted' }, uz), msg, acts);
-    again('🎤 Aytaman');
+    again(tag(SPEAK, 'Aytaman'));
     speak(en, 'British', 0.8);
   }
-  stage.append(btn('▶️ Boshlash', () => run(0), 'go'));
+  stage.append(btn([icon('play'), 'Boshlash'], () => run(0), 'go'));
   stage.prepend(pic(GAMES.find(([g]) => g === game)[1], 'huge'), h('h2', { class: 'kword' }, GAMES.find(([g]) => g === game)[2]));
   return [top(w, '#/kids/' + w.id), stage];
 }

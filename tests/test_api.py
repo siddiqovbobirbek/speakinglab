@@ -685,3 +685,9 @@ def test_admin_stats():
     assert more(lambda x: x["sources"].get("duel", 0)) == 1 and more(lambda x: x["ages"].get("kid", 0)) == 1
     assert len(s["daily"]) == 14 and s["daily"][-1]["n"] == s["today"] and "name" not in json.dumps(s)
     assert fresh.get("/api/admin/stats").status_code == 403 and TestClient(app).get("/api/admin/stats").status_code == 401
+
+
+def test_every_emoji_has_a_picture():
+    used = {x[1] for w in content.DATA["kids"] for x in w["w"] + w["line"]} | {x["meta"][0] for n in ("kids", "roles") for x in content.DATA[n]} | set("🦊🏆⭐💬🔊🎤✋👂📖")
+    missing = [e for e in used if not (config.ROOT / "frontend/img/e" / ("-".join(f"{ord(c):x}" for c in e if c != "\ufe0f") + ".webp")).exists()]
+    assert not missing, "run: python tools/emoji.py"

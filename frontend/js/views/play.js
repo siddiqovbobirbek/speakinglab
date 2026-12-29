@@ -1,5 +1,5 @@
 // Role-plays, tongue twisters and challenges between friends. All of it works without AI.
-import { h, api, btn, link, card, muted, head, content, track, toast, uz, bar, onLeave } from '../core.js';
+import { h, api, pic, btn, link, card, muted, head, content, track, toast, uz, bar, onLeave } from '../core.js';
 import { mic, speak, listen, similarity, saidWord, hush } from '../speech.js';
 import { saveVoice } from './topics.js';
 
@@ -11,7 +11,7 @@ const act = fn => async e => { const b = e.currentTarget; b.disabled = true; try
 export async function play() {
   const [roles, tw, p, duels] = await Promise.all([content('roles'), content('twisters'), api('/progress'), api('/duels')]), did = p.latest.role || {}, said = p.latest.twister || {};
   return [head('Rol va tez aytish', 'Boshqa odam rolida gapir yoki tilingni chiniqtir.'),
-    h('h2', {}, 'Rolli o‘yinlar'), h('div', { class: 'cols steps' }, roles.map(r => h('a', { class: 'card role', href: '#/role/' + r.id }, h('span', { class: 'pic', 'aria-hidden': 'true' }, r.meta[0]), h('strong', {}, uz(r)), h('p', { class: 'small muted' }, r.title), h('p', { class: 'small', style: 'font-weight:600' }, did[r.id] ? 'O‘ynalgan' : `${r.meta[1]} · 20 XP`)))),
+    h('h2', {}, 'Rolli o‘yinlar'), h('div', { class: 'cols steps' }, roles.map(r => h('a', { class: 'card role', href: '#/role/' + r.id }, pic(r.meta[0]), h('strong', {}, uz(r)), h('p', { class: 'small muted' }, r.title), h('p', { class: 'small', style: 'font-weight:600' }, did[r.id] ? 'O‘ynalgan' : `${r.meta[1]} · 20 XP`)))),
     h('div', { class: 'split' }, card(h('h2', {}, 'Tez aytish'), h('ul', { class: 'list' }, tw.map(t => h('li', { class: 'row between' }, h('div', { class: 'grow' }, h('strong', {}, t.title), h('p', { class: 'small muted' }, `${LEVEL[t.meta[0]]} · ${uz(t)}${said[t.id]?.score != null ? ` · oxirgi natija: ${said[t.id].score}%` : ''}`)), link('Aytish', '#/twister/' + t.id))))),
       card(h('h2', {}, 'Bellashuvlarim'), duels.length ? h('ul', { class: 'list' }, duels.map(d => h('li', { class: 'row between' }, h('div', { class: 'grow' }, h('strong', {}, tw.find(t => t.id === d.twister)?.title || ''), h('p', { class: 'small muted' }, `${d.by} boshlagan · ${d.size} kishi · ${d.place}-o‘rindasan`)), link('Ochish', '#/duel/' + d.id)))) : muted('Tez aytishni mashq qil, keyin natijang bilan do‘stingni bellashuvga chaqir.')))];
 }
@@ -56,7 +56,7 @@ export async function role([id]) {
   let gone = false;
   onLeave(() => { gone = true; });
   const words = r.w.map(([w, m]) => h('div', { class: 'word' }, h('strong', {}, w), h('span', { class: 'small muted' }, m)));
-  const line = ([en, tr]) => [h('div', { class: 'row', style: 'flex-wrap:nowrap' }, h('span', { class: 'pic', 'aria-hidden': 'true' }, '💬'), h('p', { class: 'q sm grow' }, en), listen(en)), h('details', {}, h('summary', { class: 'small' }, 'Tarjimasi'), muted(tr))];
+  const line = ([en, tr]) => [h('div', { class: 'row', style: 'flex-wrap:nowrap' }, pic('💬'), h('p', { class: 'q sm grow' }, en), listen(en)), h('details', {}, h('summary', { class: 'small' }, 'Tarjimasi'), muted(tr))];
   const ask = i => {
     if (i >= r.ask.length) return finish();
     const q = r.ask[i];
@@ -71,10 +71,10 @@ export async function role([id]) {
   const finish = () => {
     const seconds = Math.round(turns.reduce((s, a) => s + a.seconds, 0)), n = turns.reduce((s, a) => s + a.metrics.words, 0);
     track('role', r.id, { seconds, words: n, used: used.size }); saveVoice(turns);
-    host.replaceChildren(h('span', { class: 'pic huge', 'aria-hidden': 'true' }, r.meta[0]), ...line(r.end[0]), h('p', { class: 'note ' + (used.size >= NEED ? 'ok' : '') }, used.size >= NEED ? `Vazifa bajarildi: ${used.size} ta kalit so‘z ishlatding.` : `${used.size} ta kalit so‘z ishlatding. Yana o‘yna va kamida ${NEED} tasini qo‘sh.`), h('p', {}, `${n} ta so‘z${seconds ? `, ${seconds} soniya` : ''} gapirding.`),
+    host.replaceChildren(pic(r.meta[0], 'huge'), ...line(r.end[0]), h('p', { class: 'note ' + (used.size >= NEED ? 'ok' : '') }, used.size >= NEED ? `Vazifa bajarildi: ${used.size} ta kalit so‘z ishlatding.` : `${used.size} ta kalit so‘z ishlatding. Yana o‘yna va kamida ${NEED} tasini qo‘sh.`), h('p', {}, `${n} ta so‘z${seconds ? `, ${seconds} soniya` : ''} gapirding.`),
       h('div', { class: 'row' }, btn('Yana o‘ynash', () => { used.clear(); turns.length = 0; words.forEach(w => w.classList.remove('on')); log.replaceChildren(); hush(); ask(0); }, 'go'), link('Boshqa rol', '#/play')));
     if (!gone) speak(r.end[0][0]);
   };
-  host.append(h('span', { class: 'pic huge', 'aria-hidden': 'true' }, r.meta[0]), h('p', { class: 'read' }, r.scene[0][0]), h('p', { class: 'note' }, h('strong', {}, 'Vazifang: '), r.goal[0][0]), h('div', {}, btn('Boshlash', () => ask(0), 'go')));
+  host.append(pic(r.meta[0], 'huge'), h('p', { class: 'read' }, r.scene[0][0]), h('p', { class: 'note' }, h('strong', {}, 'Vazifang: '), r.goal[0][0]), h('div', {}, btn('Boshlash', () => ask(0), 'go')));
   return [head(uz(r), `${r.title} · ${r.meta[1]}`, link('Ortga', '#/play', 'white')), h('div', { class: 'split' }, h('div', { class: 'stack' }, host, log), card(h('h2', {}, `Kalit so‘zlar: kamida ${NEED} tasini ishlat`), words))];
 }

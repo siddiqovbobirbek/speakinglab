@@ -33,6 +33,12 @@ export function icon(name) {
   return svg;
 }
 
+// Emoji look different, and often poor, on each system, so the site brings its own pictures (tools/emoji.py). A missing one falls back to the emoji.
+export const pic = (emoji, cls = '') => {
+  const name = [...emoji].filter(c => c !== '\ufe0f').map(c => c.codePointAt(0).toString(16)).join('-');
+  const img = h('img', { src: `/img/e/${name}.webp`, alt: '', class: 'pic ' + cls, draggable: 'false', onerror: () => img.replaceWith(h('span', { class: 'pic ' + cls, 'aria-hidden': 'true' }, emoji)) });
+  return img;
+};
 export const btn = (label, onclick, cls = '', props = {}) => h('button', { type: 'button', class: 'btn ' + cls, onclick, ...props }, label);
 export const link = (label, href, cls = '') => h('a', { class: 'btn ' + cls, href }, label);
 export const card = (...kids) => h('section', { class: 'card stack' }, ...kids);
