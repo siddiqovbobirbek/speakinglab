@@ -485,11 +485,12 @@ def test_old_database_gets_new_column(tmp_path, monkeypatch):
     with db.connect() as con:
         con.execute("ALTER TABLE users DROP COLUMN blocked")
         con.execute("ALTER TABLE users DROP COLUMN age")
+        con.execute("ALTER TABLE users DROP COLUMN source")
         con.execute("INSERT INTO users(email,name,pw,created) VALUES('old@example.com','Old','x',0)")
     db.init()
     db.init()
     with db.connect() as con:
-        assert tuple(con.execute("SELECT blocked, age FROM users").fetchone()) == (0, "")
+        assert tuple(con.execute("SELECT blocked, age, source FROM users").fetchone()) == (0, "", "")
 
 
 VOICE = {"files": {"file": ("s", b"x", "audio/webm")}, "data": {"peaks": "1"}}
@@ -629,3 +630,58 @@ def test_duels():
     with db.connect() as con:
         con.execute("UPDATE duels SET created=? WHERE id=?", (time.time() - 15 * db.DAY, did))
     assert b.get(f"/api/duels/{did}").status_code == 404 and play(b, 99, 1) == 404 and b.get("/api/duels").json() == []
+
+
+def test_public_pages(monkeypatch):
+    c = TestClient(app)
+    paths = [u.split("<")[0].removeprefix(config.SITE_URL) for u in c.get("/sitemap.xml").text.split("<loc>")[1:]]
+    assert len(paths) == 3 + len(content.DATA["part1"]) + len(content.DATA["part2"])
+    titles = set()
+    for path in paths:
+        r = c.get(path)
+        assert r.status_code == 200 and r.text.count("<title>") == 1 and 'property="og:image"' in r.text and 'rel="canonical"' in r.text, path
+        assert "noindex" not in r.text
+        titles.add(r.text.split("<title>")[1].split("<")[0])
+    assert len(titles) == len(paths)
+    t = content.DATA["part1"][0]
+    page = c.get(f"/savollar/part-1/{t['id']}").text
+    assert t["q"][0][0] in page and f"/#/start/part1/{t['id']}" in page
+    assert c.get("/savollar/part-1/nope").status_code == 404 and c.get("/savollar/part-9/weekends").status_code == 404
+    assert "Disallow: /api/" in c.get("/robots.txt").text
+    monkeypatch.setitem(t, "title", "<script>x</script>")
+    assert "<script>" not in c.get(f"/savollar/part-1/{t['id']}").text
+
+
+def test_shared_links_show_no_names():
+    c = TestClient(app)
+    r = c.get("/s/K7MPX2QA")
+    assert "/#/join/K7MPX2QA" in r.text and "noindex" in r.text and 'http-equiv="refresh"' in r.text
+    assert "/#/duel/ab_-12345678" in c.get("/d/ab_-12345678").text
+    for bad in ("/d/%22%3E%3Cscript%3E", "/s/" + "a" * 21, "/s/a%3Bb"):
+        assert c.get(bad, follow_redirects=False).status_code == 307
+
+
+def test_manifest_and_images():
+    c = TestClient(app)
+    m = c.get("/manifest.json").json()
+    assert all(c.get(i["src"]).headers["content-type"] == "image/png" for i in m["icons"]) and c.get("/img/og.png").status_code == 200
+
+
+def test_admin_stats():
+    boss = user("admin")
+    now = boss.get("/api/admin/stats").json()
+    fresh, back, gone, kid = user(), user(), user(), user(age="kid")
+    r = TestClient(app).post("/api/auth/register", json={"name": "S", "email": "source@example.com", "password": "password1", "age": "teen", "source": "duel"})
+    assert r.status_code == 200
+    with db.connect() as con:
+        old = time.time() - 9 * db.DAY
+        con.execute("UPDATE users SET created=? WHERE id IN (?,?)", (old, back.uid, gone.uid))
+        for uid, ts in ((back.uid, old), (back.uid, old + 2 * db.DAY), (gone.uid, old), (fresh.uid, time.time()), (boss.uid, time.time())):
+            con.execute("INSERT INTO events(user_id,kind,ref,data,ts) VALUES(?,'twister','toy-boat','{}',?)", (uid, ts))
+    s = boss.get("/api/admin/stats").json()
+    more = lambda f: f(s) - f(now)
+    assert more(lambda x: x["total"]) == 5 and more(lambda x: x["new7"]) == 3 and more(lambda x: x["today"]) == 1 and more(lambda x: x["active30"]) == 3
+    assert more(lambda x: sum(w["ready"] for w in x["weeks"])) == 2 and more(lambda x: sum(w["back"] for w in x["weeks"])) == 1
+    assert more(lambda x: x["sources"].get("duel", 0)) == 1 and more(lambda x: x["ages"].get("kid", 0)) == 1
+    assert len(s["daily"]) == 14 and s["daily"][-1]["n"] == s["today"] and "name" not in json.dumps(s)
+    assert fresh.get("/api/admin/stats").status_code == 403 and TestClient(app).get("/api/admin/stats").status_code == 401

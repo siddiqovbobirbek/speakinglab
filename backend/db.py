@@ -75,7 +75,7 @@ def init():
         con.execute("PRAGMA journal_mode=WAL")
         con.executescript(SCHEMA)
         have = {r["name"] for r in con.execute("PRAGMA table_info(users)")}
-        for name, kind in (("blocked", "INTEGER NOT NULL DEFAULT 0"), ("age", "TEXT NOT NULL DEFAULT ''")):  # age: kid, teen, adult or empty
+        for name, kind in (("blocked", "INTEGER NOT NULL DEFAULT 0"), ("age", "TEXT NOT NULL DEFAULT ''"), ("source", "TEXT NOT NULL DEFAULT ''")):  # age: kid, teen, adult or empty
             if name not in have:
                 con.execute(f"ALTER TABLE users ADD COLUMN {name} {kind}")
 

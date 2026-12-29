@@ -67,6 +67,13 @@ O‘yinlar kontenti: `content/kids.txt`. Ota-onalar sahifasi: `/#/parents`. Unda
 - Bellashuv havolasi 14 kun ochiq turadi, ko‘pi bilan 30 kishi qatnashadi. Natijani brauzer hisoblaydi, shuning uchun u sovrinli musobaqaga yaramaydi.
 - Imtihon rejasidagi kunlik vazifalar `frontend/js/views/plan.js` faylida.
 
+## Google va havolalar
+
+- `/savollar`, `/savollar/part-1/…`, `/savollar/part-2/…`, `/tez-aytish` oddiy HTML sahifalar: Google ularni ko‘radi. Ular `content/` dan o‘zi yasaladi (`backend/pages.py`), `sitemap.xml` ham.
+- Sinf va bellashuv havolalari `/s/KOD` va `/d/ID`: chatda rasm bilan chiqadi, ismlar ko‘rsatilmaydi. Eski `/#/join/…` havolalar ham ishlaydi.
+- Domen o‘zgarsa: `.env` da `SITE_URL`, `frontend/index.html` da `canonical` va `og:` manzillari.
+- Statistika: “Boshqaruv” sahifasida. Tashqi hisoblagich (Google Analytics va h.k.) yo‘q.
+
 ## Sinf va liga
 
 Har kim sinf ochib, havolasini yuborishi mumkin. Sinf egasi a’zolarning XP, ketma-ket kunlari, gapirgan vaqti va oxirgi kirgan kunini ko‘radi; ovoz va emailni ko‘rmaydi. Mentor huquqi bunga bog‘liq emas.

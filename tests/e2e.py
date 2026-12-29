@@ -153,7 +153,7 @@ async def class_flow(browser, base):
     p = await c.new_page()
     p.set_default_timeout(12000)
     p.on("pageerror", lambda e: errors.append(f"class: {e}"))
-    await p.goto(f"/#/join/{code}")
+    await p.goto(f"/s/{code}")  # the link with a preview passes people on
     await expect(p.locator("form .note").first).to_contain_text("Dilnoza seni “9-A sinf” sinfiga taklif qildi")
     for field, value in (("Isming", "Lola"), ("Email", "lola@example.com"), ("Parol", "password1")):
         await p.get_by_label(field).fill(value)
@@ -306,7 +306,7 @@ async def play_flow(browser, base):
     f = await c.new_page()
     f.set_default_timeout(12000)
     f.on("pageerror", lambda e: errors.append(f"friend: {e}"))
-    await f.goto(p.url)
+    await f.goto("/d/" + p.url.split("/")[-1])
     await expect(f.locator("form .note").first).to_contain_text("Botir seni tez aytish bellashuviga chaqirdi. Natijasi: 100%")
     for field, value in (("Isming", "Nodir Aliyev"), ("Email", "nodir@example.com"), ("Parol", "password1")):
         await f.get_by_label(field).fill(value)
@@ -356,6 +356,38 @@ async def plan_flow(browser, base):
     await visit(p, "plan")
     await p.click("text=Rejani o‘chirish")
     await expect(p.locator(".page")).to_contain_text("Imtihoning qachon?")
+
+
+async def visitor_flow(browser, base):
+    """Somebody finds a question page through a search, opens the topic, signs up and lands in it. Every public page fits a phone."""
+    c = await browser.new_context(base_url=base, permissions=["microphone"], viewport={"width": 390, "height": 844})
+    await c.add_init_script(MOCK)
+    p = await c.new_page()
+    p.set_default_timeout(12000)
+    p.on("pageerror", lambda e: errors.append(f"visitor: {e}"))
+    p.on("console", lambda m: m.type == "error" and "401" not in m.text and errors.append(f"visitor {p.url}: {m.text}"))
+    for i, path in enumerate(("/", "/savollar", "/tez-aytish", "/savollar/part-2/inspiring-person", "/savollar/part-1/weekends")):
+        await p.goto(path)
+        await p.wait_for_selector("h1")
+        w = await p.evaluate("() => [document.documentElement.scrollWidth, innerWidth]")
+        assert w[0] <= w[1], f"{path} overflows: {w}"
+        if SHOTS:
+            await p.wait_for_timeout(300)
+            await p.screenshot(path=SHOTS / f"public-{i}.png", full_page=i == 0)
+    await p.click("text=Shu mavzuda gapirish")
+    for field, value in (("Isming", "Google"), ("Email", "search@example.com"), ("Parol", "password1")):
+        await p.get_by_label(field).fill(value)
+    await p.get_by_label("Yoshing").select_option("adult")
+    await p.locator("form button.go").click()
+    await expect(p.locator(".page h1")).to_contain_text("Dam olish kunlari")
+    with sqlite3.connect(pathlib.Path(DATA) / "speakinglab.db", timeout=10) as con:
+        got = con.execute("SELECT source FROM users WHERE email='search@example.com'").fetchone()
+    con.close()
+    assert got == ("topic",)
+    if SHOTS:
+        await p.set_viewport_size({"width": 1360, "height": 850})
+        await p.goto("/savollar/part-1/weekends")
+        await p.screenshot(path=SHOTS / "public-wide.png")
 
 
 async def filter_flow(browser, base):
@@ -530,6 +562,9 @@ async def admin_flow(browser, base):
     await p.get_by_label("Foydalanuvchini qidirish").fill("mehmon@")
     row = p.locator(".user")
     await expect(row).to_have_count(1)
+    await expect(p.locator(".nums")).to_contain_text("o‘quvchi")
+    if SHOTS:
+        await p.screenshot(path=SHOTS / "stats-phone.png", full_page=True)
     await row.get_by_text("Mentor qilish").click()
     await expect(row).to_contain_text("Mentorlikdan olish")
     await row.get_by_text("Bloklash").click()
@@ -657,7 +692,7 @@ async def main():
             br = await pw.chromium.launch(channel="chrome", args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--autoplay-policy=no-user-gesture-required"])
             jobs = {"desktop": sweep(br, base, "Desktop", {"width": 1360, "height": 850}), "phone": sweep(br, base, "Phone", {"width": 390, "height": 844}),
                     "exam": exam_flow(br, base), "drills": drill_flow(br, base), "shadowing": shadow_flow(br, base), "talk": talk_flow(br, base), "mentor": mentor_flow(br, base), "admin": admin_flow(br, base),
-                    "call": call_flow(br, base), "ai": ai_flow(br, smart), "fallback": fallback_flow(br, base), "filter": filter_flow(br, base), "guest": guest_flow(br, base), "class": class_flow(br, base), "kids": kids_flow(br, base), "teen": teen_flow(br, base), "play": play_flow(br, base), "plan": plan_flow(br, base)}
+                    "call": call_flow(br, base), "ai": ai_flow(br, smart), "fallback": fallback_flow(br, base), "filter": filter_flow(br, base), "guest": guest_flow(br, base), "class": class_flow(br, base), "kids": kids_flow(br, base), "teen": teen_flow(br, base), "play": play_flow(br, base), "plan": plan_flow(br, base), "visitor": visitor_flow(br, base)}
             res = await asyncio.gather(*jobs.values(), return_exceptions=True)
             await br.close()
     finally:

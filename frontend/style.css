@@ -70,6 +70,10 @@ iframe,video{width:100%;aspect-ratio:16/9;border:0;border-radius:24px;background
 .auth .ratio{max-width:520px}.auth form{align-self:center;justify-self:center;width:min(380px,100% - 40px);padding:40px 0}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:13px 20px;border-radius:14px;font-weight:600;max-width:calc(100vw - 32px);opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;border:1px solid #ffffff40}#toast.on{opacity:1}
 .cols.tiles{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}.cols.steps{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+/* visitors and statistics */
+.about{max-width:1200px;margin:0 auto;padding:56px 20px 80px}.top nav a:not(.btn){font-weight:600}
+.words.nums{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.nums .word{background:var(--card)}
+.days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;align-items:end;min-height:150px;text-align:center}.days div{display:grid;gap:4px;justify-items:center;min-width:0}.days i{display:block;width:70%;min-height:3px;border-radius:5px;background:var(--go)}
 /* roles and the share card */
 a.card.role{display:grid;justify-items:start;align-content:start;gap:4px}.share canvas{width:min(100%,340px);height:auto;border-radius:18px;display:block}.done{color:var(--ok)}
 /* children */

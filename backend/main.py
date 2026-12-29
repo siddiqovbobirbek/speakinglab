@@ -18,7 +18,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, StringConstraints
 
-from . import ai, config, content, db, telegram
+from . import ai, config, content, db, pages, telegram
 
 log = logging.getLogger("speakinglab")
 SESSION_DAYS = 30
@@ -116,6 +116,7 @@ class Register(Login):
     name: text(60)
     age: Age | None = None
     guardian: bool = False
+    source: Literal["", "class", "duel", "topic", "trial"] = ""  # the kind of link that brought them
 
 
 class SetAge(BaseModel):
@@ -162,7 +163,7 @@ def register(b: Register, request: Request, response: Response):
     need_guardian(b)
     with db.connect() as con:
         try:
-            cur = con.execute("INSERT INTO users(email,name,pw,age,created) VALUES(?,?,?,?,?)", (b.email, b.name, hash_pw(b.password), b.age or "", time.time()))
+            cur = con.execute("INSERT INTO users(email,name,pw,age,source,created) VALUES(?,?,?,?,?,?)", (b.email, b.name, hash_pw(b.password), b.age or "", b.source, time.time()))
         except sqlite3.IntegrityError:
             raise HTTPException(409, "Bu email allaqachon ro‘yxatdan o‘tgan.")
         open_session(con, response, cur.lastrowid)
@@ -1318,6 +1319,34 @@ async def admin_delete(uid: int, u=Depends(admin)):
     return {"ok": True}
 
 
+@app.get("/api/admin/stats")
+def admin_stats(u=Depends(admin)):
+    """Do people come, and do they come back? Counts of learners only: mentors and admins would hide the answer on a small site."""
+    today = day_of(time.time())
+    with db.connect() as con:
+        people = {r["id"]: r for r in con.execute("SELECT id, age, source, created FROM users WHERE role='student'")}
+        rows = [r for r in con.execute(f"""SELECT user_id, kind, CAST((ts + {5 * 3600}) / {db.DAY} AS INTEGER) AS day, COUNT(*) AS n FROM events
+                                           WHERE kind NOT IN ('ai','learn','practice') GROUP BY 1, 2, 3""") if r["user_id"] in people]
+    days = defaultdict(set)
+    for r in rows:
+        days[r["user_id"]].add(r["day"])
+    active = lambda a, b=today: len({r["user_id"] for r in rows if a <= r["day"] <= b})
+    weeks, monday = [], today - (today + 3) % 7
+    for start in range(monday - 35, monday + 1, 7):
+        new = [(i, day_of(p["created"])) for i, p in people.items() if start <= day_of(p["created"]) < start + 7]
+        ready = [(i, d) for i, d in new if d + 7 < today]  # their first seven days are over, so the answer is final
+        weeks.append({"start": start * db.DAY, "new": len(new), "ready": len(ready), "back": sum(any(d < x <= d + 7 for x in days[i]) for i, d in ready)})
+    kinds = defaultdict(lambda: [set(), 0])
+    for r in rows:
+        if r["day"] > today - 30:
+            kinds[r["kind"]][0].add(r["user_id"])
+            kinds[r["kind"]][1] += r["n"]
+    count = lambda key: {v: sum(p[key] == v for p in people.values()) for v in {p[key] for p in people.values()}}
+    return {"total": len(people), "new7": sum(day_of(p["created"]) > today - 7 for p in people.values()), "today": active(today), "active7": active(today - 6), "active30": active(today - 29),
+            "weeks": weeks, "daily": [{"day": d * db.DAY, "n": active(d, d)} for d in range(today - 13, today + 1)],
+            "kinds": sorted(({"kind": k, "people": len(p), "times": n} for k, (p, n) in kinds.items()), key=lambda x: (-x["people"], -x["times"])), "ages": count("age"), "sources": count("source")}
+
+
 class Video(BaseModel):
     url: text(300, 0) = ""
     professor: text(80, 0) = ""
@@ -1354,4 +1383,5 @@ async def headers(request: Request, call_next):
     return r
 
 
+app.include_router(pages.router)
 app.mount("/", StaticFiles(directory=config.ROOT / "frontend", html=True), name="frontend")

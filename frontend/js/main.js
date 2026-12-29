@@ -30,6 +30,13 @@ const SECTION = { start: 'topics', prepare: 'topics', general: 'topics', public:
 // Addresses from the first version of the site, still used by tasks mentors have already assigned.
 const OLD = { 'exam/part1': 'topics/part1', 'exam/part2': 'topics/part2', 'exam/simulation': 'topics/mock', 'exam/multilevel': 'topics', progress: 'growth', support: 'growth' };
 
+// What a visitor reads under the sign-up form.
+const ABOUT = [['Kunlik savol', 'Har kuni bitta qiziq savol. Bir daqiqa gapirasan, tezliging va pauzalaringni ko‘rasan.'], ['Imtihonga tayyorgarlik', 'IELTS va Multilevel mavzulari, so‘zlar, namuna javoblar va sanagacha kunlik reja.'], ['Rol va tez aytish', 'Detektiv yoki bloger bo‘lib gapir, do‘stingni tez aytish bellashuviga chaqir.'],
+  ['Bolalar uchun', '12 yosh va undan kichiklarga alohida o‘yinlar. Bolaning ovozi qurilmadan chiqmaydi.'], ['Ustozlar uchun', 'Sinf och, havolani yubor va kim muntazam mashq qilayotganini ko‘r.'], ['Bepul', 'Sinab ko‘rish uchun hisob ham shart emas. Kerakli narsa: mikrofon va Chrome yoki Edge.']];
+// The browser offers installation once; the menu keeps the offer.
+let installer = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installer = e; });
+addEventListener('appinstalled', () => { installer = null; });
 const app = document.getElementById('app');
 let turn = 0, streak = null, game = null;
 
@@ -50,13 +57,13 @@ function auth(mode = 'login') {
   if (code) api('/classes/code/' + code).then(c => { invited.textContent = `${c.teacher} seni “${c.name}” sinfiga taklif qildi. Avval hisob och yoki kir.`; invited.hidden = false; }).catch(() => {});
   const fight = location.hash.match(/^#\/duel\/([\w-]{6,20})$/)?.[1];
   if (fight) api(`/duels/${fight}/preview`).then(d => { invited.textContent = `${d.by} seni tez aytish bellashuviga chaqirdi. Natijasi: ${d.score}%. Avval hisob och yoki kir.`; invited.hidden = false; }).catch(() => {});
-  app.replaceChildren(h('main', { class: 'auth' },
+  app.replaceChildren(h('main', {}, h('div', { class: 'auth' },
     h('section', { class: 'pitch' }, h('div', { class: 'logo' }, 'Fluent Mind'), h('div', {}, h('h1', {}, 'Ozroq o‘rgan, ko‘proq gapir'), h('p', {}, 'IELTS, Multilevel, kundalik suhbat va sahna nutqi uchun ovozli mashq.'), h('div', { class: 'row', style: 'margin-top:24px' }, link('Ro‘yxatdan o‘tmasdan sinab ko‘r', '#/try', 'go'))),
       h('div', { class: 'ratio' }, h('div', {}, h('i', {}), h('strong', {}, '20% o‘rganish')), h('div', {}, h('i', {}), h('strong', {}, '80% mashq')))),
     h('form', { class: 'stack', onsubmit: async e => {
       e.preventDefault(); send.disabled = true;
       try {
-        await api('/auth/' + mode, { email: email.value, password: pw.value, ...(mode === 'register' ? { name: name.value, ...who.value } : {}) });
+        await api('/auth/' + mode, { email: email.value, password: pw.value, ...(mode === 'register' ? { name: name.value, ...who.value, source: guest.result ? 'trial' : { join: 'class', duel: 'duel', start: 'topic', twister: 'topic', role: 'topic' }[location.hash.split('/')[1]] || '' } : {}) });
         state.user = await api('/me');
         const g = guest.result;
         guest.result = null;
@@ -65,7 +72,8 @@ function auth(mode = 'login') {
         route();
       } catch (x) { err.textContent = x.message; err.hidden = false; }
       send.disabled = false;
-    } }, invited, title, nameF, ageF, field('Email', email), field('Parol (kamida 8 belgi)', pw), err, send, swap, forgot, h('p', { class: 'small' }, h('a', { href: '#/parents' }, 'Ota-onalar uchun: bolalar xavfsizligi')))));
+    } }, invited, title, nameF, ageF, field('Email', email), field('Parol (kamida 8 belgi)', pw), err, send, swap, forgot, h('p', { class: 'small' }, h('a', { href: '#/parents' }, 'Ota-onalar uchun: bolalar xavfsizligi')))),
+    h('section', { class: 'about stack' }, h('h2', { class: 'display' }, 'Bu yerda nima bor'), h('div', { class: 'cols tiles' }, ABOUT.map(([t, d]) => h('div', { class: 'card stack mid' }, h('h3', {}, t), h('p', {}, d)))), h('p', {}, 'Avval o‘qib ko‘rmoqchimisan? ', h('a', { href: '/savollar' }, 'IELTS Speaking savollari'), ' · ', h('a', { href: '/tez-aytish' }, 'Inglizcha tez aytishlar')))));
 }
 
 // Time on learning pages and practice pages feeds the 20/80 split on "O‘sishim". Hidden tabs do not count.
@@ -87,7 +95,7 @@ export async function route() {
   const mine = ++turn;
   leave(); hush(); closeClock();
   if (!state.user && location.hash === '#/parents') return void app.replaceChildren(h('div', {}, h('header', { class: 'top' }, h('a', { class: 'logo', href: '#/' }, 'Fluent Mind')), h('main', { class: 'page stack' }, parents())));
-  if (!state.user) return location.hash === '#/try' ? trial(app, mode => { leave(); auth(mode); }) : auth(/^#\/(join|duel)\//.test(location.hash) ? 'register' : 'login');
+  if (!state.user) return location.hash === '#/try' ? trial(app, mode => { leave(); auth(mode); }) : auth(/^#\/(join|duel|start|twister|role)\//.test(location.hash) ? 'register' : 'login');
   let path = 'home';
   try { path = decodeURIComponent(location.hash.slice(2)) || path; } catch { /* a broken link opens the home page */ }
   const old = Object.keys(OLD).find(k => path === k || path.startsWith(k + '/'));
@@ -106,7 +114,7 @@ export async function route() {
     h('div', { class: 'main' }, h('header', { class: 'top' },
       btn(icon('menu'), e => { e.stopPropagation(); document.body.classList.toggle('nav-open'); }, 'icon-b menu', { 'aria-label': 'Menyu' }),
       kid ? h('span', { class: 'grow' }) : h('div', { class: 'track', role: 'group', 'aria-label': 'Yo‘nalish' }, TRACKS.map(([id, label]) => h('button', { type: 'button', 'aria-pressed': String(id === cur), onclick: () => pick(id) }, label))),
-      h('div', { class: 'me' }, days, h('details', {}, h('summary', {}, state.user.name.split(' ')[0]), h('div', { class: 'drop' }, link('Hisobim', '#/account'), btn('Chiqish', async () => { try { await api('/auth/logout', {}); state.user = null; streak = game = null; route(); } catch (e) { toast(e.message); } }))))), page)));
+      h('div', { class: 'me' }, days, h('details', {}, h('summary', {}, state.user.name.split(' ')[0]), h('div', { class: 'drop' }, link('Hisobim', '#/account'), installer && btn('Telefonga o‘rnatish', () => { installer?.prompt(); installer = null; }), btn('Chiqish', async () => { try { await api('/auth/logout', {}); state.user = null; streak = game = null; route(); } catch (e) { toast(e.message); } }))))), page)));
   scrollTo(0, 0);
   refresh = () => api('/progress').then(p => { streak = p.streak; game = p.game; showStreak(); }).catch(() => {});
   refresh();

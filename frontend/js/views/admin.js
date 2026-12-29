@@ -7,9 +7,24 @@ const day = ts => ts ? new Date(ts * 1000).toLocaleDateString('ru-RU') : '–';
 // A button that asks once more before doing something that cannot be undone.
 const sure = (label, question, fn) => { const b = btn(label, () => { if (b.textContent !== question) { b.textContent = question; setTimeout(() => { b.textContent = label; }, 5000); return; } fn(); }, 'white'); return b; };
 
+const KINDS = { daily: 'Kunlik savol', speaking: 'Imtihon mavzulari va AI suhbat', public: 'Public Speaking', general: 'General', shadowing: 'Shadowing', video: 'Video darslar', structure: 'Structures', grammar: 'Grammar', vocab: 'Vocabulary', mindset: 'Nafas mashqlari', checkin: 'Ishonch so‘rovi', kids: 'Bolalar', twister: 'Tez aytish', role: 'Rolli o‘yinlar', score: 'AI bahosi' };
+const FROM = { class: 'Sinf havolasi', duel: 'Bellashuv havolasi', topic: 'Savol sahifasi', trial: 'Ro‘yxatsiz sinash', '': 'To‘g‘ridan-to‘g‘ri yoki noma’lum' };
+const dm = ts => { const d = new Date(ts * 1000); return `${String(d.getUTCDate()).padStart(2, '0')}.${String(d.getUTCMonth() + 1).padStart(2, '0')}`; };
+const table = (heads, rows) => h('div', { class: 'scroll' }, h('table', {}, h('tr', {}, heads.map(t => h('th', {}, t))), rows.map(r => h('tr', {}, r.map(t => h('td', {}, t))))));
+function stats(s) {
+  const top = Math.max(1, ...s.daily.map(d => d.n)), ready = s.weeks.reduce((a, w) => a + w.ready, 0), back = s.weeks.reduce((a, w) => a + w.back, 0);
+  const num = (n, t) => h('div', { class: 'word' }, h('strong', { class: 'display' }, n), h('span', { class: 'small muted' }, t));
+  return [h('div', { class: 'words nums' }, num(s.total, 'o‘quvchi'), num(s.new7, 'yangi, 7 kunda'), num(s.today, 'bugun mashq qildi'), num(s.active7, '7 kunda mashq qildi'), num(s.active30, '30 kunda mashq qildi'), num(ready ? `${Math.round(back / ready * 100)}%` : '–', 'birinchi haftada qaytgan')),
+    h('div', { class: 'cols' },
+      card(h('h2', {}, 'Kunlik faollik, 14 kun'), h('div', { class: 'days', role: 'img', 'aria-label': s.daily.map(d => `${dm(d.day)}: ${d.n}`).join(', ') }, s.daily.map(d => h('div', {}, h('span', { class: 'small' }, d.n || ''), h('i', { style: `height:${d.n / top * 110}px` }), h('span', { class: 'small muted' }, dm(d.day).slice(0, 2))))), muted('Kamida bitta mashq bajargan o‘quvchilar soni.')),
+      card(h('h2', {}, 'Qaytib kelyaptimi?'), table(['Hafta', 'Yangi', 'Qaytgan'], s.weeks.map(w => [dm(w.start), w.new, w.ready ? `${w.back} / ${w.ready}` : w.new ? 'hali erta' : '–'])), muted('Ro‘yxatdan o‘tgandan keyingi 7 kun ichida boshqa kuni ham mashq qilganlar. Yetti kuni to‘lmaganlar hisobga kirmaydi.')),
+      card(h('h2', {}, 'Nimadan foydalanishyapti, 30 kun'), s.kinds.length ? table(['Bo‘lim', 'Odam', 'Marta'], s.kinds.map(k => [KINDS[k.kind] || k.kind, k.people, k.times])) : muted('Hali mashq yo‘q.')),
+      card(h('h2', {}, 'Kimlar va qayerdan'), table(['Yosh guruhi', 'Odam'], AGES.map(([v, t]) => [v ? t : 'Belgilanmagan', s.ages[v] || 0])), table(['Qanday kelgan', 'Odam'], Object.entries(FROM).map(([v, t]) => [t, s.sources[v] || 0]))))];
+}
+
 export async function admin() {
   if (state.user.role !== 'admin') return [head('Boshqaruv'), card(muted('Bu bo‘lim faqat administrator uchun.'))];
-  const videos = await content('videos'), list = h('div', { class: 'stack mid' }), count = h('p', { class: 'small muted', role: 'status' });
+  const [videos, numbers] = await Promise.all([content('videos'), api('/admin/stats')]), list = h('div', { class: 'stack mid' }), count = h('p', { class: 'small muted', role: 'status' });
   const search = h('input', { type: 'search', placeholder: 'Ism yoki email', 'aria-label': 'Foydalanuvchini qidirish' });
   let turn = 0, timer;
   const load = async () => {
@@ -42,6 +57,6 @@ export async function admin() {
     } }, h('h3', {}, v.title), field('Video havolasi', url), field('Professor', professor), field('Davomiyligi', length), h('div', {}, h('button', { class: 'btn ink' }, 'Saqlash')));
   };
   await load();
-  return [head('Boshqaruv', 'Hisoblar va video darslar.'), h('div', { class: 'split', style: 'grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))' },
+  return [head('Boshqaruv', 'Statistika, hisoblar va video darslar.'), ...stats(numbers), h('div', { class: 'split', style: 'grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))' },
     card(h('h2', {}, 'Foydalanuvchilar'), search, count, list), card(h('h2', {}, 'Video darslar'), muted('YouTube havolasi yoki .mp4 manzili. Bo‘sh qoldirsang, o‘quvchi konspektni ko‘radi.'), videos.map(video)))];
 }
