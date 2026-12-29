@@ -3,7 +3,7 @@ import re
 
 from .config import ROOT
 
-NAMES = ["videos", "part1", "part2", "multilevel", "structures", "general", "grammar", "shadowing", "vocab", "public", "mindset", "daily"]
+NAMES = ["videos", "part1", "part2", "multilevel", "structures", "general", "grammar", "shadowing", "vocab", "public", "mindset", "daily", "kids"]
 
 
 def parse(text, name="content"):

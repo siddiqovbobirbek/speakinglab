@@ -1,3 +1,4 @@
+import { askAge } from './kids.js';
 import { h, api, btn, card, muted, head, select, field, content, state, store, onLeave, toast, track, uz, pair } from '../core.js';
 import { again, speak } from '../speech.js';
 
@@ -58,6 +59,8 @@ export async function talk([mode]) {
 }
 
 export async function partner([mode, id]) {
+  if (state.user.age !== 'adult') return [head('Tirik sherik', 'Boshqa odam bilan ovozda suhbat.'), state.user.age ? h('section', { class: 'card stack', style: 'max-width:640px' }, h('p', {}, 'Bu bo‘lim faqat 18 yoshdan kattalar uchun: suhbatdoshlar bir-birini tanimaydi. Sen AI bilan suhbatda yoki sinfingda mashq qil.'), h('div', { class: 'row' }, h('a', { class: 'btn go', href: '#/talk' }, 'AI bilan suhbat'), h('a', { class: 'btn', href: '#/classes' }, 'Sinfim')))
+    : askAge(() => dispatchEvent(new Event('hashchange')))];
   if (mode === 'room') return room(id);
   return [head('Tirik sherik', 'O‘zingdek o‘rganayotgan odam bilan ovozda gaplash.', h('a', { class: 'btn white', href: '#/talk' }, 'AI bilan suhbat')), await realPartner()];
 }

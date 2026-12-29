@@ -11,15 +11,18 @@ import { mind } from './views/mind.js';
 import { admin } from './views/admin.js';
 import { classes, join } from './views/classes.js';
 import { daily, trial, guest } from './views/daily.js';
+import { kids, parents, ageFields } from './views/kids.js';
 
 export const NAV = [
-  [null, [['home', 'Bosh sahifa', 'home'], ['daily', 'Kunlik savol', 'star']]],
+  [null, [['home', 'Bosh sahifa', 'home'], ['daily', 'Kunlik savol', 'star'], ['kids', 'Bolalar', 'smile']]],
   ['20% o‘rganish', [['videos', 'Video darslar', 'video']]],
   ['80% mashq', [['topics', 'Mavzular', 'grid'], ['talk', 'AI bilan suhbat', 'chat'], ['structures', 'Structures va Chunks', 'copy'], ['grammar', 'Grammar', 'lines'], ['shadowing', 'Shadowing', 'wave'], ['vocab', 'Vocabulary', 'book']]],
   ['Holat va natija', [['classes', 'Sinf va liga', 'users'], ['mind', 'Ishonch', 'heart'], ['growth', 'O‘sishim va mentor', 'chart']]],
 ];
+// A child's account has its own short menu, and every other address opens the games.
+const KID_NAV = [[null, [['kids', 'O‘yinlar', 'smile'], ['classes', 'Sinf va liga', 'users'], ['account', 'Hisobim', 'user']]]], KID_VIEWS = new Set(['kids', 'classes', 'join', 'account', 'parents']);
 const ADMIN = ['Sayt', [['admin', 'Boshqaruv', 'shield']]];
-const VIEWS = { admin, classes, join, daily, try: daily, home: home.home, growth: home.growth, account: home.account, videos, topics: topics.topics, start: topics.start, prepare: topics.prepare, general: general.general, public: general.publicTask,
+const VIEWS = { admin, kids, parents, classes, join, daily, try: daily, home: home.home, growth: home.growth, account: home.account, videos, topics: topics.topics, start: topics.start, prepare: topics.prepare, general: general.general, public: general.publicTask,
   talk, partner, structures: drills.structures, grammar: drills.grammar, shadowing: drills.shadowing, vocab, mind };
 const SECTION = { start: 'topics', prepare: 'topics', general: 'topics', public: 'topics', partner: 'talk', try: 'daily', join: 'classes' };
 // Addresses from the first version of the site, still used by tasks mentors have already assigned.
@@ -30,10 +33,10 @@ let turn = 0, streak = null, game = null;
 
 function auth(mode = 'login') {
   const name = h('input', { autocomplete: 'name', maxlength: 60 }), email = h('input', { type: 'email', required: true, autocomplete: 'email' }), pw = h('input', { type: 'password', required: true, minlength: 8 });
-  const nameF = field('Isming', name), err = h('p', { class: 'note bad', hidden: true, role: 'alert' }), title = h('h3', {}), invited = h('p', { class: 'note', hidden: true }), send = h('button', { class: 'btn go' }), swap = btn('', () => { mode = mode === 'login' ? 'register' : 'login'; paint(); }, 'white');
+  const nameF = field('Isming', name), who = ageFields(), ageF = h('div', { class: 'stack' }, who.nodes), err = h('p', { class: 'note bad', hidden: true, role: 'alert' }), title = h('h3', {}), invited = h('p', { class: 'note', hidden: true }), send = h('button', { class: 'btn go' }), swap = btn('', () => { mode = mode === 'login' ? 'register' : 'login'; paint(); }, 'white');
   const paint = () => {
     const reg = mode === 'register';
-    nameF.hidden = !reg; name.required = reg; err.hidden = true;
+    nameF.hidden = ageF.hidden = !reg; name.required = who.age.required = reg; err.hidden = true;
     pw.autocomplete = reg ? 'new-password' : 'current-password';
     title.textContent = reg ? 'Ro‘yxatdan o‘tish' : 'Kirish';
     send.textContent = reg ? 'Hisob ochish' : 'Kirish';
@@ -49,7 +52,7 @@ function auth(mode = 'login') {
     h('form', { class: 'stack', onsubmit: async e => {
       e.preventDefault(); send.disabled = true;
       try {
-        await api('/auth/' + mode, { email: email.value, password: pw.value, name: name.value });
+        await api('/auth/' + mode, { email: email.value, password: pw.value, ...(mode === 'register' ? { name: name.value, ...who.value } : {}) });
         state.user = await api('/me');
         const g = guest.result;
         guest.result = null;
@@ -58,14 +61,14 @@ function auth(mode = 'login') {
         route();
       } catch (x) { err.textContent = x.message; err.hidden = false; }
       send.disabled = false;
-    } }, invited, title, nameF, field('Email', email), field('Parol (kamida 8 belgi)', pw), err, send, swap, forgot)));
+    } }, invited, title, nameF, ageF, field('Email', email), field('Parol (kamida 8 belgi)', pw), err, send, swap, forgot, h('p', { class: 'small' }, h('a', { href: '#/parents' }, 'Ota-onalar uchun: bolalar xavfsizligi')))));
 }
 
 // Time on learning pages and practice pages feeds the 20/80 split on "O‘sishim". Hidden tabs do not count.
 let clock = null;
 // Choosing a track opens the section's own list again, so an open lesson or a picked tab cannot hide the change.
 const FILTERED = new Set(['topics', 'videos', 'structures', 'grammar', 'shadowing']);
-const LEARN = new Set(['videos', 'prepare']), PRACTICE = new Set(['start', 'general', 'public', 'talk', 'partner', 'structures', 'grammar', 'shadowing', 'vocab', 'daily', 'try']);
+const LEARN = new Set(['videos', 'prepare']), PRACTICE = new Set(['start', 'general', 'public', 'talk', 'partner', 'structures', 'grammar', 'shadowing', 'vocab', 'daily', 'try', 'kids']);
 function closeClock() {
   if (!clock) return;
   const seconds = Math.round((clock.sum + (document.hidden ? 0 : Date.now() - clock.from)) / 1000), kind = clock.kind;
@@ -79,11 +82,14 @@ let refresh = () => {};
 export async function route() {
   const mine = ++turn;
   leave(); hush(); closeClock();
+  if (!state.user && location.hash === '#/parents') return void app.replaceChildren(h('div', {}, h('header', { class: 'top' }, h('a', { class: 'logo', href: '#/' }, 'Fluent Mind')), h('main', { class: 'page stack' }, parents())));
   if (!state.user) return location.hash === '#/try' ? trial(app, mode => { leave(); auth(mode); }) : auth(location.hash.startsWith('#/join/') ? 'register' : 'login');
   let path = 'home';
   try { path = decodeURIComponent(location.hash.slice(2)) || path; } catch { /* a broken link opens the home page */ }
   const old = Object.keys(OLD).find(k => path === k || path.startsWith(k + '/'));
   if (old) path = OLD[old];
+  const kid = state.user.age === 'kid';
+  if (kid && !KID_VIEWS.has(path.split('/')[0])) path = 'kids';
   const [view, ...args] = path.split('/'), section = SECTION[view] || view, cur = curTrack();
   if (LEARN.has(view) || PRACTICE.has(view)) clock = { kind: LEARN.has(view) ? 'learn' : 'practice', sum: 0, from: Date.now() };
   const page = h('main', { class: 'page stack' }, h('p', { class: 'muted' }, 'Yuklanmoqda…')), days = h('span', { class: 'streak' });
@@ -92,16 +98,16 @@ export async function route() {
   const pick = id => { store.set('track', id); FILTERED.has(section) && location.hash !== '#/' + section ? location.hash = '#/' + section : route(); };
   document.body.classList.remove('nav-open');
   app.replaceChildren(h('div', { class: 'shell' },
-    h('aside', { class: 'side' }, h('a', { class: 'logo', href: '#/home' }, 'Fluent Mind'), [...NAV, ...(state.user.role === 'admin' ? [ADMIN] : [])].map(([group, items]) => [group && h('div', { class: 'group' }, group), items.map(([p, label, ic]) => h('a', { class: 'nav', href: '#/' + p, 'aria-current': section === p && 'page' }, icon(ic), label))])),
+    h('aside', { class: 'side' }, h('a', { class: 'logo', href: '#/home' }, 'Fluent Mind'), [...(kid ? KID_NAV : NAV), ...(state.user.role === 'admin' ? [ADMIN] : [])].map(([group, items]) => [group && h('div', { class: 'group' }, group), items.map(([p, label, ic]) => h('a', { class: 'nav', href: '#/' + p, 'aria-current': section === p && 'page' }, icon(ic), label))])),
     h('div', { class: 'main' }, h('header', { class: 'top' },
       btn(icon('menu'), e => { e.stopPropagation(); document.body.classList.toggle('nav-open'); }, 'icon-b menu', { 'aria-label': 'Menyu' }),
-      h('div', { class: 'track', role: 'group', 'aria-label': 'Yo‘nalish' }, TRACKS.map(([id, label]) => h('button', { type: 'button', 'aria-pressed': String(id === cur), onclick: () => pick(id) }, label))),
-      h('div', { class: 'me' }, days, h('details', {}, h('summary', {}, state.user.name.split(' ')[0]), h('div', { class: 'drop' }, link('Parolni almashtirish', '#/account'), btn('Chiqish', async () => { try { await api('/auth/logout', {}); state.user = null; streak = game = null; route(); } catch (e) { toast(e.message); } }))))), page)));
+      kid ? h('span', { class: 'grow' }) : h('div', { class: 'track', role: 'group', 'aria-label': 'Yo‘nalish' }, TRACKS.map(([id, label]) => h('button', { type: 'button', 'aria-pressed': String(id === cur), onclick: () => pick(id) }, label))),
+      h('div', { class: 'me' }, days, h('details', {}, h('summary', {}, state.user.name.split(' ')[0]), h('div', { class: 'drop' }, link('Hisobim', '#/account'), btn('Chiqish', async () => { try { await api('/auth/logout', {}); state.user = null; streak = game = null; route(); } catch (e) { toast(e.message); } }))))), page)));
   scrollTo(0, 0);
   refresh = () => api('/progress').then(p => { streak = p.streak; game = p.game; showStreak(); }).catch(() => {});
   refresh();
   try {
-    const nodes = await (VIEWS[view] || home.home)(args);
+    const nodes = await (Object.hasOwn(VIEWS, view) ? VIEWS[view] : home.home)(args);
     if (mine === turn) page.replaceChildren(...[nodes].flat().filter(Boolean));
   } catch (e) {
     if (mine !== turn || !state.user) return;

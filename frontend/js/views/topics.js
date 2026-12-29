@@ -112,7 +112,7 @@ function summary(turns) {
 const longest = turns => turns.filter(t => t.blob && t.seconds >= 3).sort((a, b) => b.seconds - a.seconds)[0];
 export const saveVoice = turns => { // the longest answer represents today's voice on "O‘sishim"
   const best = longest(turns);
-  if (!best) return;
+  if (!best || ['kid', 'teen'].includes(state.user.age)) return; // under 18: the voice stays on the device
   const f = new FormData(); f.append('file', best.blob, 'speech'); f.append('peaks', best.peaks.join(','));
   api('/recordings', f).catch(e => console.warn(e.message));
 };

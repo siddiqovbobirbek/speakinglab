@@ -30,8 +30,8 @@ speechSynthesis.speak = u => setTimeout(() => u.onend?.(), 60);
 """
 PAGES = ["home", "daily", "videos", "videos/speaking-anxiety", "topics", "topics/part2", "topics/part3", "topics/mock", "start/part1/weekends", "start/part2/useful-object", "start/part3/useful-object", "start/multilevel/set-1", "start/mock/full",
          "prepare/part1/weekends", "prepare/part2/useful-object", "prepare/part3/useful-object", "general/friends-family", *[f"general/friends-family/{i}" for i in range(1, 9)], "public/hook", "talk", "talk/own", "partner", "partner/room/none",
-         "structures", "structures/public", "structures/due", "grammar", "grammar/general", "grammar/comparatives", "shadowing", "shadowing/British", "shadowing/silence", "vocab", "mind", "mind/confidence", "mind/box-breathing", "growth", "classes", "exam/part1/teachers"]
-SHOW = {"home", "daily", "classes", "videos", "topics", "start/part1/weekends", "prepare/part1/weekends", "general/friends-family", "talk", "structures", "grammar", "shadowing/silence", "vocab", "mind", "growth", "partner", "topics/mock"}
+         "structures", "structures/public", "structures/due", "grammar", "grammar/general", "grammar/comparatives", "shadowing", "shadowing/British", "shadowing/silence", "vocab", "mind", "mind/confidence", "mind/box-breathing", "growth", "classes", "kids", "kids/animals", "kids/family/story", "parents", "account", "exam/part1/teachers"]
+SHOW = {"kids", "kids/animals", "parents", "account", "home", "daily", "classes", "videos", "topics", "start/part1/weekends", "prepare/part1/weekends", "general/friends-family", "talk", "structures", "grammar", "shadowing/silence", "vocab", "mind", "growth", "partner", "topics/mock"}
 
 
 errors = []
@@ -74,7 +74,7 @@ class FakeOpenAI(BaseHTTPRequestHandler):
 async def person(browser, base, name, **ctx):
     c = await browser.new_context(base_url=base, permissions=["microphone"], **ctx)
     await c.add_init_script(MOCK)
-    r = await c.request.post("/api/auth/register", data={"name": name, "email": f"{name.lower()}@example.com", "password": "password1"})
+    r = await c.request.post("/api/auth/register", data={"name": name, "email": f"{name.lower()}@example.com", "password": "password1", "age": "adult"})
     assert r.ok, await r.text()
     p = await c.new_page()
     p.set_default_timeout(12000)
@@ -129,6 +129,7 @@ async def guest_flow(browser, base):
     await p.click("text=Hisob ochish")
     for field, value in (("Isming", "Mehmon"), ("Email", "guest@example.com"), ("Parol", "password1")):
         await p.get_by_label(field).fill(value)
+    await p.get_by_label("Yoshing").select_option("adult")
     await p.locator("form button.go").click()
     await expect(p.locator(".page h1")).to_contain_text("Salom, Mehmon")
     await expect(p.locator(".page")).to_contain_text("30 / 100 XP")
@@ -156,6 +157,7 @@ async def class_flow(browser, base):
     await expect(p.locator("form .note").first).to_contain_text("Dilnoza seni “9-A sinf” sinfiga taklif qildi")
     for field, value in (("Isming", "Lola"), ("Email", "lola@example.com"), ("Parol", "password1")):
         await p.get_by_label(field).fill(value)
+    await p.get_by_label("Yoshing").select_option("adult")
     await p.locator("form button.go").click()
     await p.click("text=Sinfga qo‘shilish")
     await expect(p.locator(".rank")).to_contain_text("Lola (sen)")
@@ -176,6 +178,109 @@ async def class_flow(browser, base):
     await t.click("text=Chiqarish")
     await t.click("text=Rostdanmi?")
     await expect(t.locator(".page")).to_contain_text("Hali hech kim qo‘shilmagan")
+
+
+async def kids_flow(browser, base):
+    """A parent opens a child's account; the child plays all three games and never meets the rest of the site. No voice leaves the browser."""
+    c = await browser.new_context(base_url=base, permissions=["microphone"], viewport={"width": 390, "height": 844})
+    await c.add_init_script(MOCK + "window.SpeechRecognition = window.webkitSpeechRecognition = class { constructor() { throw new Error('a child must not reach speech recognition'); } };")
+    p = await c.new_page()
+    p.set_default_timeout(15000)
+    p.on("pageerror", lambda e: errors.append(f"kids: {e}"))
+    sent = []
+    p.on("request", lambda r: r.method == "POST" and sent.append(r.url.split("/api/")[-1]))
+    await p.goto("/")
+    await p.click("text=Ota-onalar uchun")
+    await expect(p.locator(".page h1")).to_contain_text("Ota-onalar uchun")
+    await p.go_back()
+    await p.click("text=Yangi hisob ochish")
+    for field, value in (("Isming", "Ali"), ("Email", "ali@example.com"), ("Parol", "password1")):
+        await p.get_by_label(field).fill(value)
+    await p.get_by_label("Yoshing").select_option("kid")
+    if SHOTS:
+        await p.screenshot(path=SHOTS / "kids-signup.png", full_page=True)
+    await p.locator("form button.go").click()
+    assert not sent  # the browser stops the form until the parent agrees
+    await p.get_by_label("Men bolaning ota-onasi").check()
+    await p.locator("form button.go").click()
+    await expect(p.locator(".page h1")).to_contain_text("Salom, Ali")
+    assert await p.locator("a.nav").count() == 3 and not await p.locator(".track").count()
+    for closed in ("partner", "talk", "topics", "growth", "admin"):
+        await visit(p, closed)
+        await expect(p.locator(".fox")).to_be_visible()
+    if SHOTS:
+        await p.wait_for_timeout(200)
+        await p.screenshot(path=SHOTS / "kids-home.png")
+    await visit(p, "kids/animals/find")
+    await p.click("text=Boshlash")
+    names = await p.evaluate("async () => (await (await fetch('/api/content/kids')).json())[0].w.map(w => [w[0], w[2]])")
+    await p.evaluate("() => { const say = speechSynthesis.speak; speechSynthesis.speak = u => { window.__word = u.text; say(u); } }")
+    await p.click("text=Eshitish")
+    for i in range(8):
+        await expect(p.locator(".kdots")).to_have_attribute("aria-label", f"{i} / 8")
+        await p.wait_for_function("n => n.some(w => w[0] === window.__word)", arg=names)
+        right = dict(names)[await p.evaluate("window.__word")]
+        if i == 0:
+            wrong = p.locator(f".choice:not([aria-label='{right}'])").first
+            await wrong.click()
+            await expect(p.locator(".kstage")).to_contain_text("Yana qidir!")
+            await p.wait_for_timeout(300)
+            if SHOTS:
+                await p.screenshot(path=SHOTS / "kids-find.png")
+        await p.evaluate("window.__word = ''")
+        await p.locator(f".choice[aria-label='{right}']").click()
+    await expect(p.locator(".kstage")).to_contain_text("yulduzing yondi")
+    await visit(p, "kids/animals/say")
+    await p.click("text=Boshlash")
+    await p.click("text=Aytaman")
+    await p.wait_for_timeout(900)
+    if SHOTS:
+        await p.screenshot(path=SHOTS / "kids-say.png")
+    await p.click("text=Aytdim")
+    await p.click("text=Keyingisi")
+    await expect(p.locator(".kdots")).to_have_attribute("aria-label", "1 / 8")
+    await p.evaluate("() => { navigator.mediaDevices.getUserMedia = () => Promise.reject(new Error('no microphone')) }")
+    await visit(p, "kids/animals/story")
+    await p.click("text=Boshlash")
+    for i in range(6):
+        await expect(p.locator(".kdots")).to_have_attribute("aria-label", f"{i} / 6")
+        await p.click("text=Aytaman")
+        await p.click("text=Aytdim!")
+    await expect(p.locator(".kstage")).to_contain_text("yulduzing yondi")
+    if SHOTS:
+        await p.wait_for_timeout(700)
+        await p.screenshot(path=SHOTS / "kids-done.png")
+    await visit(p, "kids")
+    await expect(p.locator(".kid").first.locator(".kstar.on")).to_have_count(2)
+    await visit(p, "classes")
+    await expect(p.locator(".page")).not_to_contain_text("Sinf ochish")
+    assert set(sent) <= {"auth/register", "events"}, sent
+    await visit(p, "account")
+    await p.get_by_label("Parolni yozib tasdiqla").fill("password1")
+    await p.click("text=Hisobni o‘chirish >> nth=-1")
+    await p.click("text=Ha, butunlay o‘chirilsin")
+    await expect(p.locator("#toast")).to_contain_text("o‘chirildi")
+    await expect(p.locator(".auth")).to_be_visible()
+
+
+async def teen_flow(browser, base):
+    """13-17: practice stays open, strangers do not, and the voice is not uploaded."""
+    c = await browser.new_context(base_url=base, permissions=["microphone"])
+    await c.add_init_script(MOCK)
+    assert (await c.request.post("/api/auth/register", data={"name": "Teen", "email": "teen@example.com", "password": "password1", "age": "teen"})).ok
+    p = await c.new_page()
+    p.set_default_timeout(12000)
+    p.on("pageerror", lambda e: errors.append(f"teen: {e}"))
+    sent = []
+    p.on("request", lambda r: r.method == "POST" and sent.append(r.url))
+    await p.goto("/#/partner")
+    await expect(p.locator(".page")).to_contain_text("faqat 18 yoshdan kattalar uchun")
+    await visit(p, "daily")
+    await answer(p, "I would fly to the moon because it is quiet")
+    await expect(p.locator(".page")).to_contain_text("Natijang")
+    await visit(p, "growth")
+    await expect(p.locator(".page")).to_contain_text("ovozi serverda saqlanmaydi")
+    assert not await p.locator(".voice").count() and not any("recordings" in u for u in sent)
 
 
 async def filter_flow(browser, base):
@@ -476,7 +581,7 @@ async def main():
             br = await pw.chromium.launch(channel="chrome", args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--autoplay-policy=no-user-gesture-required"])
             jobs = {"desktop": sweep(br, base, "Desktop", {"width": 1360, "height": 850}), "phone": sweep(br, base, "Phone", {"width": 390, "height": 844}),
                     "exam": exam_flow(br, base), "drills": drill_flow(br, base), "shadowing": shadow_flow(br, base), "talk": talk_flow(br, base), "mentor": mentor_flow(br, base), "admin": admin_flow(br, base),
-                    "call": call_flow(br, base), "ai": ai_flow(br, smart), "fallback": fallback_flow(br, base), "filter": filter_flow(br, base), "guest": guest_flow(br, base), "class": class_flow(br, base)}
+                    "call": call_flow(br, base), "ai": ai_flow(br, smart), "fallback": fallback_flow(br, base), "filter": filter_flow(br, base), "guest": guest_flow(br, base), "class": class_flow(br, base), "kids": kids_flow(br, base), "teen": teen_flow(br, base)}
             res = await asyncio.gather(*jobs.values(), return_exceptions=True)
             await br.close()
     finally:

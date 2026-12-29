@@ -72,6 +72,13 @@ def current(request: Request):
     return u
 
 
+def adult(u=Depends(current)):
+    """Live conversations put strangers together, so they are for adults only. An account that never gave an age counts as not adult."""
+    if u["age"] != "adult":
+        raise HTTPException(403, "Tirik sherik faqat 18 yoshdan kattalar uchun.")
+    return u
+
+
 def mentor(u=Depends(current)):
     if u["role"] not in ("mentor", "admin"):
         raise HTTPException(403, "Bu bo‘lim faqat mentorlar uchun.")
@@ -101,12 +108,44 @@ class Login(BaseModel):
     password: str = Field(min_length=8, max_length=200)
 
 
+Age = Literal["kid", "teen", "adult"]  # up to 12, 13-17, 18 and over; self-declared, only the admin can change it later
+
+
 class Register(Login):
     name: text(60)
+    age: Age | None = None
+    guardian: bool = False
+
+
+class SetAge(BaseModel):
+    age: Age
+    guardian: bool = False
 
 
 def public(u):
-    return {k: u[k] for k in ("id", "name", "email", "role")}
+    return {k: u[k] for k in ("id", "name", "email", "role", "age")}
+
+
+def need_guardian(b):
+    if b.age == "kid" and not b.guardian:
+        raise HTTPException(422, "13 yoshgacha bo‘lgan bolaning hisobini ota-onasi yoki vasiysi ochadi.")
+
+
+def drop_audio(con, uid):
+    con.execute("DELETE FROM recordings WHERE user_id=?", (uid,))
+    for which in ("first", "latest"):
+        audio_path(uid, which).unlink(missing_ok=True)
+
+
+def set_age(con, uid, age):
+    """Whatever a younger learner may not have goes at once: the partner profile, stored voice and, for a child, the Telegram chat."""
+    con.execute("UPDATE users SET age=? WHERE id=?", (age, uid))
+    if age != "adult":
+        con.execute("DELETE FROM partners WHERE user_id=?", (uid,))
+        con.execute("UPDATE invites SET status='closed' WHERE ?1 IN (a, b)", (uid,))
+        drop_audio(con, uid)
+    if age == "kid":
+        con.execute("DELETE FROM telegram WHERE user_id=?", (uid,))
 
 
 def open_session(con, response, user_id):
@@ -119,9 +158,10 @@ def open_session(con, response, user_id):
 @app.post("/api/auth/register")
 def register(b: Register, request: Request, response: Response):
     throttle(f"reg:{request.client.host}", 30)
+    need_guardian(b)
     with db.connect() as con:
         try:
-            cur = con.execute("INSERT INTO users(email,name,pw,created) VALUES(?,?,?,?)", (b.email, b.name, hash_pw(b.password), time.time()))
+            cur = con.execute("INSERT INTO users(email,name,pw,age,created) VALUES(?,?,?,?,?)", (b.email, b.name, hash_pw(b.password), b.age or "", time.time()))
         except sqlite3.IntegrityError:
             raise HTTPException(409, "Bu email allaqachon ro‘yxatdan o‘tgan.")
         open_session(con, response, cur.lastrowid)
@@ -167,18 +207,48 @@ def change_password(b: NewPassword, request: Request, u=Depends(current)):
 
 @app.get("/api/me")
 def me(u=Depends(current)):
-    return {**public(u), "ai": ai.enabled()}
+    return {**public(u), "ai": ai_for(u)}
+
+
+@app.post("/api/age")
+def state_age(b: SetAge, u=Depends(current)):
+    """Accounts from before ages were asked state theirs once."""
+    need_guardian(b)
+    with db.connect() as con:
+        if con.execute("SELECT age FROM users WHERE id=?", (u["id"],)).fetchone()["age"]:
+            raise HTTPException(409, "Yoshing allaqachon belgilangan. Xato bo‘lsa, administratorga yoz.")
+        set_age(con, u["id"], b.age)
+    return {"ok": True}
+
+
+class Password(BaseModel):
+    password: str = Field(max_length=200)
+
+
+@app.post("/api/auth/delete")
+async def delete_me(b: Password, response: Response, u=Depends(current)):
+    throttle(f"pw:{u['id']}")
+    if not await asyncio.to_thread(check_pw, b.password, u["pw"]):
+        raise HTTPException(403, "Parol noto‘g‘ri.")
+    if u["role"] == "admin":
+        raise HTTPException(403, "Administrator hisobini saytdan o‘chirib bo‘lmaydi.")
+    await erase(u["id"])
+    log.warning("user %s deleted their own account", u["id"])
+    response.delete_cookie("sid")
+    return {"ok": True}
 
 
 @app.get("/api/telegram")
 def telegram_state(u=Depends(current)):
     with db.connect() as con:
         linked = con.execute("SELECT 1 FROM telegram WHERE user_id=?", (u["id"],)).fetchone()
-    return {"on": bool(telegram.state["name"]), "linked": bool(linked)}
+    return {"on": bool(telegram.state["name"]) and u["age"] != "kid", "linked": bool(linked)}
 
 
 @app.post("/api/telegram/link")
 def telegram_link(u=Depends(current)):
+    if u["age"] == "kid":
+        raise HTTPException(403, "Bolalar hisobiga Telegram ulanmaydi.")
     if not telegram.state["name"]:
         raise HTTPException(503, "Telegram bot hozir ishlamayapti.")
     return {"url": telegram.link_for(u["id"])}
@@ -207,7 +277,7 @@ def videos():
             for v in content.DATA["videos"]]
 
 
-EVENT_KINDS = Literal["video", "checkin", "speaking", "shadowing", "general", "mindset", "public", "daily", "learn", "practice"]
+EVENT_KINDS = Literal["video", "checkin", "speaking", "shadowing", "general", "mindset", "public", "daily", "kids", "learn", "practice"]
 
 
 def numbers(data):
@@ -232,6 +302,10 @@ def add_event(b: Event, u=Depends(current)):
         return {"ok": True}
     if b.kind == "daily" and b.ref not in (daily_item()["id"], daily_item(-1)["id"]):  # yesterday's: answered across midnight
         raise HTTPException(409, "Bu savolning kuni o‘tgan. Bugungi savolni och.")
+    if b.kind == "kids":
+        world, _, game = b.ref.partition(":")
+        if game not in KID_GAMES or not content.find("kids", world):
+            raise HTTPException(404, "Bunday o‘yin yo‘q.")
     with db.connect() as con:
         before = game_of(con, u["id"])
         db.log(con, u["id"], b.kind, b.ref, b.data)
@@ -241,6 +315,7 @@ def add_event(b: Event, u=Depends(current)):
             "badges": [x["title"] for x in after["badges"] if x["have"] and x["id"] not in had]}
 
 
+KID_GAMES = ("say", "find", "story")
 WEEK_GOALS = {"video": 2, "topic": 5, "shadowing": 2}
 TOPIC_KINDS = ("speaking", "public", "general")
 
@@ -263,7 +338,7 @@ def daily():
     return {**daily_item(), "answered": n}
 
 
-XP = {"daily": 30, "speaking": 20, "public": 20, "shadowing": 15, "video": 15, "general": 10, "structure": 10, "grammar": 10, "vocab": 10, "mindset": 5}
+XP = {"daily": 30, "speaking": 20, "public": 20, "shadowing": 15, "video": 15, "general": 10, "structure": 10, "grammar": 10, "vocab": 10, "kids": 10, "mindset": 5}
 LEVELS = ["Yangi ovoz", "Dadil", "Suhbatdosh", "Hikoyachi", "Notiq", "Usta", "Afsona"]
 
 
@@ -312,7 +387,7 @@ def week_xp(con, ids):
 
 
 def class_members(con, cid):
-    return con.execute("SELECT u.id, u.name, u.last_seen FROM members m JOIN users u ON u.id=m.user_id WHERE m.class_id=? AND u.blocked=0", (cid,)).fetchall()
+    return con.execute("SELECT u.id, u.name, u.age, u.last_seen FROM members m JOIN users u ON u.id=m.user_id WHERE m.class_id=? AND u.blocked=0", (cid,)).fetchall()
 
 
 def my_class(con, cid, u, owner=False):
@@ -350,6 +425,8 @@ def classes(u=Depends(current)):
 
 @app.post("/api/classes")
 def class_create(b: ClassName, u=Depends(current)):
+    if u["age"] == "kid":
+        raise HTTPException(403, "Bolalar hisobida sinf ochilmaydi. Ustozing kodi bilan qo‘shil.")
     with db.connect() as con:
         if con.execute("SELECT COUNT(*) FROM classes WHERE owner=?", (u["id"],)).fetchone()[0] >= CLASSES_EACH:
             raise HTTPException(409, f"Bitta hisobda {CLASSES_EACH} tagacha sinf ochish mumkin.")
@@ -392,7 +469,7 @@ def class_page(cid: int, u=Depends(current)):
         people, mine = class_members(con, cid), c["owner"] == u["id"]
         xp, board = week_xp(con, [p["id"] for p in people]), []
         for p in people:
-            row = {"id": p["id"], "name": p["name"], "xp": xp[p["id"]], "me": p["id"] == u["id"]}
+            row = {"id": p["id"], "name": p["name"].split()[0] if p["age"] == "kid" and not mine else p["name"], "xp": xp[p["id"]], "me": p["id"] == u["id"]}
             if mine:  # only the teacher sees how regularly each learner practises
                 full = progress_of(con, p["id"])
                 row |= {"streak": full["streak"], "daily": full["game"]["daily_done"], "minutes": full["speaking_seconds"] // 60, "seen": p["last_seen"]}
@@ -559,7 +636,7 @@ async def structure_verify(sid: str, b: Said, u=Depends(current)):
     ok, feedback = content.uses_pattern(item, b.text) and len(b.text.split()) >= 4, ""
     if not ok:
         feedback = "Struktura eshitilmadi. Qolipni to‘liq gap ichida ayt."
-    elif ai.enabled():
+    elif ai_for(u):
         try:
             charge(u)
             r = await ai.check_structure(item["title"], item["meaning"][0][0], b.text)
@@ -606,7 +683,13 @@ def charge(u):
         db.log(con, u["id"], "ai")
 
 
+def ai_for(u):
+    return ai.enabled() and u["age"] != "kid"  # nothing a child says goes to the AI provider
+
+
 def ai_user(u=Depends(current)):
+    if u["age"] == "kid":
+        raise HTTPException(403, "Bolalar hisobida AI ishlatilmaydi.")
     if not ai.enabled():
         raise HTTPException(503, "AI ulanmagan: serverda OPENAI_API_KEY sozlanmagan.")
     charge(u)
@@ -711,14 +794,14 @@ class Profile(BaseModel):
 
 
 @app.get("/api/partner/profile")
-def get_profile(u=Depends(current)):
+def get_profile(u=Depends(adult)):
     with db.connect() as con:
         r = con.execute("SELECT * FROM partners WHERE user_id=?", (u["id"],)).fetchone()
     return {**json.loads(r["profile"]), "visible": bool(r["visible"])} if r else None
 
 
 @app.post("/api/partner/profile")
-def set_profile(b: Profile, u=Depends(current)):
+def set_profile(b: Profile, u=Depends(adult)):
     with db.connect() as con:
         con.execute("INSERT OR REPLACE INTO partners VALUES(?,?,?)", (u["id"], b.model_dump_json(exclude={"visible"}), int(b.visible)))
     return {"ok": True}
@@ -732,7 +815,7 @@ def compatible(con, uid):
     mine, out = json.loads(mine["profile"]), []
     rows = con.execute("""SELECT p.user_id,p.profile,u.name,u.last_seen,
         (SELECT COUNT(*) FROM ratings WHERE ratee=u.id AND good=1) good, (SELECT COUNT(*) FROM ratings WHERE ratee=u.id) rated
-        FROM partners p JOIN users u ON u.id=p.user_id WHERE p.visible=1 AND u.blocked=0 AND u.id!=?1
+        FROM partners p JOIN users u ON u.id=p.user_id WHERE p.visible=1 AND u.blocked=0 AND u.age='adult' AND u.id!=?1
         AND NOT EXISTS(SELECT 1 FROM reports r WHERE (r.reporter=?1 AND r.reported=u.id) OR (r.reporter=u.id AND r.reported=?1))
         ORDER BY u.last_seen DESC LIMIT 200""", (uid,))
     for r in rows:
@@ -745,7 +828,7 @@ def compatible(con, uid):
 
 
 @app.get("/api/partner/ice")
-def ice(u=Depends(current)):
+def ice(u=Depends(adult)):
     servers = [{"urls": "stun:stun.l.google.com:19302"}]
     if config.TURN_URL:
         servers.append({"urls": config.TURN_URL, "username": config.TURN_USER, "credential": config.TURN_PASS})
@@ -753,7 +836,7 @@ def ice(u=Depends(current)):
 
 
 @app.get("/api/partner/list")
-def partner_list(practise: str = "", free: str = "", level: str = "", online: bool = False, u=Depends(current)):
+def partner_list(practise: str = "", free: str = "", level: str = "", online: bool = False, u=Depends(adult)):
     with db.connect() as con:
         return [p for p in compatible(con, u["id"]) if (not practise or p["practise"] == practise) and (not free or p["free"] == free)
                 and (not level or p["level"] == level) and (not online or p["online"])]
@@ -765,7 +848,7 @@ class Invite(BaseModel):
 
 
 @app.post("/api/partner/invite")
-def invite(b: Invite, u=Depends(current)):
+def invite(b: Invite, u=Depends(adult)):
     throttle(f"invite:{u['id']}", 20)
     with db.connect() as con:
         if b.to not in {p["id"] for p in compatible(con, u["id"])}:
@@ -776,7 +859,7 @@ def invite(b: Invite, u=Depends(current)):
 
 
 @app.get("/api/partner/invites")
-def invites(u=Depends(current)):
+def invites(u=Depends(adult)):
     with db.connect() as con:
         return [{"id": r["id"], "topic": r["topic"], "status": r["status"], "incoming": r["b"] == u["id"], "name": r["name"].split()[0], "ts": r["ts"]}
                 for r in con.execute("""SELECT i.*, x.name FROM invites i JOIN users x ON x.id=CASE WHEN i.a=?1 THEN i.b ELSE i.a END
@@ -796,7 +879,7 @@ class Respond(BaseModel):
 
 
 @app.post("/api/partner/invites/{iid}")
-def respond(iid: str, b: Respond, u=Depends(current)):
+def respond(iid: str, b: Respond, u=Depends(adult)):
     with db.connect() as con:
         r = my_invite(con, iid, u["id"])
         other = r["b"] if r["a"] == u["id"] else r["a"]
@@ -827,7 +910,7 @@ async def room(ws: WebSocket, iid: str):
     origin = urlparse(ws.headers.get("origin", "")).netloc
     u = await asyncio.to_thread(user_from_cookie, ws.cookies)
     ok = False
-    if u and origin == ws.headers.get("host"):
+    if u and u["age"] == "adult" and origin == ws.headers.get("host"):
         with db.connect() as con:
             try:
                 ok = my_invite(con, iid, u["id"])["status"] in ("accepted", "spoke")
@@ -888,7 +971,7 @@ def waiting(con, uid):
 def students(u=Depends(mentor)):
     with db.connect() as con:
         out = []
-        for s in con.execute("SELECT id,name,email,last_seen FROM users WHERE role='student' ORDER BY last_seen DESC LIMIT 200").fetchall():
+        for s in con.execute("SELECT id,name,email,last_seen FROM users WHERE role='student' AND age!='kid' ORDER BY last_seen DESC LIMIT 200").fetchall():
             p = progress_of(con, s["id"])
             t = con.execute("SELECT COUNT(*), COUNT(done) FROM tasks WHERE user_id=?", (s["id"],)).fetchone()
             out.append({**dict(s), "streak": p["streak"], "minutes": p["speaking_seconds"] // 60, "words": p["words_active"],
@@ -908,7 +991,7 @@ class Task(BaseModel):
 @app.post("/api/mentor/tasks")
 def assign(b: Task, u=Depends(mentor)):
     with db.connect() as con:
-        if not con.execute("SELECT 1 FROM users WHERE id=? AND role='student'", (b.user_id,)).fetchone():
+        if not con.execute("SELECT 1 FROM users WHERE id=? AND role='student' AND age!='kid'", (b.user_id,)).fetchone():
             raise HTTPException(404, "O‘quvchi topilmadi.")
         con.execute("INSERT INTO tasks(user_id,title,link,due,by_name,created) VALUES(?,?,?,?,?,?)",
                     (b.user_id, b.title, b.link, b.due, u["name"], time.time()))
@@ -932,6 +1015,8 @@ def my_messages(u=Depends(current)):
 
 @app.post("/api/messages")
 def ask_mentor(b: Message, u=Depends(current)):
+    if u["age"] == "kid":
+        raise HTTPException(403, "Bolalar hisobida yozishma yo‘q.")
     throttle(f"msg:{u['id']}", 20)
     with db.connect() as con:
         con.execute("INSERT INTO messages(user_id,from_mentor,author,text,ts) VALUES(?,0,?,?,?)", (u["id"], u["name"], b.text, time.time()))
@@ -939,7 +1024,7 @@ def ask_mentor(b: Message, u=Depends(current)):
 
 
 def student(con, uid):
-    if not con.execute("SELECT 1 FROM users WHERE id=? AND role='student'", (uid,)).fetchone():
+    if not con.execute("SELECT 1 FROM users WHERE id=? AND role='student' AND age!='kid'", (uid,)).fetchone():
         raise HTTPException(404, "O‘quvchi topilmadi.")
 
 
@@ -1006,6 +1091,8 @@ def recordings(u=Depends(current)):
 
 @app.post("/api/recordings")
 async def save_recording(file: UploadFile, peaks: Annotated[str, Form(max_length=600)], u=Depends(current)):
+    if u["age"] in ("kid", "teen"):
+        return {"which": None}  # voices of people under 18 are never stored
     data, mime = await read_audio(file)
     try:
         shape = [max(0.0, min(1.0, float(x))) for x in peaks.split(",")][:40]
@@ -1023,9 +1110,7 @@ async def save_recording(file: UploadFile, peaks: Annotated[str, Form(max_length
 @app.post("/api/recordings/delete")
 def delete_recordings(u=Depends(current)):
     with db.connect() as con:
-        con.execute("DELETE FROM recordings WHERE user_id=?", (u["id"],))
-    for which in ("first", "latest"):
-        audio_path(u["id"], which).unlink(missing_ok=True)
+        drop_audio(con, u["id"])
     return {"ok": True}
 
 
@@ -1066,7 +1151,7 @@ async def hang_up(uid):
 @app.get("/api/admin/users")
 def admin_users(q: str = "", u=Depends(admin)):
     with db.connect() as con:
-        rows = [dict(r) for r in con.execute("SELECT id,name,email,role,blocked,created,last_seen FROM users ORDER BY created DESC")]
+        rows = [dict(r) for r in con.execute("SELECT id,name,email,role,age,blocked,created,last_seen FROM users ORDER BY created DESC")]
     q = q.strip().casefold()
     found = [r for r in rows if q in r["name"].casefold() or q in r["email"]]
     return {"total": len(rows), "found": len(found), "users": found[:100]}
@@ -1075,6 +1160,7 @@ def admin_users(q: str = "", u=Depends(admin)):
 class Account(BaseModel):
     role: Literal["student", "mentor"] | None = None
     blocked: bool | None = None
+    age: Age | None = None
 
 
 @app.post("/api/admin/users/{uid}")
@@ -1085,26 +1171,32 @@ async def admin_change(uid: int, b: Account, u=Depends(admin)):
             con.execute("UPDATE users SET role=? WHERE id=?", (b.role, uid))
         if b.blocked is not None:
             con.execute("UPDATE users SET blocked=? WHERE id=?", (int(b.blocked), uid))
+        if b.age:
+            set_age(con, uid, b.age)
         if b.blocked:
             con.execute("DELETE FROM sessions WHERE user_id=?", (uid,))
     log.warning("admin %s changed user %s: %s", u["id"], uid, b.model_dump(exclude_none=True))
-    if b.blocked:
+    if b.blocked or b.age in ("kid", "teen"):
         await hang_up(uid)
     return {"ok": True}
+
+
+async def erase(uid):
+    with db.connect() as con:
+        # These two have no foreign key, and SQLite may give a freed id to the next person who registers.
+        con.execute("DELETE FROM ratings WHERE ?1 IN (rater, ratee)", (uid,))
+        con.execute("DELETE FROM reports WHERE ?1 IN (reporter, reported)", (uid,))
+        drop_audio(con, uid)
+        con.execute("DELETE FROM users WHERE id=?", (uid,))
+    await hang_up(uid)
 
 
 @app.post("/api/admin/users/{uid}/delete")
 async def admin_delete(uid: int, u=Depends(admin)):
     with db.connect() as con:
         managed(con, uid)
-        # These two have no foreign key, and SQLite may give a freed id to the next person who registers.
-        con.execute("DELETE FROM ratings WHERE ?1 IN (rater, ratee)", (uid,))
-        con.execute("DELETE FROM reports WHERE ?1 IN (reporter, reported)", (uid,))
-        con.execute("DELETE FROM users WHERE id=?", (uid,))
-    for which in ("first", "latest"):
-        audio_path(uid, which).unlink(missing_ok=True)
+    await erase(uid)
     log.warning("admin %s deleted user %s", u["id"], uid)
-    await hang_up(uid)
     return {"ok": True}
 
 

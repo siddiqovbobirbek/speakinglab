@@ -20,11 +20,16 @@ db.init()
 n = 0
 
 
-def user(role=None):
+@pytest.fixture(autouse=True)
+def fresh_limits():
+    main.attempts.clear()  # every test signs people up from one address
+
+
+def user(role=None, age="adult"):
     global n
     n += 1
     c = TestClient(app)
-    r = c.post("/api/auth/register", json={"name": f"User{n} Test", "email": f"u{n}@example.com", "password": "password1"})
+    r = c.post("/api/auth/register", json={"name": f"User{n} Test", "email": f"u{n}@example.com", "password": "password1", "age": age, "guardian": age == "kid"})
     assert r.status_code == 200, r.text
     c.uid = r.json()["id"]
     if role:
@@ -479,8 +484,105 @@ def test_old_database_gets_new_column(tmp_path, monkeypatch):
     db.init()
     with db.connect() as con:
         con.execute("ALTER TABLE users DROP COLUMN blocked")
+        con.execute("ALTER TABLE users DROP COLUMN age")
         con.execute("INSERT INTO users(email,name,pw,created) VALUES('old@example.com','Old','x',0)")
     db.init()
     db.init()
     with db.connect() as con:
-        assert con.execute("SELECT blocked FROM users").fetchone()["blocked"] == 0
+        assert tuple(con.execute("SELECT blocked, age FROM users").fetchone()) == (0, "")
+
+
+VOICE = {"files": {"file": ("s", b"x", "audio/webm")}, "data": {"peaks": "1"}}
+PROFILE = {"gender": "male", "level": "B1", "practise": "IELTS", "free": "morning", "visible": True}
+
+
+def test_under_age_child_needs_a_guardian():
+    body = {"name": "Kid", "email": "kid-consent@example.com", "password": "password1", "age": "kid"}
+    c = TestClient(app)
+    assert c.post("/api/auth/register", json=body).status_code == 422 and c.get("/api/me").status_code == 401
+    assert c.post("/api/auth/register", json={**body, "guardian": True}).json()["age"] == "kid"
+    assert c.post("/api/age", json={"age": "adult"}).status_code == 409  # a child cannot grow up by a request
+
+
+@pytest.mark.parametrize("age", ["kid", "teen"])
+def test_under_age_no_strangers_and_no_stored_voice(age):
+    grown, young = user(), user(age=age)
+    assert grown.post("/api/partner/profile", json=PROFILE).status_code == 200
+    with db.connect() as con:  # even with rows left from an earlier age
+        con.execute("INSERT INTO partners VALUES(?,?,1)", (young.uid, json.dumps({**PROFILE, "speak_with": "anyone", "about": ""})))
+        con.execute("INSERT INTO invites VALUES(?,?,?,'x','accepted',?)", (f"inv-{age}", grown.uid, young.uid, time.time()))
+    assert young.uid not in [p["id"] for p in grown.get("/api/partner/list").json()]
+    assert grown.post("/api/partner/invite", json={"to": young.uid, "topic": "x"}).status_code == 404
+    for path in ("profile", "list", "invites", "ice"):
+        assert young.get("/api/partner/" + path).status_code == 403
+    assert young.post("/api/partner/profile", json=PROFILE).status_code == 403
+    assert young.post("/api/partner/invite", json={"to": grown.uid, "topic": "x"}).status_code == 403
+    assert young.post(f"/api/partner/invites/inv-{age}", json={"action": "accept"}).status_code == 403
+    with pytest.raises(Exception):
+        with young.websocket_connect(f"/ws/room/inv-{age}", headers={"origin": "http://testserver"}):
+            pass
+    assert young.post("/api/recordings", **VOICE).json() == {"which": None} and young.get("/api/recordings").json() == {}
+    assert not (config.DATA_DIR / "recordings" / f"{young.uid}-first").exists()
+
+
+def test_under_age_child_has_no_ai_mentor_or_telegram(monkeypatch):
+    kid, teacher = user(age="kid"), user("mentor")
+    monkeypatch.setattr(config, "OPENAI_API_KEY", "x")
+    monkeypatch.setitem(telegram.state, "name", "bot")
+    assert user().get("/api/me").json()["ai"] is True and kid.get("/api/me").json()["ai"] is False
+    assert kid.post("/api/ai/transcribe", files=VOICE["files"]).status_code == 403
+    called = []
+    monkeypatch.setattr(ai, "check_structure", lambda *a: called.append(a))
+    sid = content.DATA["structures"][0]
+    assert kid.post(f"/api/structures/{sid['id']}/verify", json={"text": sid["ex"][0][1]}).status_code == 200 and not called
+    assert kid.post("/api/telegram/link", json={}).status_code == 403 and kid.get("/api/telegram").json()["on"] is False
+    assert kid.uid not in [s["id"] for s in teacher.get("/api/mentor/students").json()]
+    assert teacher.post(f"/api/mentor/messages/{kid.uid}", json={"text": "hi"}).status_code == 404
+    assert kid.post("/api/messages", json={"text": "hi"}).status_code == 403 and kid.post("/api/classes", json={"name": "Mine"}).status_code == 403
+
+
+def test_kids_games():
+    kid = user(age="kid")
+    send = lambda ref: kid.post("/api/events", json={"kind": "kids", "ref": ref})
+    assert send("animals:say").json()["xp"] == 10 and send("animals:say").json()["xp"] == 0 and send("fruit:find").json()["xp"] == 10
+    assert send("animals:hack").status_code == 404 and send("nowhere:say").status_code == 404
+    assert set(kid.get("/api/progress").json()["latest"]["kids"]) == {"animals:say", "fruit:find"}
+    assert len(content.DATA["kids"]) >= 10
+    for w in content.DATA["kids"]:
+        assert w["uz"] and w["meta"] and len(w["w"]) == 8 and len({x[1] for x in w["w"]}) == 8 and len(w["line"]) == 6 and all(len(x) == 3 for x in w["w"] + w["line"]), w["id"]
+
+
+def test_under_age_child_shows_only_first_name_to_classmates():
+    teacher, kid, other = user(), user(age="kid"), user()
+    cid = teacher.post("/api/classes", json={"name": "Kids"}).json()["id"]
+    code = teacher.get(f"/api/classes/{cid}").json()["code"]
+    for c in (kid, other):
+        c.post("/api/classes/join", json={"code": code})
+    name = lambda c: next(r["name"] for r in c.get(f"/api/classes/{cid}").json()["board"] if r["id"] == kid.uid)
+    assert " " not in name(other) and " " in name(teacher)
+
+
+def test_age_is_stated_once_and_admin_corrects_it():
+    boss, c = user("admin"), user(age=None)
+    assert c.get("/api/me").json()["age"] == "" and c.get("/api/partner/list").status_code == 403
+    assert c.post("/api/age", json={"age": "kid"}).status_code == 422
+    assert c.post("/api/age", json={"age": "adult"}).status_code == 200 and c.post("/api/age", json={"age": "teen"}).status_code == 409
+    c.post("/api/partner/profile", json=PROFILE)
+    c.post("/api/recordings", **VOICE)
+    path = config.DATA_DIR / "recordings" / f"{c.uid}-first"
+    assert path.exists()
+    assert boss.post(f"/api/admin/users/{c.uid}", json={"age": "teen"}).status_code == 200
+    assert not path.exists() and c.get("/api/recordings").json() == {} and c.get("/api/partner/list").status_code == 403
+    assert next(u for u in boss.get("/api/admin/users").json()["users"] if u["id"] == c.uid)["age"] == "teen"
+
+
+def test_account_deletion_by_its_owner():
+    c, boss = user(), user("admin")
+    c.post("/api/recordings", **VOICE)
+    path = config.DATA_DIR / "recordings" / f"{c.uid}-first"
+    assert c.post("/api/auth/delete", json={"password": "wrong"}).status_code == 403 and path.exists()
+    assert c.post("/api/auth/delete", json={"password": "password1"}).status_code == 200
+    assert not path.exists() and c.get("/api/me").status_code == 401
+    with db.connect() as con:
+        assert not con.execute("SELECT 1 FROM users WHERE id=?", (c.uid,)).fetchone()
+    assert boss.post("/api/auth/delete", json={"password": "password1"}).status_code == 403

@@ -47,6 +47,20 @@ O‘quvchi parolini unutsa, mentor o‘sha sahifada vaqtinchalik parol beradi. M
 Admin mentorning hamma ishini qila oladi va “Boshqaruv” sahifasida hisoblarni bloklaydi, o‘chiradi, mentor tayinlaydi, video havolalarini kiritadi.
 Adminlarning o‘zini saytdan o‘zgartirib bo‘lmaydi. Saytda kiritilgan video havolasi `content/videos.txt` dagidan ustun turadi.
 
+## Yosh guruhlari va bolalar bo‘limi
+
+Ro‘yxatdan o‘tishda yosh so‘raladi. Uni foydalanuvchining o‘zi yozadi, sayt tekshirmaydi; keyin faqat admin o‘zgartiradi.
+
+| | 12 yosh va undan kichik | 13–17 | 18+ |
+|---|---|---|---|
+| Kim ochadi | ota-ona yoki vasiy (rozilik belgisi shart) | o‘zi | o‘zi |
+| Ochiq bo‘limlar | bolalar o‘yinlari, sinf | “Tirik sherik”dan tashqari hammasi | hammasi |
+| Ovoz serverda saqlanadimi | yo‘q | yo‘q | birinchi va oxirgi javob |
+| AI, Telegram, mentor bilan yozishma | yo‘q | bor | bor |
+
+Yoshi ko‘rsatilmagan eski hisobda “Tirik sherik” yosh belgilanmaguncha yopiq. Bola hisobining parolini faqat admin tiklaydi.
+O‘yinlar kontenti: `content/kids.txt`. Ota-onalar sahifasi: `/#/parents`. Unda yozilgan va’dalar koddagi cheklovlarga mos turishi kerak: birini o‘zgartirsangiz, ikkinchisini ham o‘zgartiring.
+
 ## Sinf va liga
 
 Har kim sinf ochib, havolasini yuborishi mumkin. Sinf egasi a’zolarning XP, ketma-ket kunlari, gapirgan vaqti va oxirgi kirgan kunini ko‘radi; ovoz va emailni ko‘rmaydi. Mentor huquqi bunga bog‘liq emas.

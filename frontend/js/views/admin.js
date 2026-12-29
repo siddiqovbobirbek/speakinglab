@@ -1,5 +1,6 @@
 // "Boshqaruv": accounts and lesson videos. The server checks the role again on every request.
-import { h, api, btn, card, muted, head, field, content, forget, toast, state } from '../core.js';
+import { h, api, btn, card, muted, head, field, select, content, forget, toast, state } from '../core.js';
+import { AGES } from './kids.js';
 
 const ROLES = { student: 'O‘quvchi', mentor: 'Mentor', admin: 'Admin' };
 const day = ts => ts ? new Date(ts * 1000).toLocaleDateString('ru-RU') : '–';
@@ -22,14 +23,15 @@ export async function admin() {
   };
   const change = (u, body, msg) => async () => { try { await api('/admin/users/' + u.id, body); toast(msg); load(); } catch (e) { toast(e.message); } };
   const row = u => {
-    const pw = h('div', {});
+    const pw = h('div', {}), age = select([...(u.age ? [] : [['', 'Belgilanmagan']]), ...AGES.slice(1)], u.age);
+    age.addEventListener('change', async () => { await change(u, { age: age.value }, 'Yosh guruhi o‘zgardi.')(); });
     return h('li', { class: 'stack mid user' }, h('div', {}, h('div', { class: 'row' }, h('strong', {}, u.name), h('span', { class: 'small muted' }, ROLES[u.role]), u.blocked ? h('strong', { class: 'small' }, '· Bloklangan') : ''),
       h('p', { class: 'small muted', style: 'overflow-wrap:anywhere' }, u.email), h('p', { class: 'small muted' }, `Ochilgan: ${day(u.created)} · Oxirgi kirish: ${day(u.last_seen)}`)),
       u.role === 'admin' ? '' : h('div', { class: 'row' },
         u.role === 'mentor' ? btn('Mentorlikdan olish', change(u, { role: 'student' }, 'Endi u o‘quvchi.')) : btn('Mentor qilish', change(u, { role: 'mentor' }, 'Mentor qilindi.')),
         u.blocked ? btn('Blokdan chiqarish', change(u, { blocked: false }, 'Blokdan chiqarildi.')) : btn('Bloklash', change(u, { blocked: true }, 'Bloklandi.')),
         sure('Yangi parol', 'Eski parol bekor bo‘lsinmi?', async () => { try { const r = await api(`/mentor/students/${u.id}/password`, {}); pw.replaceChildren(h('p', { class: 'note' }, 'Vaqtinchalik parol: ', h('strong', {}, r.password), '. Shaxsan ayt, qayta ko‘rinmaydi.')); } catch (e) { toast(e.message); } }),
-        sure('O‘chirish', 'Butunlay o‘chirilsinmi?', async () => { try { await api(`/admin/users/${u.id}/delete`, {}); toast('Hisob o‘chirildi.'); load(); } catch (e) { toast(e.message); } })), pw);
+        sure('O‘chirish', 'Butunlay o‘chirilsinmi?', async () => { try { await api(`/admin/users/${u.id}/delete`, {}); toast('Hisob o‘chirildi.'); load(); } catch (e) { toast(e.message); } })), h('label', { class: 'row small' }, 'Yosh guruhi', h('span', {}, age)), pw);
   };
   search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(load, 250); });
   const video = v => {

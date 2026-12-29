@@ -1,0 +1,163 @@
+// Bolalar bo‘limi: har dunyoda 8 ta so‘z va bitta ertak.
+// ## id | English name | emoji ; uz: nomi ; w: so‘z | emoji | ma’nosi (8 ta) ; line: ertak gapi | emoji | tarjima (6 ta)
+// So‘zlar bitta dunyo ichida bir-biriga o‘xshamaydigan emoji bilan bo‘lsin: "Top" o‘yinida bola rasmga qarab tanlaydi.
+## animals | Animals | 🦁
+uz: Hayvonlar
+w: cat | 🐱 | mushuk
+w: dog | 🐶 | kuchuk
+w: rabbit | 🐰 | quyon
+w: horse | 🐴 | ot
+w: monkey | 🐵 | maymun
+w: elephant | 🐘 | fil
+w: bird | 🐦 | qush
+w: fish | 🐟 | baliq
+line: This is a little cat. | 🐱 | Bu kichkina mushuk.
+line: The cat is sad. It has no friends. | 😿 | Mushuk xafa. Uning do‘sti yo‘q.
+line: The cat sees a dog. | 🐶 | Mushuk kuchukni ko‘radi.
+line: Hello! Do you want to play? | 👋 | Salom! O‘ynashni xohlaysanmi?
+line: They run and jump. | 🏃 | Ular yuguradi va sakraydi.
+line: Now they are best friends! | 💛 | Endi ular eng yaxshi do‘st!
+## fruit | Fruit | 🍎
+uz: Mevalar
+w: apple | 🍎 | olma
+w: banana | 🍌 | banan
+w: orange | 🍊 | apelsin
+w: grapes | 🍇 | uzum
+w: lemon | 🍋 | limon
+w: cherry | 🍒 | gilos
+w: strawberry | 🍓 | qulupnay
+w: watermelon | 🍉 | tarvuz
+line: The rabbit is hungry. | 🐰 | Quyonning qorni och.
+line: He sees a red apple. | 🍎 | U qizil olmani ko‘radi.
+line: The apple is very high. | 🌳 | Olma juda balandda.
+line: A bird helps him. | 🐦 | Qush unga yordam beradi.
+line: Thank you, little bird! | 🙏 | Rahmat, qushcha!
+line: They eat the apple together. | 😋 | Ular olmani birga yeydi.
+## colours | Colours | 🌈
+uz: Ranglar
+w: red | 🔴 | qizil
+w: blue | 🔵 | ko‘k
+w: green | 🟢 | yashil
+w: yellow | 🟡 | sariq
+w: orange | 🟠 | to‘q sariq
+w: purple | 🟣 | binafsha
+w: white | ⚪ | oq
+w: black | ⚫ | qora
+line: It is raining today. | 🌧️ | Bugun yomg‘ir yog‘yapti.
+line: Now the sun is here! | ☀️ | Mana, quyosh chiqdi!
+line: Look at the sky! | 👀 | Osmonga qara!
+line: I see red, yellow and green. | 🌈 | Men qizil, sariq va yashilni ko‘ryapman.
+line: I see blue and purple too. | 💜 | Ko‘k va binafshani ham ko‘ryapman.
+line: What a beautiful rainbow! | 🌈 | Qanday chiroyli kamalak!
+## family | Family | 👵
+uz: Oila
+w: mother | 👩 | ona
+w: father | 👨 | ota
+w: sister | 👧 | opa yoki singil
+w: brother | 👦 | aka yoki uka
+w: grandmother | 👵 | buvi
+w: grandfather | 👴 | bobo
+w: baby | 👶 | chaqaloq
+w: uncle | 🧔 | amaki yoki tog‘a
+line: Today is a big day. | 🎈 | Bugun katta kun.
+line: It is my grandmother’s birthday. | 👵 | Bugun buvimning tug‘ilgan kuni.
+line: My mother makes a cake. | 🎂 | Onam tort pishiradi.
+line: My brother brings flowers. | 💐 | Akam gul olib keladi.
+line: We sing a song for her. | 🎵 | Biz unga qo‘shiq aytamiz.
+line: I love my family! | ❤️ | Men oilamni yaxshi ko‘raman!
+## school | School | 🏫
+uz: Maktab
+w: book | 📕 | kitob
+w: pencil | ✏️ | qalam
+w: bag | 🎒 | sumka
+w: teacher | 👩‍🏫 | ustoz
+w: ruler | 📏 | chizg‘ich
+w: scissors | ✂️ | qaychi
+w: computer | 💻 | kompyuter
+w: bus | 🚌 | avtobus
+line: Good morning! It is time for school. | ⏰ | Xayrli tong! Maktab vaqti bo‘ldi.
+line: I have a book and a pencil. | 📕 | Menda kitob va qalam bor.
+line: Oh no! Where is my bag? | 😮 | Voy! Sumkam qani?
+line: Is it under the bed? No. | 🛏️ | U karavot tagidami? Yo‘q.
+line: Look! The cat is in my bag! | 🐱 | Qara! Mushuk sumkamning ichida!
+line: Sorry, cat. You can’t go to school! | 😂 | Kechir, mushuk. Sen maktabga borolmaysan!
+## home | Home | 🏠
+uz: Uy
+w: house | 🏠 | uy
+w: door | 🚪 | eshik
+w: bed | 🛏️ | karavot
+w: clock | ⏰ | soat
+w: lamp | 💡 | chiroq
+w: key | 🔑 | kalit
+w: phone | 📱 | telefon
+w: spoon | 🥄 | qoshiq
+line: It is night. The house is quiet. | 🌙 | Tun. Uy jimjit.
+line: Knock, knock! Who is it? | 🚪 | Taq-taq! Kim u?
+line: I open the door. | 🔑 | Men eshikni ochaman.
+line: It is a small hedgehog! | 🦔 | Bu kichkina tipratikan ekan!
+line: Come in! Here is some milk. | 🥛 | Kir! Mana senga sut.
+line: Good night, little friend. | 😴 | Xayrli tun, kichkina do‘stim.
+## body | My body | 🙋
+uz: Tanam
+w: eye | 👁️ | ko‘z
+w: ear | 👂 | quloq
+w: nose | 👃 | burun
+w: mouth | 👄 | og‘iz
+w: hand | ✋ | qo‘l
+w: foot | 🦶 | oyoq
+w: tooth | 🦷 | tish
+w: arm | 💪 | bilak
+line: Hello! I am a funny robot. | 🤖 | Salom! Men qiziq robotman.
+line: I have two big eyes. | 👀 | Mening ikkita katta ko‘zim bor.
+line: I can clap my hands. | 👏 | Men qarsak chala olaman.
+line: I can touch my nose. | 👃 | Men burnimga tega olaman.
+line: I can dance with my feet. | 🕺 | Men oyoqlarim bilan raqsga tusha olaman.
+line: Now you try! Dance with me! | 🎶 | Endi sen! Men bilan raqsga tush!
+## transport | Transport | 🚀
+uz: Transport
+w: car | 🚗 | mashina
+w: bus | 🚌 | avtobus
+w: train | 🚆 | poyezd
+w: plane | ✈️ | samolyot
+w: bicycle | 🚲 | velosiped
+w: ship | 🚢 | kema
+w: rocket | 🚀 | raketa
+w: helicopter | 🚁 | vertolyot
+line: Sam wants to go to the moon. | 🌙 | Sem oyga bormoqchi.
+line: He takes a bus. It is too slow. | 🚌 | U avtobusga chiqadi. Avtobus juda sekin.
+line: He takes a plane. It is too low. | ✈️ | U samolyotga chiqadi. Samolyot juda past uchadi.
+line: Then he sees a rocket! | 🚀 | Keyin u raketani ko‘radi!
+line: Three, two, one, go! | 🔥 | Uch, ikki, bir, ketdik!
+line: Hello, moon! I am here! | 👨‍🚀 | Salom, oy! Men keldim!
+## food | Food | 🍕
+uz: Ovqat
+w: bread | 🍞 | non
+w: milk | 🥛 | sut
+w: egg | 🥚 | tuxum
+w: cheese | 🧀 | pishloq
+w: soup | 🍲 | sho‘rva
+w: pizza | 🍕 | pitsa
+w: ice cream | 🍦 | muzqaymoq
+w: carrot | 🥕 | sabzi
+line: The bear is in the kitchen. | 🐻 | Ayiq oshxonada.
+line: He wants to make soup. | 🍲 | U sho‘rva pishirmoqchi.
+line: He takes a carrot and an egg. | 🥕 | U sabzi va tuxum oladi.
+line: Then he puts in ice cream! | 🍦 | Keyin u muzqaymoq soladi!
+line: Oh no! That is not soup! | 🙈 | Voy! Bu sho‘rva emas-ku!
+line: But it is very sweet. Yummy! | 😋 | Lekin u juda shirin. Mazali!
+## weather | Weather | ⛅
+uz: Ob-havo
+w: sun | ☀️ | quyosh
+w: rain | 🌧️ | yomg‘ir
+w: snow | ❄️ | qor
+w: wind | 💨 | shamol
+w: cloud | ☁️ | bulut
+w: moon | 🌙 | oy
+w: star | ⭐ | yulduz
+w: umbrella | ☂️ | soyabon
+line: It is cold. Snow is falling. | ❄️ | Sovuq. Qor yog‘yapti.
+line: We make a big snowman. | ⛄ | Biz katta qorbobo yasaymiz.
+line: He has a carrot nose. | 🥕 | Uning burni sabzi.
+line: The snowman says hello! | 👋 | Qorbobo salom deydi!
+line: The sun comes out. It is warm. | ☀️ | Quyosh chiqadi. Havo iliq.
+line: Goodbye, snowman! See you next winter! | 😊 | Xayr, qorbobo! Kelasi qishda ko‘rishguncha!

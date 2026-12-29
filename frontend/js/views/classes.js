@@ -1,5 +1,5 @@
 // Classes: a teacher shares a link, learners join, and the week's XP makes a small league.
-import { h, api, btn, link, card, muted, head, field, toast } from '../core.js';
+import { h, state, api, btn, link, card, muted, head, field, toast } from '../core.js';
 
 const again = () => dispatchEvent(new Event('hashchange'));
 const act = fn => async e => { const b = e.currentTarget; b.disabled = true; try { await fn(); } catch (x) { toast(x.message); } b.disabled = false; };
@@ -14,17 +14,17 @@ export async function classes([id]) {
   const name = h('input', { maxlength: 40, minlength: 2, required: true, placeholder: 'Masalan: 9-A sinf' }), code = h('input', { maxlength: 20, required: true, placeholder: 'Masalan: K7MPX2QA', autocapitalize: 'characters' });
   return [head('Sinf va liga', 'Birga mashq qilsang, davom ettirish osonroq. Hisob har dushanba yangilanadi.'), h('div', { class: 'split' },
     h('div', { class: 'stack' },
-      card(h('h2', {}, 'Sinflarim'), mine.length ? h('ul', { class: 'list' }, mine.map(c => h('li', { class: 'row between' }, h('div', {}, h('strong', {}, c.name), h('p', { class: 'small muted' }, `${c.size} o‘quvchi${c.mine ? ' · sening sinfing' : ''}`)), link('Ochish', '#/classes/' + c.id)))) : muted('Hali sinfing yo‘q. Ustozing bergan kod bilan qo‘shil yoki o‘zing sinf och.')),
+      card(h('h2', {}, 'Sinflarim'), mine.length ? h('ul', { class: 'list' }, mine.map(c => h('li', { class: 'row between' }, h('div', {}, h('strong', {}, c.name), h('p', { class: 'small muted' }, `${c.size} o‘quvchi${c.mine ? ' · sening sinfing' : ''}`)), link('Ochish', '#/classes/' + c.id)))) : muted(`Hali sinfing yo‘q. Ustozing bergan kod bilan qo‘shil${state.user.age === 'kid' ? '' : ' yoki o‘zing sinf och'}.`)),
       card(h('h2', {}, 'Sinflar ligasi'), top.length ? h('ol', { class: 'ranks' }, top.map(c => place(c.place, c.name, `${c.size} o‘quvchi`, c.xp, c.me))) : muted('Bu hafta ligada hali sinf yo‘q.'), h('p', { class: 'small muted' }, 'Kamida 3 o‘quvchisi bor va egasi ligaga qo‘shgan sinflar. O‘rin bitta o‘quvchiga to‘g‘ri keladigan o‘rtacha XP bo‘yicha.'))),
     h('div', { class: 'stack' },
       h('form', { class: 'card stack', onsubmit: e => { e.preventDefault(); location.hash = '#/join/' + encodeURIComponent(code.value.trim().toUpperCase()); } }, h('h2', {}, 'Sinfga qo‘shilish'), field('Sinf kodi', code), h('button', { class: 'btn go' }, 'Davom etish')),
-      h('form', { class: 'card stack', onsubmit: async e => { e.preventDefault(); try { location.hash = '#/classes/' + (await api('/classes', { name: name.value })).id; } catch (x) { toast(x.message); } } }, h('h2', {}, 'Sinf ochish'), muted('Ustozlar va do‘stlar guruhi uchun. Bepul.'), field('Sinf nomi', name), h('button', { class: 'btn ink' }, 'Sinf ochish'))))];
+      state.user.age !== 'kid' && h('form', { class: 'card stack', onsubmit: async e => { e.preventDefault(); try { location.hash = '#/classes/' + (await api('/classes', { name: name.value })).id; } catch (x) { toast(x.message); } } }, h('h2', {}, 'Sinf ochish'), muted('Ustozlar va do‘stlar guruhi uchun. Bepul.'), field('Sinf nomi', name), h('button', { class: 'btn ink' }, 'Sinf ochish'))))];
 }
 
 async function room(id) {
   const c = await api('/classes/' + id), post = (path, body = {}) => api(`/classes/${id}${path}`, body);
   const board = card(h('h2', {}, 'Bu hafta'), c.board.length ? h('ol', { class: 'ranks' }, c.board.map((p, i) => place(i + 1, p.name + (p.me ? ' (sen)' : ''), c.mine && `${p.daily ? 'Bugungi savolga javob berdi' : 'Bugun hali javob bermagan'} · ${p.streak} kun ketma-ket · ${p.minutes} daqiqa gapirgan · ${seen(p.seen)}`, p.xp, p.me, c.mine && !p.me && sure('Chiqarish', async () => { await post('/remove', { user: p.id }); again(); })))) : muted('Hali hech kim qo‘shilmagan. Havolani o‘quvchilaringga yubor.'), h('p', { class: 'small muted' }, 'Har mashq XP beradi, ligada bir kunda ko‘pi bilan 200 XP hisoblanadi.'));
-  if (!c.mine) return [head(c.name, `${c.board.length} o‘quvchi`, link('Sinflar', '#/classes', 'white')), h('div', { class: 'split' }, board, card(h('h2', {}, 'XP yig‘ish'), link('Kunlik savol: 30 XP', '#/daily', 'go'), link('Mavzular: 20 XP', '#/topics'), sure('Sinfdan chiqish', async () => { await post('/remove', { user: c.board.find(p => p.me).id }); location.hash = '#/classes'; })))];
+  if (!c.mine) return [head(c.name, `${c.board.length} o‘quvchi`, link('Sinflar', '#/classes', 'white')), h('div', { class: 'split' }, board, card(h('h2', {}, 'XP yig‘ish'), state.user.age === 'kid' ? link('O‘yin: 10 XP', '#/kids', 'go') : [link('Kunlik savol: 30 XP', '#/daily', 'go'), link('Mavzular: 20 XP', '#/topics')], sure('Sinfdan chiqish', async () => { await post('/remove', { user: c.board.find(p => p.me).id }); location.hash = '#/classes'; })))];
   const url = `${location.origin}/#/join/${c.code}`, open = h('input', { type: 'checkbox', checked: c.public, onchange: async () => { try { await post('', { public: open.checked }); toast(open.checked ? 'Sinf ligaga qo‘shildi.' : 'Sinf ligadan olindi.'); } catch (x) { open.checked = !open.checked; toast(x.message); } } });
   const invite = async () => { const text = `“${c.name}” sinfiga qo‘shil:`; try { if (navigator.share) return await navigator.share({ text, url }); await navigator.clipboard.writeText(url); toast('Havola nusxalandi.'); } catch (e) { if (e.name !== 'AbortError') toast('Havola: ' + url); } };
   return [head(c.name, `${c.board.length} o‘quvchi`, link('Sinflar', '#/classes', 'white')), h('div', { class: 'split' }, board, h('div', { class: 'stack' },
