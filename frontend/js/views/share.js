@@ -7,7 +7,7 @@ export async function draw(p, rec = {}) {
   await Promise.all([document.fonts.load(`800 90px ${HEAD}`), document.fonts.load(`600 40px ${BODY}`)]).catch(() => {});
   const text = (s, x, y, font, color, max = W - x - 80) => { g.font = font; g.fillStyle = color; g.fillText(s, x, y, max); };
   g.fillStyle = '#0e2930'; g.fillRect(0, 0, W, H);
-  text('Fluent Mind', 80, 130, `800 46px ${HEAD}`, '#fff');
+  text('Speaking Lab', 80, 130, `800 46px ${HEAD}`, '#fff');
   text(state.user.name.split(' ')[0], 80, 290, `800 96px ${HEAD}`, '#fff');
   text(`${p.game.level}-daraja: ${p.game.title}`, 80, 360, `600 42px ${BODY}`, '#ffd9c4');
   const both = rec.first && rec.latest;
@@ -31,7 +31,7 @@ export function shareCard(p, rec) {
   const box = h('div', { class: 'share' });
   const send = c => c.toBlob(async blob => {
     if (!blob) return toast('Rasmni yaratib bo‘lmadi.');
-    const file = new File([blob], 'fluent-mind.png', { type: 'image/png' });
+    const file = new File([blob], 'speaking-lab.png', { type: 'image/png' });
     try { if (navigator.canShare?.({ files: [file] })) return await navigator.share({ files: [file] }); } catch (e) { if (e.name === 'AbortError') return; }
     const url = URL.createObjectURL(blob); h('a', { href: url, download: file.name }).click(); setTimeout(() => URL.revokeObjectURL(url), 10000); toast('Rasm yuklab olindi.');
   }, 'image/png');

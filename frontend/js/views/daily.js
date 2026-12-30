@@ -39,7 +39,7 @@ export async function daily() {
 }
 
 export async function trial(host, join) {
-  const logo = h('a', { class: 'logo', href: '#/' }, 'Fluent Mind'), main = h('main', { class: 'trial stack' }, muted('Yuklanmoqda…'));
+  const logo = h('a', { class: 'logo', href: '#/' }, 'Speaking Lab'), main = h('main', { class: 'trial stack' }, muted('Yuklanmoqda…'));
   host.replaceChildren(h('div', {}, h('header', { class: 'top' }, logo, btn('Kirish', () => join('login'))), main));
   try {
     const d = await api('/daily');

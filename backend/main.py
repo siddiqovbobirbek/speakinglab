@@ -33,7 +33,7 @@ async def lifespan(_):
     bot.cancel()
 
 
-app = FastAPI(title="Fluent Mind", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+app = FastAPI(title="Speaking Lab", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 
 
 def text(n, low=1):

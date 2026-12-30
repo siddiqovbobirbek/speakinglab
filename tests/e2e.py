@@ -327,7 +327,7 @@ async def play_flow(browser, base):
     async with p.expect_download() as d:
         await p.click("text=Ulashish yoki yuklab olish")
     got = await d.value
-    assert got.suggested_filename == "fluent-mind.png"
+    assert got.suggested_filename == "speaking-lab.png"
     if SHOTS:
         await got.save_as(SHOTS / "share.png")
 

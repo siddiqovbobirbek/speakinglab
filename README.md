@@ -1,4 +1,4 @@
-# Fluent Mind
+# Speaking Lab
 
 IELTS, Multilevel, General va Public Speaking uchun ovozli amaliyot platformasi (20% input / 80% practice).
 

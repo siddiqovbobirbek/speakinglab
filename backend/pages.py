@@ -19,12 +19,12 @@ def page(path, title, about, body, index=True, jump=""):
 <title>{e(title)}</title><meta name="description" content="{e(about)}">
 {f'<link rel="canonical" href="{e(url)}">' if index else '<meta name="robots" content="noindex">'}
 {f'<meta http-equiv="refresh" content="0;url={e(jump)}">' if jump else ''}
-<meta property="og:type" content="website"><meta property="og:site_name" content="Fluent Mind"><meta property="og:title" content="{e(title)}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Speaking Lab"><meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(about)}"><meta property="og:url" content="{e(url)}"><meta property="og:image" content="{e(config.SITE_URL)}/img/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0e2930">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="{FONTS}"><link rel="stylesheet" href="/style.css">
-</head><body><header class="top"><a class="logo" href="/">Fluent Mind</a><nav class="row"><a href="/savollar">Savollar</a><a class="btn go" href="/#/try">Sinab ko‘r</a></nav></header>
+</head><body><header class="top"><a class="logo" href="/">Speaking Lab</a><nav class="row"><a href="/savollar">Savollar</a><a class="btn go" href="/#/try">Sinab ko‘r</a></nav></header>
 <main class="trial stack">{body}</main></body></html>""")
 
 

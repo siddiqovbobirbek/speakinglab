@@ -58,7 +58,7 @@ function auth(mode = 'login') {
   const fight = location.hash.match(/^#\/duel\/([\w-]{6,20})$/)?.[1];
   if (fight) api(`/duels/${fight}/preview`).then(d => { invited.textContent = `${d.by} seni tez aytish bellashuviga chaqirdi. Natijasi: ${d.score}%. Avval hisob och yoki kir.`; invited.hidden = false; }).catch(() => {});
   app.replaceChildren(h('main', {}, h('div', { class: 'auth' },
-    h('section', { class: 'pitch' }, h('div', { class: 'logo' }, 'Fluent Mind'), h('div', {}, h('h1', {}, 'Ozroq o‘rgan, ko‘proq gapir'), h('p', {}, 'IELTS, Multilevel, kundalik suhbat va sahna nutqi uchun ovozli mashq.'), h('div', { class: 'row', style: 'margin-top:24px' }, link('Ro‘yxatdan o‘tmasdan sinab ko‘r', '#/try', 'go'))),
+    h('section', { class: 'pitch' }, h('div', { class: 'logo' }, 'Speaking Lab'), h('div', {}, h('h1', {}, 'Ozroq o‘rgan, ko‘proq gapir'), h('p', {}, 'IELTS, Multilevel, kundalik suhbat va sahna nutqi uchun ovozli mashq.'), h('div', { class: 'row', style: 'margin-top:24px' }, link('Ro‘yxatdan o‘tmasdan sinab ko‘r', '#/try', 'go'))),
       h('div', { class: 'ratio' }, h('div', {}, h('i', {}), h('strong', {}, '20% o‘rganish')), h('div', {}, h('i', {}), h('strong', {}, '80% mashq')))),
     h('form', { class: 'stack', onsubmit: async e => {
       e.preventDefault(); send.disabled = true;
@@ -94,7 +94,7 @@ let refresh = () => {};
 export async function route() {
   const mine = ++turn;
   leave(); hush(); closeClock();
-  if (!state.user && location.hash === '#/parents') return void app.replaceChildren(h('div', {}, h('header', { class: 'top' }, h('a', { class: 'logo', href: '#/' }, 'Fluent Mind')), h('main', { class: 'page stack' }, parents())));
+  if (!state.user && location.hash === '#/parents') return void app.replaceChildren(h('div', {}, h('header', { class: 'top' }, h('a', { class: 'logo', href: '#/' }, 'Speaking Lab')), h('main', { class: 'page stack' }, parents())));
   if (!state.user) return location.hash === '#/try' ? trial(app, mode => { leave(); auth(mode); }) : auth(/^#\/(join|duel|start|twister|role)\//.test(location.hash) ? 'register' : 'login');
   let path = 'home';
   try { path = decodeURIComponent(location.hash.slice(2)) || path; } catch { /* a broken link opens the home page */ }
@@ -110,7 +110,7 @@ export async function route() {
   const pick = id => { store.set('track', id); FILTERED.has(section) && location.hash !== '#/' + section ? location.hash = '#/' + section : route(); };
   document.body.classList.remove('nav-open');
   app.replaceChildren(h('div', { class: 'shell' },
-    h('aside', { class: 'side' }, h('a', { class: 'logo', href: '#/home' }, 'Fluent Mind'), [...(kid ? KID_NAV : NAV), ...(state.user.role === 'admin' ? [ADMIN] : [])].map(([group, items]) => [group && h('div', { class: 'group' }, group), items.map(([p, label, ic]) => h('a', { class: 'nav', href: '#/' + p, 'aria-current': section === p && 'page' }, icon(ic), label))])),
+    h('aside', { class: 'side' }, h('a', { class: 'logo', href: '#/home' }, 'Speaking Lab'), [...(kid ? KID_NAV : NAV), ...(state.user.role === 'admin' ? [ADMIN] : [])].map(([group, items]) => [group && h('div', { class: 'group' }, group), items.map(([p, label, ic]) => h('a', { class: 'nav', href: '#/' + p, 'aria-current': section === p && 'page' }, icon(ic), label))])),
     h('div', { class: 'main' }, h('header', { class: 'top' },
       btn(icon('menu'), e => { e.stopPropagation(); document.body.classList.toggle('nav-open'); }, 'icon-b menu', { 'aria-label': 'Menyu' }),
       kid ? h('span', { class: 'grow' }) : h('div', { class: 'track', role: 'group', 'aria-label': 'Yo‘nalish' }, TRACKS.map(([id, label]) => h('button', { type: 'button', 'aria-pressed': String(id === cur), onclick: () => pick(id) }, label))),
